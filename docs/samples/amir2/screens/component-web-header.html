@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web · Компонент: шапка — TDN</title>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/tokens.css">
+<!-- Макет: 1440×77 px. Стили экрана — как в макете. -->
+<style>
+body{margin:0}
+.hl{text-decoration:none}.hl:hover{opacity:.75}
+.ping{animation:ping 1.8s ease-out infinite}@keyframes ping{0%{box-shadow:0 0 0 0 rgba(95,208,139,.6)}100%{box-shadow:0 0 0 10px rgba(95,208,139,0)}}
+@media (prefers-reduced-motion: reduce){.ping{animation:none}}
+</style>
+<style>/* рамка просмотра: не часть дизайна */
+body{margin:0;background:#050505}#screen{width:1440px;margin:0 auto}
+</style>
+</head>
+<body>
+<div id="screen">
+
+<header style="background:#050505;color:#FFFFFF;border-bottom:1px solid #1C1C1C;font-family:Inter,system-ui,sans-serif">
+<div style="max-width:1360px;margin:0 auto;padding:16px 40px;display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+<a href="web-home.html" class="hl" aria-label="TDN, на главную" style="display:flex;align-items:center;gap:12px;color:#FFFFFF">
+<svg width="28" height="28" viewBox="0 0 64 64" fill="none" stroke="#FFFFFF" aria-hidden="true"><circle cx="32" cy="32" r="28" stroke-width="3"></circle><circle cx="32" cy="32" r="16" stroke-width="4.4"></circle><circle cx="32" cy="32" r="6" fill="#D4AF6A" stroke="none"></circle></svg>
+<svg width="70" height="21" viewBox="-2 -4 164 48" fill="none" stroke="#FFFFFF" stroke-width="4.4" aria-hidden="true"><path d="M0 0H44M22 0V41.6"></path><path d="M58 0H82A20 20 0 0 1 82 40H58Z"></path><path d="M118 -1.6V41.6M158 -1.6V41.6M118 0L158 40"></path></svg>
+</a>
+<nav aria-label="Основная навигация" style="display:flex;gap:24px;font-size:14px;padding-left:12px">
+<a href="web-catalog.html" class="hl" style="color:#FFFFFF">Каталог</a><a href="#" class="hl" style="color:#FFFFFF">Решения</a><a href="app-calc.html" class="hl" style="color:#FFFFFF">Калькулятор</a><a href="web-support.html" class="hl" style="color:#FFFFFF">Сервис</a>
+</nav>
+<label style="flex:1 1 260px;position:relative;display:flex">
+<span style="position:absolute;left:-9999px">Поиск по каталогу</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="1.8" aria-hidden="true" style="position:absolute;left:14px;top:14px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input type="search" placeholder="Артикул, модель, параметр" style="flex:1;height:44px;padding:0 14px 0 40px;border:1px solid #2E2E2E;background:#0E0E0E;color:#FFFFFF;font-size:14px;font-family:inherit">
+</label>
+<a href="web-support.html" class="hl" style="height:44px;padding:0 14px;border:1px solid #5C4A22;background:#16120A;color:#F0DCA6;display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:0.05em;font-family:'JetBrains Mono',ui-monospace,monospace"><span class="ping" aria-hidden="true" style="width:8px;height:8px;border-radius:999px;background:#2E9E5B"></span>ИНЖЕНЕР</a>
+
+<a href="web-cabinet-orders.html" class="hl" style="height:44px;padding:0 14px 0 6px;border:1px solid #2E2E2E;display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.2;color:#FFFFFF"><span aria-hidden="true" style="width:32px;height:32px;background:#FFFFFF;color:#050505;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">ВК</span><span style="display:flex;flex-direction:column"><span style="font-weight:600">ТОО «Ваша компания»</span><span style="color:#A3A3A3;font-size:12px">Закупщик</span></span></a>
+
+
+<a href="web-checkout-business.html" class="hl" aria-label="Корзина, 3 позиции" style="height:44px;padding:0 16px;background:#FFFFFF;color:#050505;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"></path><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle></svg>3</a>
+</div>
+</header>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web · Главная — вариант B (анимация волокна) — TDN</title>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/tokens.css">
+<!-- Макет: 1440×4040 px. Стили экрана — как в макете. -->
+<style>
+body{margin:0;background:#050505}
+a{color:#FFFFFF;text-decoration:none}a:hover{color:#D9D9D9}
+input{font:inherit}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.kb{animation:kb 2.2s cubic-bezier(.2,.7,.2,1) both}@keyframes kb{from{transform:scale(1.07);opacity:.4}}
+.tile{transition:transform .35s ease,border-color .35s ease}.tile:hover{transform:translateY(-4px);border-color:#4A4A4A}.tile img{transition:transform .45s ease}.tile:hover img{transform:scale(1.05)}
+.btnw{transition:background .2s ease}.btnw:hover{background:#E6E6E6;color:#111111}
+.fiber{background:linear-gradient(90deg,rgba(212,175,106,0) 0%,#F0DCA6 50%,rgba(212,175,106,0) 100%);background-size:40% 100%;background-repeat:no-repeat;animation:fiber 4s linear infinite}@keyframes fiber{from{background-position:-40% 0}to{background-position:140% 0}}
+.ping{animation:ping 1.8s ease-out infinite}@keyframes ping{0%{box-shadow:0 0 0 0 rgba(95,208,139,.6)}100%{box-shadow:0 0 0 10px rgba(95,208,139,0)}}
+.bob{animation:bob 5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}
+.fl{animation:fl 3.2s linear infinite;stroke-dashoffset:100}@keyframes fl{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.node{box-shadow:0 0 0 0 rgba(240,220,166,.7);animation:node 3.2s ease-out infinite;animation-delay:.9s}@keyframes node{0%{box-shadow:0 0 0 0 rgba(240,220,166,.7)}40%,100%{box-shadow:0 0 0 18px rgba(240,220,166,0)}}
+.ld{animation:ld 1.4s cubic-bezier(.2,.7,.2,1) both}@keyframes ld{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}.lc{transform-box:fill-box;transform-origin:center;animation:lc 1.6s ease-out both;animation-delay:.6s}@keyframes lc{0%{transform:scale(0)}60%{transform:scale(1.6)}100%{transform:scale(1)}}
+.pop{transition:transform .3s ease,border-color .3s ease}.pop:hover{transform:translateY(-4px);border-color:#5A5A5A}.pop .i1,.pop .i2{transition:opacity .45s ease,transform .45s ease}.pop:hover .i1,.pop:hover .i2{transform:scale(1.05)}.pop.alt:hover .i2{opacity:1}
+.plus{width:40px;display:flex;align-items:center;justify-content:center;gap:0;overflow:hidden;background:rgba(5,5,5,.6);border:1px solid #3A3A3A;color:#FFFFFF;font-size:20px;line-height:1;transition:width .2s ease-out,background .2s ease-out,color .2s ease-out,border-color .2s ease-out,gap .2s ease-out}.plus .pc{width:0;opacity:0;transition:width .2s ease-out,opacity .2s ease-out}.plus:hover,.plus.on{width:80px;gap:10px;background:#D4AF6A;border-color:#D4AF6A;color:#111111}.plus:hover .pc,.plus.on .pc{width:18px;opacity:1}.plus.done{width:40px;background:#16120A;border-color:#5C4A22;color:#F0DCA6}
+.stage{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s}.stage.cur{opacity:1;visibility:visible;transition:opacity .9s ease}.stage .ph{transform-origin:60% 55%}.stage.cur .ph{animation:phIn 1.4s cubic-bezier(.16,1,.3,1) both,phDrift 16s 1.4s ease-in-out infinite alternate}@keyframes phIn{from{transform:scale(1.1);filter:brightness(.6)}to{transform:scale(1);filter:none}}@keyframes phDrift{to{transform:scale(1.045) translateX(-10px)}}.scn{-webkit-mask-image:radial-gradient(ellipse at center,#000 50%,transparent 72%);mask-image:radial-gradient(ellipse at center,#000 50%,transparent 72%)}.stage.cur .scn{animation:scIn 1.3s cubic-bezier(.16,1,.3,1) both,scFloat 7s 1.3s ease-in-out infinite alternate}@keyframes scIn{from{opacity:0;transform:translateX(60px) scale(1.06)}to{opacity:1;transform:none}}@keyframes scFloat{to{transform:translateY(-10px)}}.stage.cur .amb{animation:amb 6s ease-in-out infinite alternate}@keyframes amb{from{opacity:.75}to{opacity:1}}.sweep{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(240,220,166,.08) 47%,rgba(240,220,166,.16) 50%,rgba(240,220,166,.08) 53%,transparent 60%);background-size:260% 100%;background-repeat:no-repeat;animation:sweep 7s ease-in-out infinite}@keyframes sweep{0%{background-position:120% 0}55%,100%{background-position:-60% 0}}.copy{position:absolute;left:0;bottom:0;max-width:640px;display:flex;flex-direction:column;gap:18px;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}.copy.cur{opacity:1;visibility:visible;transition:opacity .3s ease}.copy.cur .hl{animation:hl 1s cubic-bezier(.16,1,.3,1) both}@keyframes hl{from{opacity:0;transform:translateY(40px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}.copy.cur .cl{animation:cl .8s cubic-bezier(.16,1,.3,1) both}.copy.cur p.cl{animation-delay:.28s}.copy.cur a.cl{animation-delay:.4s}@keyframes cl{from{opacity:0;transform:translateY(18px)}}.mini{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s,border-color .2s ease}.mini.cur{opacity:1;visibility:visible;transition:opacity .3s ease,border-color .2s ease;animation:mini .9s .55s cubic-bezier(.16,1,.3,1) both}.mini:hover{border-color:#6A6A6A}@keyframes mini{from{opacity:0;transform:translateY(24px)}}.trk{position:relative;width:44px;height:24px;border:0;background:none;padding:0;cursor:pointer}.trk::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:#3A3A3A}.trk i{position:absolute;left:0;top:11px;height:2px;width:0;background:#D4AF6A}.trk.cur i{animation:fill 7s linear both}.hold .trk.cur i,.hold .sweep{animation-play-state:paused}@keyframes fill{from{width:0}to{width:100%}}.hbtn{width:42px;height:42px;display:grid;place-items:center;border:1px solid #3A3A3A;background:rgba(5,5,5,0.5);color:#FFFFFF;cursor:pointer;transition:background .2s ease,border-color .2s ease}.hbtn:hover{background:#1A1A1A;border-color:#6A6A6A}
+.qwrap input:focus~.qph,.qwrap input:not(:placeholder-shown)~.qph{display:none}.tw{position:absolute;left:0;top:0;height:24px;line-height:24px;overflow:hidden;white-space:nowrap;width:0;opacity:0;border-right:2px solid #D4AF6A;padding-right:3px;animation-name:tw,caret;animation-duration:16s,.9s;animation-timing-function:steps(var(--n)),step-end;animation-iteration-count:infinite,infinite;animation-delay:var(--d),0s;animation-fill-mode:both,none}.tw.t0{width:var(--w);opacity:1}@keyframes tw{0%{width:0;opacity:0}0.1%{opacity:1}9%{width:var(--w)}15%{width:var(--w)}19%{width:0;opacity:1}19.1%{opacity:0}100%{width:0;opacity:0}}@keyframes caret{50%{border-right-color:transparent}}
+.sheet{animation:sheet .25s cubic-bezier(.2,.7,.2,1) both}@keyframes sheet{from{transform:translateY(12px);opacity:0}}
+.mgr{width:66px;transition:width .35s cubic-bezier(.2,.7,.2,1)}.mgr:hover,.mgr:focus-visible{width:290px}.mgr .mt{opacity:0;transition:opacity .25s ease .1s}.mgr:hover .mt,.mgr:focus-visible .mt{opacity:1}
+@media (prefers-reduced-motion: reduce){.rise,.kb,.fiber,.ping,.bob,.fl,.node,.ld,.lc,.sheet,.tw,.stage.cur .ph,.stage.cur .scn,.stage.cur .amb,.copy.cur .cl,.copy.cur .hl,.mini.cur,.sweep{animation:none}.stage,.copy,.mini{transition:none}.trk.cur i{animation:none;width:100%}.tw.t0{border-right-color:transparent}.plus,.plus .pc,.mgr,.mgr .mt,.pop .i1,.pop .i2{transition:none}.fl{stroke-dashoffset:0;opacity:0}.tile,.tile img,.pop,.pop img{transition:none}}
+h1,h2{text-transform:uppercase;font-weight:400!important;letter-spacing:-0.015em}button,.btn{text-transform:uppercase;letter-spacing:.06em}.card,.tile{transition:transform .3s ease,border-color .3s ease}.card:hover,.tile:hover{transform:translateY(-4px);border-color:#5A5A5A}.card:active,.tile:active{transform:scale(.97)}.card img,.tile img{transition:transform .6s ease}.card:hover img,.tile:hover img{transform:scale(1.06)}
+body{margin:0}
+a{color:#FFFFFF;text-decoration:none}a:hover{color:#BDBDBD}
+input,button{font:inherit}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}
+h1,h2{text-transform:uppercase;font-weight:400!important;letter-spacing:-0.015em}button,.btn{text-transform:uppercase;letter-spacing:.06em}.card,.tile{transition:transform .3s ease,border-color .3s ease}.card:hover,.tile:hover{transform:translateY(-4px);border-color:#5A5A5A}.card:active,.tile:active{transform:scale(.97)}.card img,.tile img{transition:transform .6s ease}.card:hover img,.tile:hover img{transform:scale(1.06)}
+body{margin:0}
+a{color:#FFFFFF;text-decoration:none}a:hover{color:#BDBDBD}
+button{font:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}
+h1,h2{text-transform:uppercase;font-weight:400!important;letter-spacing:-0.015em}button,.btn{text-transform:uppercase;letter-spacing:.06em}.card,.tile{transition:transform .3s ease,border-color .3s ease}.card:hover,.tile:hover{transform:translateY(-4px);border-color:#5A5A5A}.card:active,.tile:active{transform:scale(.97)}.card img,.tile img{transition:transform .6s ease}.card:hover img,.tile:hover img{transform:scale(1.06)}
+body{margin:0}
+.tb{transition:transform .2s ease,background .2s ease}.tb:hover{transform:translateY(-2px)}.tb:active{transform:scale(.94)}
+.tb svg{filter:drop-shadow(0 3px 3px rgba(0,0,0,.7))}
+@media (prefers-reduced-motion: reduce){.tb{transition:none}}
+</style>
+<style>/* рамка просмотра: не часть дизайна */
+body{margin:0;background:#050505}#screen{width:1440px;margin:0 auto}
+</style>
+</head>
+<body>
+<div id="screen">
+
+<div style="background:#050505;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;min-width:0">
+
+
+<div style="border-bottom:1px solid #1C1C1C">
+<div style="max-width:1320px;margin:0 auto;padding:10px 40px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;font-size:13px;color:#A3A3A3">
+<div style="display:flex;gap:4px;background:#121212;border:1px solid #262626;border-radius:0;padding:3px">
+<a href="web-login-business.html" style="padding:6px 14px;border-radius:0;background:#FFFFFF;color:#111111;font-weight:500">Для бизнеса</a>
+<a href="web-login-personal.html" style="padding:6px 14px;border-radius:0;color:#BDBDBD">Для дома</a>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center"><a href="#" style="color:#A3A3A3">Доставка по Казахстану</a><a href="#" style="color:#A3A3A3">Оплата и документы</a><a href="#" style="color:#A3A3A3">Контакты</a></div>
+</div>
+</div>
+
+
+<header style="border-bottom:1px solid #1C1C1C">
+<div style="max-width:1320px;margin:0 auto;padding:18px 40px;display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+<a href="#" aria-label="TDN, на главную" style="display:flex;align-items:center;gap:12px">
+<svg width="30" height="30" viewBox="0 0 64 64" fill="none" stroke="#FFFFFF" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C6A2F"></stop><stop offset="0.5" stop-color="#F0DCA6"></stop><stop offset="1" stop-color="#B8893E"></stop></linearGradient></defs><circle class="ld" cx="32" cy="32" r="28" stroke-width="3" pathLength="100" stroke-dasharray="100" transform="rotate(-90 32 32)"></circle><circle class="ld" cx="32" cy="32" r="16" stroke-width="4.4" pathLength="100" stroke-dasharray="100" transform="rotate(90 32 32)" style="animation-delay:.15s"></circle><circle class="lc" cx="32" cy="32" r="6" fill="url(#hg)" stroke="none"></circle></svg>
+<svg width="72" height="21" viewBox="-2 -4 164 48" fill="none" stroke="#FFFFFF" stroke-width="4.4" aria-hidden="true"><path d="M0 0H44M22 0V41.6"></path><path d="M58 0H82A20 20 0 0 1 82 40H58Z"></path><path d="M118 -1.6V41.6M158 -1.6V41.6M118 0L158 40"></path></svg>
+</a>
+<nav aria-label="Основная навигация" style="display:flex;flex-wrap:wrap;gap:26px;align-items:center;font-size:15px;flex:1 1 340px;padding-left:20px">
+<a class="btn" href="web-catalog.html" style="height:44px;padding:0 18px;border:1px solid #2E2E2E;background:#121212;display:flex;align-items:center;gap:10px;font-size:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="7" height="7"></rect><rect x="13" y="4" width="7" height="7"></rect><rect x="4" y="13" width="7" height="7"></rect><rect x="13" y="13" width="7" height="7"></rect></svg>Каталог</a><a href="#" style="display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path></svg>Решения</a><a href="#calc" style="display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="3" width="14" height="18"></rect><path d="M8 7h8M8 12h2M12 12h2M16 12v5M8 16h2M12 16h2"></path></svg>Калькулятор</a><a href="#" style="display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"></path><rect x="3" y="14" width="4" height="6"></rect><rect x="17" y="14" width="4" height="6"></rect></svg>Инженерам</a>
+</nav>
+<div style="display:flex;gap:10px;align-items:center">
+<a href="#q" aria-label="Поиск по каталогу" style="width:44px;height:44px;border:1px solid #2E2E2E;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></a>
+<a class="btn" href="#help" style="height:44px;padding:0 16px;border-radius:0;border:1px solid #5C4A22;background:#16120A;color:#F0DCA6;display:flex;align-items:center;gap:10px;font-size:14px"><span class="ping" aria-hidden="true" style="width:8px;height:8px;border-radius:999px;background:#5FD08B"></span>Консультация</a>
+<a class="btn" href="web-login-business.html" style="height:44px;padding:0 18px;border-radius:0;border:1px solid #2E2E2E;display:flex;align-items:center;gap:8px;font-size:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Войти</a>
+<a href="#" class="btn btnw" aria-label="Корзина, 3 позиции" style="height:44px;padding:0 18px;border-radius:0;background:#FFFFFF;color:#111111;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"></path><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle></svg>3</a>
+</div>
+</div>
+</header>
+
+
+<section style="position:relative;overflow:hidden;border-bottom:1px solid #1C1C1C">
+<img class="kb" src="../img/hero.jpg" alt="Оптическая муфта, коммутатор, SFP-модули и патч-корд" style="position:absolute;right:-4%;top:0;height:100%;width:70%;object-fit:cover;object-position:60% 50%">
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,#050505 32%,rgba(5,5,5,0.8) 50%,rgba(5,5,5,0) 74%)"></div>
+<svg aria-hidden="true" viewBox="0 0 1440 600" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">
+<g fill="none" stroke="rgba(212,175,106,0.32)" stroke-width="1" vector-effect="non-scaling-stroke">
+<path d="M0 560H660"></path><path d="M660 560C900 560 1010 70 1440 70"></path><path d="M660 560C900 560 1030 190 1440 190"></path><path d="M660 560C900 560 1050 310 1440 310"></path><path d="M660 560C900 560 1080 430 1440 430"></path><path d="M660 560C900 560 1110 540 1440 540"></path>
+</g>
+<g fill="none" stroke="#F0DCA6" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke">
+<path class="fl" d="M0 560H660" pathLength="100" stroke-dasharray="8 92"></path>
+<path class="fl" d="M660 560C900 560 1010 70 1440 70" pathLength="100" stroke-dasharray="6 94" style="animation-delay:1.05s"></path>
+<path class="fl" d="M660 560C900 560 1030 190 1440 190" pathLength="100" stroke-dasharray="6 94" style="animation-delay:1.15s"></path>
+<path class="fl" d="M660 560C900 560 1050 310 1440 310" pathLength="100" stroke-dasharray="6 94" style="animation-delay:1.25s"></path>
+<path class="fl" d="M660 560C900 560 1080 430 1440 430" pathLength="100" stroke-dasharray="6 94" style="animation-delay:1.35s"></path>
+<path class="fl" d="M660 560C900 560 1110 540 1440 540" pathLength="100" stroke-dasharray="6 94" style="animation-delay:1.45s"></path>
+</g>
+</svg>
+<span class="node" aria-hidden="true" style="position:absolute;left:calc(45.83% - 6px);top:calc(93.3% - 6px);width:12px;height:12px;border-radius:999px;background:#F0DCA6"></span>
+<div style="position:relative;max-width:1320px;margin:0 auto;padding:96px 40px 64px;display:flex;flex-direction:column;gap:26px">
+<h1 class="rise" style="margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:72px;line-height:1.05;max-width:640px;animation-delay:.08s">Создаём основу для связи</h1>
+<p class="rise" style="margin:0;font-size:18px;line-height:1.6;color:#C7C7C7;max-width:500px;animation-delay:.16s">Оборудование FTTH/GPON с ценами, остатками и проверкой инженера.</p>
+<div class="rise" style="display:flex;gap:10px;flex-wrap:wrap;max-width:640px;animation-delay:.24s">
+<label for="q" style="position:absolute;left:-9999px">Поиск по каталогу</label>
+<div class="qwrap" style="position:relative;flex:1 1 360px;display:flex"><input id="q" type="search" placeholder=" " style="width:100%;box-sizing:border-box;height:60px;padding:0 22px;border-radius:0;border:1px solid #333333;background:rgba(20,20,20,0.85);color:#FFFFFF;font-size:16px"><span class="qph" aria-hidden="true" style="position:absolute;left:23px;top:0;height:60px;display:flex;align-items:center;gap:10px;pointer-events:none;font-size:16px;color:#8A8A8A;white-space:nowrap"><span>Например:</span><span style="position:relative;display:block;width:19ch;height:24px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:15px;color:#E6E6E6"><span class="tw t0" style="--w:11ch;--n:11;--d:0.0s">SFP+ 10G LR</span><span class="tw" style="--w:15ch;--n:15;--d:3.2s">BDCOM GP1705-2G</span><span class="tw" style="--w:14ch;--n:14;--d:6.4s">ONU GPON Wi-Fi</span><span class="tw" style="--w:18ch;--n:18;--d:9.6s">Медиаконвертер WDM</span><span class="tw" style="--w:8ch;--n:8;--d:12.8s">Шкаф 42U</span></span></span></div>
+<button class="btnw" style="height:60px;padding:0 28px;border-radius:0;border:0;background:#FFFFFF;color:#111111;font-size:16px;font-weight:500;cursor:pointer">Найти</button>
+</div>
+</div>
+</section>
+
+
+<section style="max-width:1320px;margin:0 auto;padding:80px 40px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end">
+<h2 style="margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:44px;line-height:1.1">Каталог</h2>
+<a href="web-catalog.html" style="font-size:15px;color:#C7C7C7">Все товары →</a>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px">
+
+<a href="web-catalog.html" class="tile" style="position:relative;display:flex;flex-direction:column;border-radius:0;overflow:hidden;background:#101010;border:1px solid #1F1F1F">
+<div style="overflow:hidden;height:250px"><img src="../img/ont.jpg" alt="Белый абонентский терминал ONT" style="width:100%;height:250px;object-fit:cover;display:block"></div>
+<span style="position:absolute;right:14px;top:14px;padding:5px 10px;border-radius:0;background:rgba(5,5,5,0.75);border:1px solid #333333;font-size:12px;color:#E6E6E6">Хит</span>
+<div style="padding:18px 22px 20px;display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="flex:none;width:10px;height:10px;border-radius:999px;background:#FFFFFF"></span>
+<div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:21px;line-height:1.25">Абонентские ONT</div>
+</div>
+</a>
+
+<a href="web-catalog.html" class="tile" style="position:relative;display:flex;flex-direction:column;border-radius:0;overflow:hidden;background:#101010;border:1px solid #1F1F1F">
+<div style="overflow:hidden;height:250px"><img src="../img/closure.jpg" alt="Красная оптическая муфта" style="width:100%;height:250px;object-fit:cover;display:block"></div>
+<span style="position:absolute;right:14px;top:14px;padding:5px 10px;border-radius:0;background:rgba(5,5,5,0.75);border:1px solid #333333;font-size:12px;color:#E6E6E6">IP68</span>
+<div style="padding:18px 22px 20px;display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="flex:none;width:10px;height:10px;border-radius:999px;background:#E5322D"></span>
+<div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:21px;line-height:1.25">Оптические муфты</div>
+</div>
+</a>
+
+<a href="web-catalog.html" class="tile" style="position:relative;display:flex;flex-direction:column;border-radius:0;overflow:hidden;background:#101010;border:1px solid #1F1F1F">
+<div style="overflow:hidden;height:250px"><img src="../img/cable.jpg" alt="Жёлтый оптический кабель на катушке" style="width:100%;height:250px;object-fit:cover;display:block"></div>
+<span style="position:absolute;right:14px;top:14px;padding:5px 10px;border-radius:0;background:rgba(5,5,5,0.75);border:1px solid #333333;font-size:12px;color:#E6E6E6">G.657A</span>
+<div style="padding:18px 22px 20px;display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="flex:none;width:10px;height:10px;border-radius:999px;background:#F2C230"></span>
+<div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:21px;line-height:1.25">Кабель и патч-корды</div>
+</div>
+</a>
+
+<a href="web-catalog.html" class="tile" style="position:relative;display:flex;flex-direction:column;border-radius:0;overflow:hidden;background:#101010;border:1px solid #1F1F1F">
+<div style="overflow:hidden;height:250px"><img src="../img/sfp.jpg" alt="Голубые оптические SFP-модули" style="width:100%;height:250px;object-fit:cover;display:block"></div>
+<span style="position:absolute;right:14px;top:14px;padding:5px 10px;border-radius:0;background:rgba(5,5,5,0.75);border:1px solid #333333;font-size:12px;color:#E6E6E6">Новинка · 10G</span>
+<div style="padding:18px 22px 20px;display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="flex:none;width:10px;height:10px;border-radius:999px;background:#4FA3E0"></span>
+<div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:21px;line-height:1.25">Оптические модули</div>
+</div>
+</a>
+
+</div>
+</section>
+
+
+<section style="border-top:1px solid #1C1C1C">
+<div style="max-width:1320px;margin:0 auto;padding:64px 40px 72px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end">
+<h2 style="margin:0;font-family:Unbounded,sans-serif;font-size:36px">Популярное у операторов</h2>
+<div role="tablist" aria-label="Подборка" style="display:flex;border:1px solid #2E2E2E">
+<button role="tab" aria-selected="true" style="height:40px;padding:0 14px;border:0;background:#FFFFFF;color:#111111;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;cursor:pointer">Популярное</button>
+<button role="tab" aria-selected="false" style="height:40px;padding:0 14px;border:0;border-left:1px solid #2E2E2E;background:transparent;color:#C7C7C7;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;cursor:pointer">Ваши закупки</button>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+
+<div class="pop " style="position:relative;display:flex;flex-direction:column;border:1px solid #1F1F1F;background:#0E0E0E;min-height:330px">
+<a href="web-product.html" class="pimg" style="display:block;position:relative;overflow:hidden;height:180px;background:#0B0B0B">
+<img class="i1" src="../img/onu_gp1705.jpg" alt="BDCOM GP1705-2G" style="position:absolute;inset:0;width:100%;height:180px;object-fit:cover;display:block">
+<img class="i2" src="../img/onu_gp1705.jpg" alt="" style="position:absolute;inset:0;width:100%;height:180px;object-fit:cover;display:block;opacity:0">
+<span style="position:absolute;left:8px;top:8px;padding:4px 7px;background:#050505;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:0.05em;color:#D4AF6A">ХИТ</span>
+</a>
+<button class="plus " aria-label="Добавить в корзину" aria-expanded="false" style="position:absolute;right:10px;top:10px;height:40px;padding:0;cursor:pointer">
+<span class="pl" aria-hidden="true">+</span>
+<svg class="pc" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"></path><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle></svg>
+</button>
+<div style="padding:14px;display:flex;flex-direction:column;gap:6px;flex:1">
+<a href="web-product.html" style="font-size:15px;font-weight:500;line-height:1.35;color:#FFFFFF">BDCOM GP1705-2G</a>
+<span style="font-size:13px;line-height:1.4;color:#A3A3A3">ONU GPON Wi-Fi · &gt;50 шт.</span>
+<span style="margin-top:auto;padding-top:10px;font-family:Unbounded,sans-serif;font-size:18px">20 300 ₸</span>
+</div>
+
+</div>
+
+<div class="pop " style="position:relative;display:flex;flex-direction:column;border:1px solid #1F1F1F;background:#0E0E0E;min-height:330px">
+<a href="web-product.html" class="pimg" style="display:block;position:relative;overflow:hidden;height:180px;background:#0B0B0B">
+<img class="i1" src="../img/onu_gp1702.jpg" alt="BDCOM GP1702-1G" style="position:absolute;inset:0;width:100%;height:180px;object-fit:cover;display:block">
+<img class="i2" src="../img/onu_gp1702.jpg" alt="" style="position:absolute;inset:0;width:100%;height:180px;object-fit:cover;display:block;opacity:0">
+
+</a>
+<button class="plus " aria-label="Добавить в корзину" aria-expanded="false" style="position:absolute;right:10px;top:10px;height:40px;padding:0;cursor:pointer">
+<span class="pl" aria-hidden="true">+</span>
+<svg class="pc" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"></path><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle></svg>
+</button>
+<div style="padding:14px;display:flex;flex-direction:column;gap:6px;flex:1">
+<a href="web-product.html" style="font-size:15px;font-weight:500;line-height:1.35;color:#FFFFFF">BDCOM GP1702-1G</a>
+<span style="font-size:13px;line-height:1.4;color:#A3A3A3">ONU GPON · &gt;50 шт.</span>
+<span style="margin-top:auto;padding-top:10px;font-family:Unbounded,sans-serif;font-size:18px">9 100 ₸</span>
+</div>
+
+</div>
+
+<div class="pop " style="position:relative;display:flex;flex-direction:column;border:1px solid #1F1F1F;background:#0E0E0E;min-height:330px">
+<a href="web-product.html" class="pimg" style="display:block;position:relative;overflow:hidden;height:180px;background:#0B0B0B">
+<img class="i1" src="../img/sfp_bdcom.jpg" alt="BDCOM OLT-GSFP-C++" style="position:absolute;inset:0;width:100%;height:180px;object-fit:cover;display:block">
+<img class="i2" src="../img/sfp_bdcom.jpg" alt="" style="position:absolute;inset:0;width:100%;height:180px;object-fit:cover;display:block;opacity:0">
+
+</a>
+<button class="plus " aria-label="Добавить в корзину" aria-expanded="false" style="position:absolute;right:10px;top:10px;height:40px;padding:0;cursor:pointer">
+<span class="pl" aria-hidden="true">+</span>
+<svg class="pc" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"></path><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle></svg>
+</button>
+<div style="padding:14px;display:flex;flex-direction:column;gap:6px;flex:1">
+<a href="web-product.html" style="font-size:15px;font-weight:500;line-height:1.35;color:#FFFFFF">BDCOM OLT-GSFP-C++</a>
+<span style="font-size:13px;line-height:1.4;color:#A3A3A3">SFP для OLT · 41 шт.</span>
+<span style="margin-top:auto;padding-top:10px;font-family:Unbounded,sans-serif;font-size:18px">15 400 ₸</span>
+</div>
+
+</div>
+
+<div class="pop alt" style="position:relative;display:flex;flex-direction:column;border:1px solid #1F1F1F;background:#0E0E0E;min-height:330px">
+<a href="web-product.html" class="pimg" style="display:block;position:relative;overflow:hidden;height:180px;background:#0B0B0B">
+<img class="i1" src="../img/mc_tplink.jpg" alt="TP-Link MC111CS" style="position:absolute;inset:0;width:100%;height:180px;object-fit:cover;display:block">
+<img class="i2" src="../img/mc_tplink_2.jpg" alt="" style="position:absolute;inset:0;width:100%;height:180px;object-fit:cover;display:block;opacity:0">
+
+</a>
+<button class="plus " aria-label="Добавить в корзину" aria-expanded="false" style="position:absolute;right:10px;top:10px;height:40px;padding:0;cursor:pointer">
+<span class="pl" aria-hidden="true">+</span>
+<svg class="pc" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"></path><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle></svg>
+</button>
+<div style="padding:14px;display:flex;flex-direction:column;gap:6px;flex:1">
+<a href="web-product.html" style="font-size:15px;font-weight:500;line-height:1.35;color:#FFFFFF">TP-Link MC111CS</a>
+<span style="font-size:13px;line-height:1.4;color:#A3A3A3">Медиаконвертер · 35 шт.</span>
+<span style="margin-top:auto;padding-top:10px;font-family:Unbounded,sans-serif;font-size:18px">36 981 ₸</span>
+</div>
+
+</div>
+
+<div class="pop " style="position:relative;display:flex;flex-direction:column;border:1px solid #1F1F1F;background:#0E0E0E;min-height:330px">
+<a href="web-product.html" class="pimg" style="display:block;position:relative;overflow:hidden;height:180px;background:#0B0B0B">
+<img class="i1" src="../img/srv_supermicro.jpg" alt="Supermicro SYS-221P-C9R" style="position:absolute;inset:0;width:100%;height:180px;object-fit:cover;display:block">
+<img class="i2" src="../img/srv_supermicro.jpg" alt="" style="position:absolute;inset:0;width:100%;height:180px;object-fit:cover;display:block;opacity:0">
+
+</a>
+<button class="plus " aria-label="Добавить в корзину" aria-expanded="false" style="position:absolute;right:10px;top:10px;height:40px;padding:0;cursor:pointer">
+<span class="pl" aria-hidden="true">+</span>
+<svg class="pc" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"></path><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle></svg>
+</button>
+<div style="padding:14px;display:flex;flex-direction:column;gap:6px;flex:1">
+<a href="web-product.html" style="font-size:15px;font-weight:500;line-height:1.35;color:#FFFFFF">Supermicro SYS-221P-C9R</a>
+<span style="font-size:13px;line-height:1.4;color:#A3A3A3">Сервер 2U · 3 шт.</span>
+<span style="margin-top:auto;padding-top:10px;font-family:Unbounded,sans-serif;font-size:18px">2 500 095 ₸</span>
+</div>
+
+</div>
+
+</div>
+</div>
+</section>
+
+
+<section id="calc" style="border-top:1px solid #1C1C1C">
+<div style="max-width:1320px;margin:0 auto;padding:80px 40px;display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
+<div style="flex:1 1 340px;display:flex;flex-direction:column;gap:18px;padding-top:8px">
+<div style="display:flex;align-items:center;gap:14px"><svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="#FFFFFF" aria-hidden="true"><defs><linearGradient id="cgl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C6A2F"></stop><stop offset="0.5" stop-color="#F0DCA6"></stop><stop offset="1" stop-color="#B8893E"></stop></linearGradient></defs><circle class="ld" cx="32" cy="32" r="28" stroke-width="3" pathLength="100" stroke-dasharray="100" transform="rotate(-90 32 32)"></circle><circle class="ld" cx="32" cy="32" r="16" stroke-width="4.4" pathLength="100" stroke-dasharray="100" transform="rotate(90 32 32)" style="animation-delay:.15s"></circle><circle class="lc" cx="32" cy="32" r="6" fill="url(#cgl)" stroke="none"></circle></svg><svg width="96" height="28" viewBox="-2 -4 164 48" fill="none" stroke="#FFFFFF" stroke-width="4.4" role="img" aria-label="TDN"><path d="M0 0H44M22 0V41.6"></path><path d="M58 0H82A20 20 0 0 1 82 40H58Z"></path><path d="M118 -1.6V41.6M158 -1.6V41.6M118 0L158 40"></path></svg></div>
+<h2 style="margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:44px;line-height:1.1">Калькулятор FTTH / GPON</h2>
+<p style="margin:0;font-size:16px;color:#C7C7C7;line-height:1.6;max-width:420px">Параметры сети → ведомость → корзина. Проверит инженер.</p>
+<div aria-label="Как считается: ONT делим на 32 — PON-порты, PON-порты делим на 8 — OLT" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:6px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;color:#E6E6E6"><span style="height:36px;padding:0 12px;border:1px solid #333333;background:#0E0E0E;display:flex;align-items:center">212 ONT</span><span aria-hidden="true" style="width:36px;height:36px;border:1px solid #5C4A22;background:#16120A;color:#D4AF6A;display:grid;place-items:center;font-size:16px">÷</span><span style="color:#A3A3A3">32</span><span aria-hidden="true" style="color:#D4AF6A">=</span><span style="height:36px;padding:0 12px;border:1px solid #333333;background:#0E0E0E;display:flex;align-items:center">7 PON</span><span aria-hidden="true" style="width:36px;height:36px;border:1px solid #5C4A22;background:#16120A;color:#D4AF6A;display:grid;place-items:center;font-size:16px">÷</span><span style="color:#A3A3A3">8</span><span aria-hidden="true" style="color:#D4AF6A">=</span><span style="height:36px;padding:0 12px;border:1px solid #D4AF6A;background:#16120A;color:#F0DCA6;display:flex;align-items:center">1 OLT</span></div>
+</div>
+<div style="flex:1 1 580px;min-width:0;position:relative;background:#0E0E0E;border:1px solid #262626;border-radius:0;padding:32px;display:flex;flex-direction:column;gap:24px;overflow:hidden">
+<div class="fiber" aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:1px"></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px">
+<label style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#9A9A9A">Домохозяйства, шт.<input type="number" min="1" value="320" style="height:52px;padding:0 16px;border-radius:0;border:1px solid #333333;background:#050505;color:#FFFFFF;font-size:18px"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#9A9A9A">Подключения, %<input type="number" min="0" max="100" value="60" style="height:52px;padding:0 16px;border-radius:0;border:1px solid #333333;background:#050505;color:#FFFFFF;font-size:18px"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#9A9A9A">Резерв ёмкости, %<input type="number" min="0" value="10" style="height:52px;padding:0 16px;border-radius:0;border:1px solid #333333;background:#050505;color:#FFFFFF;font-size:18px"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#9A9A9A">Длина участка, м<input type="number" min="0" value="1800" style="height:52px;padding:0 16px;border-radius:0;border:1px solid #333333;background:#050505;color:#FFFFFF;font-size:18px"></label>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#262626;border:1px solid #262626;border-radius:0;overflow:hidden">
+<div style="background:#0B0B0B;padding:20px;display:flex;flex-direction:column;gap:6px"><div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:34px">192</div><div style="font-size:13px;color:#9A9A9A">подключений</div></div>
+<div style="background:#0B0B0B;padding:20px;display:flex;flex-direction:column;gap:6px"><div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:34px">212</div><div style="font-size:13px;color:#9A9A9A">ONT с резервом</div></div>
+<div style="background:#0B0B0B;padding:20px;display:flex;flex-direction:column;gap:6px"><div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:34px">7</div><div style="font-size:13px;color:#9A9A9A">PON-портов</div></div>
+<div style="background:#0B0B0B;padding:20px;display:flex;flex-direction:column;gap:6px"><div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:34px">1</div><div style="font-size:13px;color:#9A9A9A">OLT</div></div>
+<div style="grid-column:1 / -1;background:#0B0B0B;padding:16px 20px;display:flex;align-items:baseline;gap:14px"><div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:26px">1&nbsp;980 м</div><div style="font-size:13px;color:#9A9A9A">кабеля с запасом 10%</div></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="#" class="btn btnw" style="height:52px;padding:0 26px;border-radius:0;background:#FFFFFF;color:#111111;display:flex;align-items:center;gap:10px;font-weight:500">Ведомость в корзину <span aria-hidden="true">→</span></a>
+<a class="btn" href="#help" style="height:52px;padding:0 26px;border-radius:0;border:1px solid #5C4A22;color:#F0DCA6;display:flex;align-items:center;font-weight:500">Проверить с инженером</a>
+</div>
+</div>
+</div>
+</section>
+
+
+<section id="help" style="border-top:1px solid #1C1C1C">
+<div style="max-width:1320px;margin:0 auto;padding:80px 40px;display:flex;flex-direction:column;gap:28px">
+<h2 style="margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:44px">Кабинет и помощь</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">
+<div style="background:#0E0E0E;border:1px solid #262626;border-radius:0;padding:32px;display:flex;flex-direction:column;gap:14px;min-height:220px">
+<div style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#A3A3A3">ДЛЯ БИЗНЕСА</div>
+<div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:26px;line-height:1.2">Кабинет организации</div>
+<a class="btn btnw" href="web-login-business.html" style="margin-top:auto;align-self:flex-start;height:52px;padding:0 24px;border-radius:0;background:#FFFFFF;color:#111111;display:flex;align-items:center;gap:10px;font-weight:600">Вход для бизнеса <span aria-hidden="true">→</span></a>
+</div>
+<div style="background:#0E0E0E;border:1px solid #262626;border-radius:0;padding:32px;display:flex;flex-direction:column;gap:14px;min-height:220px">
+<div style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#A3A3A3">ДЛЯ ДОМА</div>
+<div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:26px;line-height:1.2">Частным клиентам и мастерам</div>
+<a class="btn" href="web-login-personal.html" style="margin-top:auto;align-self:flex-start;height:52px;padding:0 24px;border-radius:0;border:1px solid #5A5A5A;display:flex;align-items:center;gap:10px;font-weight:500">Вход по телефону <span aria-hidden="true">→</span></a>
+</div>
+<div style="position:relative;border-radius:0;padding:32px;display:flex;flex-direction:column;gap:14px;min-height:220px;background:radial-gradient(ellipse at 80% 0%,#2A2110 0%,#100D07 55%);border:1px solid #5C4A22;overflow:hidden">
+<div style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#D4AF6A">КОНСУЛЬТАЦИЯ</div>
+<div style="display:flex;align-items:center;gap:14px">
+<div style="position:relative;width:56px;height:56px;border-radius:999px;flex:none"><img src="../img/manager-photo.jpg" alt="" style="object-fit:cover;width:56px;height:56px;border-radius:999px;display:block;box-shadow:0 0 0 2px #D4AF6A"><span class="ping" aria-hidden="true" style="position:absolute;right:1px;bottom:1px;width:12px;height:12px;border-radius:999px;background:#5FD08B;border:2px solid #100D07"></span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:22px;line-height:1.2">Инженер на связи</div></div>
+</div>
+<div style="margin-top:auto;display:flex;flex-wrap:wrap;gap:10px">
+<a class="btn" href="#" style="height:52px;padding:0 22px;border-radius:0;background:linear-gradient(135deg,#8C6A2F 0%,#F0DCA6 45%,#B8893E 72%,#F3E2B3 100%);color:#111111;display:flex;align-items:center;gap:8px;font-weight:600">Написать инженеру</a>
+<a class="btn" href="#" style="height:52px;padding:0 20px;border-radius:0;border:1px solid #5C4A22;color:#F0DCA6;display:flex;align-items:center;font-weight:500">Заказать звонок</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+
+<section style="border-top:1px solid #1C1C1C;background:radial-gradient(ellipse at 50% 0%,#17130A 0%,#050505 60%)">
+<div style="max-width:1320px;margin:0 auto;padding:72px 40px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end">
+<h2 style="margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:36px">Подарки к закупке</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px">
+
+<a href="#" class="tile" style="display:flex;align-items:center;gap:18px;padding:18px 22px 18px 14px;border-radius:0;border:1px solid #2E2616;background:#0E0E0E">
+<div style="flex:none;width:118px;height:130px;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(circle at 50% 70%,rgba(212,175,106,0.22) 0%,rgba(14,14,14,0) 65%)">
+<svg class="bob" width="96" height="106" viewBox="0 0 190 210" aria-hidden="true" style="animation-delay:0s">
+<defs><linearGradient id="gg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C6A2F"></stop><stop offset="0.45" stop-color="#F0DCA6"></stop><stop offset="0.72" stop-color="#B8893E"></stop><stop offset="1" stop-color="#F3E2B3"></stop></linearGradient></defs>
+<rect x="28" y="92" width="134" height="106" rx="6" fill="#F4F4F4"></rect>
+<rect x="20" y="72" width="150" height="30" rx="6" fill="#F4F4F4"></rect>
+<rect x="28" y="92" width="134" height="12" fill="#000000" opacity="0.18"></rect>
+<rect x="84" y="72" width="22" height="126" fill="url(#gg1)"></rect>
+<path d="M95 72C78 44 50 40 50 58c0 12 24 14 45 14zM95 72c17-28 45-32 45-14 0 12-24 14-45 14z" fill="none" stroke="url(#gg1)" stroke-width="8" stroke-linejoin="round"></path>
+<circle cx="95" cy="72" r="9" fill="url(#gg1)"></circle>
+</svg>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+<div style="align-self:flex-start;padding:5px 10px;border-radius:0;border:1px solid #5C4A22;color:#D4AF6A;font-size:12px">Первый заказ</div>
+<div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:18px;line-height:1.3">Набор патч-кордов в подарок</div>
+</div>
+</a>
+
+<a href="#" class="tile" style="display:flex;align-items:center;gap:18px;padding:18px 22px 18px 14px;border-radius:0;border:1px solid #2E2616;background:#0E0E0E">
+<div style="flex:none;width:118px;height:130px;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(circle at 50% 70%,rgba(229,50,45,0.24) 0%,rgba(14,14,14,0) 65%)">
+<svg class="bob" width="96" height="106" viewBox="0 0 190 210" aria-hidden="true" style="animation-delay:.6s">
+<defs><linearGradient id="gg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C6A2F"></stop><stop offset="0.45" stop-color="#F0DCA6"></stop><stop offset="0.72" stop-color="#B8893E"></stop><stop offset="1" stop-color="#F3E2B3"></stop></linearGradient></defs>
+<rect x="28" y="92" width="134" height="106" rx="6" fill="#C9302C"></rect>
+<rect x="20" y="72" width="150" height="30" rx="6" fill="#C9302C"></rect>
+<rect x="28" y="92" width="134" height="12" fill="#000000" opacity="0.18"></rect>
+<rect x="84" y="72" width="22" height="126" fill="url(#gg2)"></rect>
+<path d="M95 72C78 44 50 40 50 58c0 12 24 14 45 14zM95 72c17-28 45-32 45-14 0 12-24 14-45 14z" fill="none" stroke="url(#gg2)" stroke-width="8" stroke-linejoin="round"></path>
+<circle cx="95" cy="72" r="9" fill="url(#gg2)"></circle>
+</svg>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+<div style="align-self:flex-start;padding:5px 10px;border-radius:0;border:1px solid #5C4A22;color:#D4AF6A;font-size:12px">Проект из калькулятора</div>
+<div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:18px;line-height:1.3">Инженерная проверка бесплатно</div>
+</div>
+</a>
+
+<a href="#" class="tile" style="display:flex;align-items:center;gap:18px;padding:18px 22px 18px 14px;border-radius:0;border:1px solid #2E2616;background:#0E0E0E">
+<div style="flex:none;width:118px;height:130px;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(circle at 50% 70%,rgba(212,175,106,0.32) 0%,rgba(14,14,14,0) 65%)">
+<svg class="bob" width="96" height="106" viewBox="0 0 190 210" aria-hidden="true" style="animation-delay:1.2s">
+<defs><linearGradient id="gg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C6A2F"></stop><stop offset="0.45" stop-color="#F0DCA6"></stop><stop offset="0.72" stop-color="#B8893E"></stop><stop offset="1" stop-color="#F3E2B3"></stop></linearGradient></defs>
+<rect x="28" y="92" width="134" height="106" rx="6" fill="#1C1C1C"></rect>
+<rect x="20" y="72" width="150" height="30" rx="6" fill="#1C1C1C"></rect>
+<rect x="28" y="92" width="134" height="12" fill="#000000" opacity="0.18"></rect>
+<rect x="84" y="72" width="22" height="126" fill="url(#gg3)"></rect>
+<path d="M95 72C78 44 50 40 50 58c0 12 24 14 45 14zM95 72c17-28 45-32 45-14 0 12-24 14-45 14z" fill="none" stroke="url(#gg3)" stroke-width="8" stroke-linejoin="round"></path>
+<circle cx="95" cy="72" r="9" fill="url(#gg3)"></circle>
+</svg>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+<div style="align-self:flex-start;padding:5px 10px;border-radius:0;border:1px solid #5C4A22;color:#D4AF6A;font-size:12px">Премиум-партнёр</div>
+<div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:18px;line-height:1.3">Персональные условия</div>
+</div>
+</a>
+
+</div>
+</div>
+</section>
+
+
+<section style="border-top:1px solid #1C1C1C;overflow:hidden">
+<div style="max-width:1320px;margin:0 auto;padding:72px 40px 0;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-end">
+<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:20px;padding-bottom:72px">
+<h2 style="margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:40px;line-height:1.1">Закупки в кармане</h2>
+<p style="margin:0;font-size:15px;color:#C7C7C7;line-height:1.6;max-width:440px">Корзина, проекты и статусы — в телефоне.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;padding-top:4px">
+<a href="#" class="btnw" style="height:60px;padding:0 20px 0 16px;border-radius:0;background:#FFFFFF;color:#111111;display:flex;align-items:center;gap:12px">
+<svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#111111" stroke-width="1.8" aria-hidden="true"><rect x="9" y="3" width="14" height="26" rx="3.5"></rect><path d="M14 25h4"></path><path d="M16 9v9M12.5 14.5L16 18l3.5-3.5"></path></svg>
+<span style="display:flex;flex-direction:column;line-height:1.15"><span style="font-size:12px;color:#555555">Загрузите в</span><span style="font-size:18px;font-weight:600">App Store</span></span>
+</a>
+<a href="#" style="height:60px;padding:0 20px 0 16px;border-radius:0;border:1px solid #3A3A3A;background:#121212;display:flex;align-items:center;gap:12px">
+<svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#FFFFFF" stroke-width="1.8" aria-hidden="true"><rect x="5" y="9" width="22" height="18" rx="4"></rect><path d="M10 9l-2.5-4M22 9l2.5-4"></path><circle cx="12" cy="15" r="1.2" fill="#FFFFFF" stroke="none"></circle><circle cx="20" cy="15" r="1.2" fill="#FFFFFF" stroke="none"></circle><path d="M16 17v6M13.5 20.5L16 23l2.5-2.5"></path></svg>
+<span style="display:flex;flex-direction:column;line-height:1.15"><span style="font-size:12px;color:#A3A3A3">Доступно в</span><span style="font-size:18px;font-weight:600">Google Play</span></span>
+</a>
+<div data-picture-slot="contain" style="width:60px;height:60px;border-radius:0;background:#1A1A1A;border:1px dashed #444444;display:flex;align-items:center;justify-content:center;font-size:12px;color:#BDBDBD">QR</div>
+</div>
+</div>
+<div style="flex:1 1 480px;position:relative;height:470px;min-width:0">
+<div class="bob" style="position:absolute;left:8%;top:70px;width:240px;height:518px;border-radius:38px;border:7px solid #1F1F1F;outline:1px solid #3A3A3A;overflow:hidden;background:#0B0B0B;transform:rotate(-6deg);animation-delay:1.2s">
+<div style="width:390px;height:844px;transform:scale(0.5795);transform-origin:0 0">
+<div style="width:390px;height:844px;box-sizing:border-box;background:#0B0B0B;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden">
+
+<div style="padding:50px 20px 0;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:8px">
+<a href="app-home.html" aria-label="Назад" style="width:44px;height:44px;margin-left:-10px;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="font-size:12px;color:#A3A3A3;margin-left:auto">Черновик · сохранено</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<h1 style="margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:24px">Расчёт проекта</h1>
+<div style="font-size:13px;color:#A3A3A3">Частный сектор, 320 домов · v3</div>
+</div>
+<div style="display:flex;gap:4px;background:#161616;border:1px solid #262626;border-radius:0;padding:4px">
+<button aria-pressed="true" style="flex:1;height:40px;border:0;border-radius:0;background:#FFFFFF;color:#111111;font-size:13px;font-weight:500">FTTH / GPON</button>
+<button disabled="" style="flex:1;height:40px;border:0;border-radius:0;background:transparent;color:#8A8A8A;font-size:13px">XGS-PON · скоро</button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#A3A3A3">Домохозяйства<input type="number" value="320" style="height:46px;padding:0 14px;border-radius:0;border:1px solid #333333;background:#141414;color:#FFFFFF;font-size:17px;min-width:0"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#A3A3A3">Подключение, %<input type="number" value="60" style="height:46px;padding:0 14px;border-radius:0;border:1px solid #333333;background:#141414;color:#FFFFFF;font-size:17px;min-width:0"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#A3A3A3">Резерв ёмкости, %<input type="number" value="10" style="height:46px;padding:0 14px;border-radius:0;border:1px solid #333333;background:#141414;color:#FFFFFF;font-size:17px;min-width:0"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#A3A3A3">Длина участка, м<input type="number" value="1800" style="height:46px;padding:0 14px;border-radius:0;border:1px solid #333333;background:#141414;color:#FFFFFF;font-size:17px;min-width:0"></label>
+</div>
+<div style="font-size:12px;color:#A3A3A3">Деление 1:32 · OLT на 8 портов · запас кабеля 10%</div>
+
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #262626;border-radius:0;overflow:hidden">
+<div style="padding:12px 10px;display:flex;flex-direction:column;gap:2px;border-right:1px solid #262626"><span style="font-family:Unbounded,sans-serif;font-weight:300;font-size:22px">192</span><span style="font-size:12px;color:#A3A3A3">подключ.</span></div>
+<div style="padding:12px 10px;display:flex;flex-direction:column;gap:2px;border-right:1px solid #262626"><span style="font-family:Unbounded,sans-serif;font-weight:300;font-size:22px">212</span><span style="font-size:12px;color:#A3A3A3">ONT</span></div>
+<div style="padding:12px 10px;display:flex;flex-direction:column;gap:2px;border-right:1px solid #262626"><span style="font-family:Unbounded,sans-serif;font-weight:300;font-size:22px">7</span><span style="font-size:12px;color:#A3A3A3">PON-порт.</span></div>
+<div style="padding:12px 10px;display:flex;flex-direction:column;gap:2px"><span style="font-family:Unbounded,sans-serif;font-weight:300;font-size:22px">1</span><span style="font-size:12px;color:#A3A3A3">OLT</span></div>
+</div>
+
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;font-size:12px;color:#A3A3A3;padding-bottom:6px"><span>Ведомость материалов</span><span>3&nbsp;892&nbsp;900 ₸</span></div>
+
+<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #1F1F1F;font-size:14px">
+<span aria-hidden="true" style="width:8px;height:8px;border-radius:999px;background:#FFFFFF;flex:none"></span>
+<span style="flex:1;min-width:0">ONT GPON 1GE</span>
+<span style="color:#C7C7C7">212 шт.</span>
+</div>
+
+<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #1F1F1F;font-size:14px">
+<span aria-hidden="true" style="width:8px;height:8px;border-radius:999px;background:#4FA3E0;flex:none"></span>
+<span style="flex:1;min-width:0">Модуль SFP GPON B+</span>
+<span style="color:#C7C7C7">7 шт.</span>
+</div>
+
+<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #1F1F1F;font-size:14px">
+<span aria-hidden="true" style="width:8px;height:8px;border-radius:999px;background:#8A8A8A;flex:none"></span>
+<span style="flex:1;min-width:0">Делитель PLC 1:32</span>
+<span style="color:#C7C7C7">7 шт.</span>
+</div>
+
+<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #1F1F1F;font-size:14px">
+<span aria-hidden="true" style="width:8px;height:8px;border-radius:999px;background:#F2C230;flex:none"></span>
+<span style="flex:1;min-width:0">Кабель, участок</span>
+<span style="color:#C7C7C7">1&nbsp;980 м</span>
+</div>
+
+<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #1F1F1F;font-size:14px">
+<span aria-hidden="true" style="width:8px;height:8px;border-radius:999px;background:#8A8A8A;flex:none"></span>
+<span style="flex:1;min-width:0">OLT на 8 портов</span>
+<span style="color:#C7C7C7">1 шт.</span>
+</div>
+
+</div>
+</div>
+
+<div style="position:absolute;left:0;right:0;bottom:0;padding:14px 20px 30px;background:#0F0F0F;border-top:1px solid #222222;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;gap:10px">
+<a class="btn" href="app-cart.html" style="flex:1;height:50px;border-radius:0;background:#FFFFFF;color:#111111;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:500;font-size:15px">В корзину <span aria-hidden="true">→</span></a>
+<a class="btn" href="#" style="height:50px;padding:0 16px;border-radius:0;border:1px solid #3A3A3A;display:flex;align-items:center;font-size:14px">Инженеру</a>
+</div>
+<div style="font-size:12px;color:#A3A3A3;text-align:center">Предварительный расчёт · проверит инженер TDN</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bob" style="position:absolute;right:10%;top:10px;width:240px;height:518px;border-radius:38px;border:7px solid #2A2A2A;outline:1px solid #4A4A4A;overflow:hidden;background:#0B0B0B;box-shadow:0 40px 80px rgba(0,0,0,0.6)">
+<div style="width:390px;height:844px;transform:scale(0.5795);transform-origin:0 0">
+<div style="width:390px;height:844px;box-sizing:border-box;background:#0B0B0B;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden">
+
+<div style="padding:54px 20px 0;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:10px">
+<svg width="74" height="22" viewBox="-2 -4 164 48" fill="none" stroke="#FFFFFF" stroke-width="4.4" role="img" aria-label="TDN"><path d="M0 0H44M22 0V41.6"></path><path d="M58 0H82A20 20 0 0 1 82 40H58Z"></path><circle cx="78" cy="20" r="4.4" fill="#D4AF6A" stroke="none"></circle><path d="M118 -1.6V41.6M158 -1.6V41.6M118 0L158 40"></path></svg>
+<a href="#" style="margin-left:auto;height:36px;padding:0 12px;border-radius:0;border:1px solid #2E2E2E;display:flex;align-items:center;gap:6px;font-size:12px;color:#C7C7C7">ТОО «Ваша компания» <span aria-hidden="true">▾</span></a>
+<button aria-label="Уведомления, есть новые" style="position:relative;width:44px;height:44px;border-radius:999px;border:1px solid #2E2E2E;background:transparent;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"></path><path d="M10 20.5a2 2 0 004 0"></path></svg><span aria-hidden="true" style="position:absolute;right:10px;top:10px;width:8px;height:8px;border-radius:999px;background:#F2C230"></span></button>
+</div>
+<a href="#" style="height:50px;border-radius:0;background:#161616;border:1px solid #262626;display:flex;align-items:center;gap:10px;padding:0 16px;color:#8A8A8A;font-size:15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>Название, артикул, параметр</a>
+</div>
+
+<div style="padding:18px 20px 0">
+<a href="app-calc.html" class="card" style="display:block;position:relative;height:190px;border-radius:0;overflow:hidden;border:1px solid #262626">
+<img src="../img/hero.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%">
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,#0B0B0B 38%,rgba(11,11,11,0.55) 62%,rgba(11,11,11,0.1) 90%)"></div>
+<div style="position:relative;padding:18px;display:flex;flex-direction:column;gap:8px;height:100%;box-sizing:border-box">
+<div style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#A3A3A3">АКТИВНЫЙ ПРОЕКТ</div>
+<div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:17px;line-height:1.3;max-width:190px">FTTH · частный сектор, 320 домов</div>
+<div style="font-size:13px;color:#C7C7C7;max-width:190px">Черновик · 212 ONT · 7 портов</div>
+<div style="margin-top:auto;align-self:flex-start;height:36px;padding:0 14px;border-radius:0;background:#FFFFFF;color:#111111;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500">Продолжить расчёт <span aria-hidden="true">→</span></div>
+</div>
+</a>
+</div>
+
+<div style="padding:24px 20px 10px;display:flex;justify-content:space-between;align-items:baseline">
+<h2 style="margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:18px">Коллекции</h2>
+<a href="#" style="font-size:13px;color:#A3A3A3">Весь каталог</a>
+</div>
+<div style="display:flex;gap:10px;padding:0 20px;overflow:hidden">
+
+<a href="#" class="card" style="flex:none;width:132px;border-radius:0;overflow:hidden;background:#141414;border:1px solid #222222">
+<div style="overflow:hidden;height:104px"><img src="../img/ont2.jpg" alt="" style="width:132px;height:104px;object-fit:cover;display:block"></div>
+<div style="padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px">
+<span aria-hidden="true" style="width:8px;height:8px;border-radius:999px;background:#FFFFFF"></span>
+<span style="font-size:13px;line-height:1.3">Абонентские ONT</span>
+</div>
+</a>
+
+<a href="#" class="card" style="flex:none;width:132px;border-radius:0;overflow:hidden;background:#141414;border:1px solid #222222">
+<div style="overflow:hidden;height:104px"><img src="../img/closure2.jpg" alt="" style="width:132px;height:104px;object-fit:cover;display:block"></div>
+<div style="padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px">
+<span aria-hidden="true" style="width:8px;height:8px;border-radius:999px;background:#E5322D"></span>
+<span style="font-size:13px;line-height:1.3">Оптические муфты</span>
+</div>
+</a>
+
+<a href="#" class="card" style="flex:none;width:132px;border-radius:0;overflow:hidden;background:#141414;border:1px solid #222222">
+<div style="overflow:hidden;height:104px"><img src="../img/cable.jpg" alt="" style="width:132px;height:104px;object-fit:cover;display:block"></div>
+<div style="padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px">
+<span aria-hidden="true" style="width:8px;height:8px;border-radius:999px;background:#F2C230"></span>
+<span style="font-size:13px;line-height:1.3">Кабель и патч-корды</span>
+</div>
+</a>
+
+<a href="#" class="card" style="flex:none;width:132px;border-radius:0;overflow:hidden;background:#141414;border:1px solid #222222">
+<div style="overflow:hidden;height:104px"><img src="../img/sfp2.jpg" alt="" style="width:132px;height:104px;object-fit:cover;display:block"></div>
+<div style="padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px">
+<span aria-hidden="true" style="width:8px;height:8px;border-radius:999px;background:#4FA3E0"></span>
+<span style="font-size:13px;line-height:1.3">Оптические модули</span>
+</div>
+</a>
+
+</div>
+
+<div style="padding:22px 20px 0">
+<a href="app-cart.html" class="card" style="display:flex;align-items:center;gap:14px;padding:16px;border-radius:0;background:#141414;border:1px solid #262626">
+<div style="width:44px;height:44px;border-radius:0;background:#1F1F1F;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2C230" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg></div>
+<div style="display:flex;flex-direction:column;gap:4px;flex:1;min-width:0">
+<div style="font-size:14px;font-weight:500">Заказ ждёт согласования</div>
+<div style="font-size:13px;color:#A3A3A3">3 позиции · 2 626 200 ₸ · финансист</div>
+</div>
+<span aria-hidden="true" style="color:#8A8A8A">›</span>
+</a>
+</div>
+
+<div style="position:absolute;left:16px;bottom:20px">
+<nav aria-label="Нижняя навигация" style="width:358px;height:64px;box-sizing:border-box;padding:7px;background:#0E0E0E;border:1px solid #2E2E2E;box-shadow:0 18px 40px rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:space-between;font-family:Inter,system-ui,sans-serif">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<linearGradient id="tbIdle" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="0.55" stop-color="#C9C9C9"></stop><stop offset="1" stop-color="#6E6E6E"></stop></linearGradient>
+<linearGradient id="tbAct" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#FBEFC8"></stop><stop offset="0.5" stop-color="#D4AF6A"></stop><stop offset="1" stop-color="#7A5A24"></stop></linearGradient>
+</defs></svg>
+
+<a href="app-home.html" aria-label="Главная" class="tb" style="height:48px;min-width:48px;padding:0 14px;background:#1A150B;border:1px solid #5C4A22;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none">
+<svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 13.5L14 5l10 8.5V24a1.5 1.5 0 01-1.5 1.5h-17A1.5 1.5 0 014 24z" fill="url(#tbAct)"></path><rect x="11.5" y="17" width="5" height="8.5" rx="1" fill="#000000" opacity="0.35"></rect><path d="M4.6 13.2L14 5.5l9.4 7.7" fill="none" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="1"></path></svg>
+<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#F0DCA6">ГЛАВНАЯ</span>
+</a>
+
+<a href="web-catalog.html" aria-label="Каталог" class="tb" style="height:48px;min-width:48px;padding:0 0;background:transparent;border:1px solid transparent;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none">
+<svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="9" height="9" rx="1.5" fill="url(#tbIdle)"></rect><rect x="15" y="4" width="9" height="9" rx="1.5" fill="url(#tbIdle)" opacity="0.8"></rect><rect x="4" y="15" width="9" height="9" rx="1.5" fill="url(#tbIdle)" opacity="0.8"></rect><rect x="15" y="15" width="9" height="9" rx="1.5" fill="url(#tbIdle)" opacity="0.6"></rect><path d="M4.6 4.6h7.8M15.6 4.6h7.8" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="1"></path></svg>
+
+</a>
+
+<a href="app-calc.html" aria-label="Проекты" class="tb" style="height:48px;min-width:48px;padding:0 0;background:transparent;border:1px solid transparent;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none">
+<svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><path d="M7.5 3.5h9.5l5 5V24a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 016 24V5a1.5 1.5 0 011.5-1.5z" fill="url(#tbIdle)"></path><path d="M17 3.5v5h5z" fill="#000000" opacity="0.3"></path><path d="M10 14h8M10 18h8M10 22h5" stroke="#000000" stroke-opacity="0.4" stroke-width="1.6" stroke-linecap="round"></path></svg>
+
+</a>
+
+<a href="app-cart.html" aria-label="Корзина, 3 позиции" class="tb" style="position:relative;height:48px;min-width:48px;padding:0 0;background:transparent;border:1px solid transparent;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none">
+<svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><path d="M2.5 4.5h3l2.6 12" fill="none" stroke="url(#tbIdle)" stroke-width="2.2" stroke-linecap="round"></path><path d="M6 8h18l-2.2 9.5a2 2 0 01-2 1.5H10a2 2 0 01-2-1.6z" fill="url(#tbIdle)"></path><path d="M6.6 8.6h16.6" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="1"></path><circle cx="10.5" cy="23" r="2.2" fill="url(#tbIdle)"></circle><circle cx="19.5" cy="23" r="2.2" fill="url(#tbIdle)"></circle></svg>
+
+<span aria-hidden="true" style="position:absolute;right:4px;top:4px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;background:#D4AF6A;color:#111111;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">3</span>
+</a>
+
+<a href="#" aria-label="Профиль" class="tb" style="height:48px;min-width:48px;padding:0 0;background:transparent;border:1px solid transparent;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none">
+<svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="9.5" r="5" fill="url(#tbIdle)"></circle><path d="M4.5 25c1.2-5 4.8-8 9.5-8s8.3 3 9.5 8z" fill="url(#tbIdle)"></path><path d="M10.6 7.2a4.4 4.4 0 016.8 0" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="1"></path></svg>
+
+</a>
+</nav>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+
+<footer style="border-top:1px solid #1C1C1C">
+<div style="max-width:1320px;margin:0 auto;padding:48px 40px 32px;display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:12px;flex:1 1 260px">
+<svg width="96" height="28" viewBox="-2 -4 164 48" fill="none" stroke="#FFFFFF" stroke-width="4" role="img" aria-label="TDN"><path d="M0 0H44M22 0V41.6"></path><path d="M58 0H82A20 20 0 0 1 82 40H58Z"></path><circle cx="78" cy="20" r="4" fill="#D4AF6A" stroke="none"></circle><path d="M118 -1.6V41.6M158 -1.6V41.6M118 0L158 40"></path></svg>
+<div style="font-size:14px;color:#8A8A8A;line-height:1.6;max-width:300px">Build what connects.</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:14px"><div style="color:#8A8A8A">Каталог</div><a href="#">Активное оборудование</a><a href="#">Оптика и пассив</a><a href="#">Кабели</a></div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:14px"><div style="color:#8A8A8A">Решения</div><a href="#">FTTH / GPON</a><a href="#">Типовые комплекты</a><a href="#calc">Калькулятор</a></div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:14px"><div style="color:#8A8A8A">Клиентам</div><a href="#">Оплата и доставка</a><a href="#">Документы</a><a href="#help">Консультация</a></div>
+</div>
+<div style="max-width:1320px;margin:0 auto;padding:0 40px 36px;font-size:13px;color:#8A8A8A">© TDN · Публичная оферта · Политика персональных данных</div>
+</footer>
+
+
+<a href="web-support.html" class="mgr" aria-label="Ваш инженер-консультант, онлайн. Написать" style="position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:6;height:66px;box-sizing:border-box;padding:9px;background:#16120A;border:1px solid #5C4A22;border-right:0;box-shadow:0 18px 40px rgba(0,0,0,.55);display:flex;align-items:center;gap:14px;overflow:hidden;text-decoration:none">
+<span style="position:relative;flex:none;width:48px;height:48px">
+<img src="../img/manager-photo.jpg" alt="" style="object-fit:cover;position:absolute;inset:0;width:48px;height:48px;border-radius:999px;display:block;box-shadow:0 0 0 2px #D4AF6A">
+<span class="ping" aria-hidden="true" style="position:absolute;right:0;bottom:0;width:12px;height:12px;border-radius:999px;background:#2E9E5B;border:2px solid #16120A"></span>
+</span>
+<span class="mt" style="display:flex;flex-direction:column;gap:3px;white-space:nowrap"><span style="font-size:14px;font-weight:600;color:#F0DCA6">Амир · инженер TDN</span><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:0.05em;color:#C9B68C">ОНЛАЙН · НАПИСАТЬ →</span></span>
+</a>
+</div>
+
+</div>
+
+<!-- ============================================================
+  Демо-логика экрана. Разметка выше уже отрисована; ниже — тот же
+  экран как шаблон + класс с состоянием, чтобы работали клики,
+  слайдер, калькулятор. Переносите логику в свой фреймворк.
+============================================================= -->
+<template id="tpl-AppCalc">
+<div style="width:390px;height:844px;box-sizing:border-box;background:#0B0B0B;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden">
+
+<div style="padding:50px 20px 0;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:8px">
+<a href="app-home.html" aria-label="Назад" style="width:44px;height:44px;margin-left:-10px;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="font-size:12px;color:#A3A3A3;margin-left:auto">Черновик · сохранено</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<h1 style="margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:24px">Расчёт проекта</h1>
+<div style="font-size:13px;color:#A3A3A3">Частный сектор, 320 домов · v3</div>
+</div>
+<div style="display:flex;gap:4px;background:#161616;border:1px solid #262626;border-radius:0;padding:4px">
+<button aria-pressed="true" style="flex:1;height:40px;border:0;border-radius:0;background:#FFFFFF;color:#111111;font-size:13px;font-weight:500">FTTH / GPON</button>
+<button disabled="" style="flex:1;height:40px;border:0;border-radius:0;background:transparent;color:#8A8A8A;font-size:13px">XGS-PON · скоро</button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#A3A3A3">Домохозяйства<input type="number" value="{{n}}" onChange="{{setN}}" style="height:46px;padding:0 14px;border-radius:0;border:1px solid #333333;background:#141414;color:#FFFFFF;font-size:17px;min-width:0"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#A3A3A3">Подключение, %<input type="number" value="{{p}}" onChange="{{setP}}" style="height:46px;padding:0 14px;border-radius:0;border:1px solid #333333;background:#141414;color:#FFFFFF;font-size:17px;min-width:0"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#A3A3A3">Резерв ёмкости, %<input type="number" value="{{r}}" onChange="{{setR}}" style="height:46px;padding:0 14px;border-radius:0;border:1px solid #333333;background:#141414;color:#FFFFFF;font-size:17px;min-width:0"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#A3A3A3">Длина участка, м<input type="number" value="{{l}}" onChange="{{setL}}" style="height:46px;padding:0 14px;border-radius:0;border:1px solid #333333;background:#141414;color:#FFFFFF;font-size:17px;min-width:0"></label>
+</div>
+<div style="font-size:12px;color:#A3A3A3">Деление 1:32 · OLT на 8 портов · запас кабеля 10%</div>
+
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #262626;border-radius:0;overflow:hidden">
+<div style="padding:12px 10px;display:flex;flex-direction:column;gap:2px;border-right:1px solid #262626"><span style="font-family:Unbounded,sans-serif;font-weight:300;font-size:22px">{{a}}</span><span style="font-size:12px;color:#A3A3A3">подключ.</span></div>
+<div style="padding:12px 10px;display:flex;flex-direction:column;gap:2px;border-right:1px solid #262626"><span style="font-family:Unbounded,sans-serif;font-weight:300;font-size:22px">{{c}}</span><span style="font-size:12px;color:#A3A3A3">ONT</span></div>
+<div style="padding:12px 10px;display:flex;flex-direction:column;gap:2px;border-right:1px solid #262626"><span style="font-family:Unbounded,sans-serif;font-weight:300;font-size:22px">{{q}}</span><span style="font-size:12px;color:#A3A3A3">PON-порт.</span></div>
+<div style="padding:12px 10px;display:flex;flex-direction:column;gap:2px"><span style="font-family:Unbounded,sans-serif;font-weight:300;font-size:22px">{{olt}}</span><span style="font-size:12px;color:#A3A3A3">OLT</span></div>
+</div>
+
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;font-size:12px;color:#A3A3A3;padding-bottom:6px"><span>Ведомость материалов</span><span>{{total}} ₸</span></div>
+<sc-for list="{{bom}}" as="b" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #1F1F1F;font-size:14px">
+<span aria-hidden="true" style="width:8px;height:8px;border-radius:999px;background:{{b.dot}};flex:none"></span>
+<span style="flex:1;min-width:0">{{b.name}}</span>
+<span style="color:#C7C7C7">{{b.qty}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="position:absolute;left:0;right:0;bottom:0;padding:14px 20px 30px;background:#0F0F0F;border-top:1px solid #222222;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;gap:10px">
+<a class="btn" href="app-cart.html" style="flex:1;height:50px;border-radius:0;background:#FFFFFF;color:#111111;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:500;font-size:15px">В корзину <span aria-hidden="true">→</span></a>
+<a class="btn" href="#" style="height:50px;padding:0 16px;border-radius:0;border:1px solid #3A3A3A;display:flex;align-items:center;font-size:14px">Инженеру</a>
+</div>
+<div style="font-size:12px;color:#A3A3A3;text-align:center">Предварительный расчёт · проверит инженер TDN</div>
+</div>
+</div>
+</template>
+<template id="tpl-AppHome">
+<div style="width:390px;height:844px;box-sizing:border-box;background:#0B0B0B;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden">
+
+<div style="padding:54px 20px 0;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:10px">
+<svg width="74" height="22" viewBox="-2 -4 164 48" fill="none" stroke="#FFFFFF" stroke-width="4.4" role="img" aria-label="TDN"><path d="M0 0H44M22 0V41.6"></path><path d="M58 0H82A20 20 0 0 1 82 40H58Z"></path><circle cx="78" cy="20" r="4.4" fill="#D4AF6A" stroke="none"></circle><path d="M118 -1.6V41.6M158 -1.6V41.6M118 0L158 40"></path></svg>
+<a href="#" style="margin-left:auto;height:36px;padding:0 12px;border-radius:0;border:1px solid #2E2E2E;display:flex;align-items:center;gap:6px;font-size:12px;color:#C7C7C7">ТОО «Ваша компания» <span aria-hidden="true">▾</span></a>
+<button aria-label="Уведомления, есть новые" style="position:relative;width:44px;height:44px;border-radius:999px;border:1px solid #2E2E2E;background:transparent;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"></path><path d="M10 20.5a2 2 0 004 0"></path></svg><span aria-hidden="true" style="position:absolute;right:10px;top:10px;width:8px;height:8px;border-radius:999px;background:#F2C230"></span></button>
+</div>
+<a href="#" style="height:50px;border-radius:0;background:#161616;border:1px solid #262626;display:flex;align-items:center;gap:10px;padding:0 16px;color:#8A8A8A;font-size:15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>Название, артикул, параметр</a>
+</div>
+
+<div style="padding:18px 20px 0">
+<a href="app-calc.html" class="card" style="display:block;position:relative;height:190px;border-radius:0;overflow:hidden;border:1px solid #262626">
+<img src="../img/hero.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%">
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,#0B0B0B 38%,rgba(11,11,11,0.55) 62%,rgba(11,11,11,0.1) 90%)"></div>
+<div style="position:relative;padding:18px;display:flex;flex-direction:column;gap:8px;height:100%;box-sizing:border-box">
+<div style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#A3A3A3">АКТИВНЫЙ ПРОЕКТ</div>
+<div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:17px;line-height:1.3;max-width:190px">FTTH · частный сектор, 320 домов</div>
+<div style="font-size:13px;color:#C7C7C7;max-width:190px">Черновик · 212 ONT · 7 портов</div>
+<div style="margin-top:auto;align-self:flex-start;height:36px;padding:0 14px;border-radius:0;background:#FFFFFF;color:#111111;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500">Продолжить расчёт <span aria-hidden="true">→</span></div>
+</div>
+</a>
+</div>
+
+<div style="padding:24px 20px 10px;display:flex;justify-content:space-between;align-items:baseline">
+<h2 style="margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:18px">Коллекции</h2>
+<a href="#" style="font-size:13px;color:#A3A3A3">Весь каталог</a>
+</div>
+<div style="display:flex;gap:10px;padding:0 20px;overflow:hidden">
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="4">
+<a href="#" class="card" style="flex:none;width:132px;border-radius:0;overflow:hidden;background:#141414;border:1px solid #222222">
+<div style="overflow:hidden;height:104px"><img src="{{c.img}}" alt="" style="width:132px;height:104px;object-fit:cover;display:block"></div>
+<div style="padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px">
+<span aria-hidden="true" style="width:8px;height:8px;border-radius:999px;background:{{c.dot}}"></span>
+<span style="font-size:13px;line-height:1.3">{{c.title}}</span>
+</div>
+</a>
+</sc-for>
+</div>
+
+<div style="padding:22px 20px 0">
+<a href="app-cart.html" class="card" style="display:flex;align-items:center;gap:14px;padding:16px;border-radius:0;background:#141414;border:1px solid #262626">
+<div style="width:44px;height:44px;border-radius:0;background:#1F1F1F;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2C230" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg></div>
+<div style="display:flex;flex-direction:column;gap:4px;flex:1;min-width:0">
+<div style="font-size:14px;font-weight:500">Заказ ждёт согласования</div>
+<div style="font-size:13px;color:#A3A3A3">3 позиции · 2 626 200 ₸ · финансист</div>
+</div>
+<span aria-hidden="true" style="color:#8A8A8A">›</span>
+</a>
+</div>
+
+<div style="position:absolute;left:16px;bottom:20px"><dc-import name="AppTabBar" active="home" hint-size="358px,64px"></dc-import></div>
+</div>
+</template>
+<template id="tpl-AppTabBar">
+<nav aria-label="Нижняя навигация" style="width:358px;height:64px;box-sizing:border-box;padding:7px;background:#0E0E0E;border:1px solid #2E2E2E;box-shadow:0 18px 40px rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:space-between;font-family:Inter,system-ui,sans-serif">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<linearGradient id="tbIdle" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="0.55" stop-color="#C9C9C9"></stop><stop offset="1" stop-color="#6E6E6E"></stop></linearGradient>
+<linearGradient id="tbAct" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#FBEFC8"></stop><stop offset="0.5" stop-color="#D4AF6A"></stop><stop offset="1" stop-color="#7A5A24"></stop></linearGradient>
+</defs></svg>
+
+<a href="app-home.html" aria-label="Главная" class="tb" style="height:48px;min-width:48px;padding:0 {{h.pad}};background:{{h.bg}};border:1px solid {{h.bd}};box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none">
+<svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 13.5L14 5l10 8.5V24a1.5 1.5 0 01-1.5 1.5h-17A1.5 1.5 0 014 24z" fill="url(#{{h.fill}})"></path><rect x="11.5" y="17" width="5" height="8.5" rx="1" fill="#000000" opacity="0.35"></rect><path d="M4.6 13.2L14 5.5l9.4 7.7" fill="none" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="1"></path></svg>
+<sc-if value="{{h.on}}" hint-placeholder-val="{{ true }}"><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#F0DCA6">ГЛАВНАЯ</span></sc-if>
+</a>
+
+<a href="web-catalog.html" aria-label="Каталог" class="tb" style="height:48px;min-width:48px;padding:0 {{k.pad}};background:{{k.bg}};border:1px solid {{k.bd}};box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none">
+<svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="9" height="9" rx="1.5" fill="url(#{{k.fill}})"></rect><rect x="15" y="4" width="9" height="9" rx="1.5" fill="url(#{{k.fill}})" opacity="0.8"></rect><rect x="4" y="15" width="9" height="9" rx="1.5" fill="url(#{{k.fill}})" opacity="0.8"></rect><rect x="15" y="15" width="9" height="9" rx="1.5" fill="url(#{{k.fill}})" opacity="0.6"></rect><path d="M4.6 4.6h7.8M15.6 4.6h7.8" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="1"></path></svg>
+<sc-if value="{{k.on}}" hint-placeholder-val="{{ false }}"><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#F0DCA6">КАТАЛОГ</span></sc-if>
+</a>
+
+<a href="app-calc.html" aria-label="Проекты" class="tb" style="height:48px;min-width:48px;padding:0 {{p.pad}};background:{{p.bg}};border:1px solid {{p.bd}};box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none">
+<svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><path d="M7.5 3.5h9.5l5 5V24a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 016 24V5a1.5 1.5 0 011.5-1.5z" fill="url(#{{p.fill}})"></path><path d="M17 3.5v5h5z" fill="#000000" opacity="0.3"></path><path d="M10 14h8M10 18h8M10 22h5" stroke="#000000" stroke-opacity="0.4" stroke-width="1.6" stroke-linecap="round"></path></svg>
+<sc-if value="{{p.on}}" hint-placeholder-val="{{ false }}"><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#F0DCA6">ПРОЕКТЫ</span></sc-if>
+</a>
+
+<a href="app-cart.html" aria-label="Корзина, 3 позиции" class="tb" style="position:relative;height:48px;min-width:48px;padding:0 {{c.pad}};background:{{c.bg}};border:1px solid {{c.bd}};box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none">
+<svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><path d="M2.5 4.5h3l2.6 12" fill="none" stroke="url(#{{c.fill}})" stroke-width="2.2" stroke-linecap="round"></path><path d="M6 8h18l-2.2 9.5a2 2 0 01-2 1.5H10a2 2 0 01-2-1.6z" fill="url(#{{c.fill}})"></path><path d="M6.6 8.6h16.6" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="1"></path><circle cx="10.5" cy="23" r="2.2" fill="url(#{{c.fill}})"></circle><circle cx="19.5" cy="23" r="2.2" fill="url(#{{c.fill}})"></circle></svg>
+<sc-if value="{{c.on}}" hint-placeholder-val="{{ false }}"><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#F0DCA6">КОРЗИНА</span></sc-if>
+<span aria-hidden="true" style="position:absolute;right:4px;top:4px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;background:#D4AF6A;color:#111111;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">3</span>
+</a>
+
+<a href="#" aria-label="Профиль" class="tb" style="height:48px;min-width:48px;padding:0 {{u.pad}};background:{{u.bg}};border:1px solid {{u.bd}};box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none">
+<svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="9.5" r="5" fill="url(#{{u.fill}})"></circle><path d="M4.5 25c1.2-5 4.8-8 9.5-8s8.3 3 9.5 8z" fill="url(#{{u.fill}})"></path><path d="M10.6 7.2a4.4 4.4 0 016.8 0" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="1"></path></svg>
+<sc-if value="{{u.on}}" hint-placeholder-val="{{ false }}"><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#F0DCA6">ПРОФИЛЬ</span></sc-if>
+</a>
+</nav>
+</template>
+<template id="tpl-MainFiber">
+<div style="background:#050505;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;min-width:0">
+
+<!-- Utility bar -->
+<div style="border-bottom:1px solid #1C1C1C">
+<div style="max-width:1320px;margin:0 auto;padding:10px 40px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;font-size:13px;color:#A3A3A3">
+<div style="display:flex;gap:4px;background:#121212;border:1px solid #262626;border-radius:0;padding:3px">
+<a href="web-login-business.html" style="padding:6px 14px;border-radius:0;background:#FFFFFF;color:#111111;font-weight:500">Для бизнеса</a>
+<a href="web-login-personal.html" style="padding:6px 14px;border-radius:0;color:#BDBDBD">Для дома</a>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center"><a href="#" style="color:#A3A3A3">Доставка по Казахстану</a><a href="#" style="color:#A3A3A3">Оплата и документы</a><a href="#" style="color:#A3A3A3">Контакты</a></div>
+</div>
+</div>
+
+<!-- Header -->
+<header style="border-bottom:1px solid #1C1C1C">
+<div style="max-width:1320px;margin:0 auto;padding:18px 40px;display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+<a href="#" aria-label="TDN, на главную" style="display:flex;align-items:center;gap:12px">
+<svg width="30" height="30" viewBox="0 0 64 64" fill="none" stroke="#FFFFFF" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C6A2F"></stop><stop offset="0.5" stop-color="#F0DCA6"></stop><stop offset="1" stop-color="#B8893E"></stop></linearGradient></defs><circle class="ld" cx="32" cy="32" r="28" stroke-width="3" pathLength="100" stroke-dasharray="100" transform="rotate(-90 32 32)"></circle><circle class="ld" cx="32" cy="32" r="16" stroke-width="4.4" pathLength="100" stroke-dasharray="100" transform="rotate(90 32 32)" style="animation-delay:.15s"></circle><circle class="lc" cx="32" cy="32" r="6" fill="url(#hg)" stroke="none"></circle></svg>
+<svg width="72" height="21" viewBox="-2 -4 164 48" fill="none" stroke="#FFFFFF" stroke-width="4.4" aria-hidden="true"><path d="M0 0H44M22 0V41.6"></path><path d="M58 0H82A20 20 0 0 1 82 40H58Z"></path><path d="M118 -1.6V41.6M158 -1.6V41.6M118 0L158 40"></path></svg>
+</a>
+<nav aria-label="Основная навигация" style="display:flex;flex-wrap:wrap;gap:26px;align-items:center;font-size:15px;flex:1 1 340px;padding-left:20px">
+<a class="btn" href="web-catalog.html" style="height:44px;padding:0 18px;border:1px solid #2E2E2E;background:#121212;display:flex;align-items:center;gap:10px;font-size:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="7" height="7"></rect><rect x="13" y="4" width="7" height="7"></rect><rect x="4" y="13" width="7" height="7"></rect><rect x="13" y="13" width="7" height="7"></rect></svg>Каталог</a><a href="#" style="display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path></svg>Решения</a><a href="#calc" style="display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="3" width="14" height="18"></rect><path d="M8 7h8M8 12h2M12 12h2M16 12v5M8 16h2M12 16h2"></path></svg>Калькулятор</a><a href="#" style="display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"></path><rect x="3" y="14" width="4" height="6"></rect><rect x="17" y="14" width="4" height="6"></rect></svg>Инженерам</a>
+</nav>
+<div style="display:flex;gap:10px;align-items:center">
+<a href="#q" aria-label="Поиск по каталогу" style="width:44px;height:44px;border:1px solid #2E2E2E;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></a>
+<a class="btn" href="#help" style="height:44px;padding:0 16px;border-radius:0;border:1px solid #5C4A22;background:#16120A;color:#F0DCA6;display:flex;align-items:center;gap:10px;font-size:14px"><span class="ping" aria-hidden="true" style="width:8px;height:8px;border-radius:999px;background:#5FD08B"></span>Консультация</a>
+<a class="btn" href="web-login-business.html" style="height:44px;padding:0 18px;border-radius:0;border:1px solid #2E2E2E;display:flex;align-items:center;gap:8px;font-size:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Войти</a>
+<a href="#" class="btn btnw" aria-label="Корзина, 3 позиции" style="height:44px;padding:0 18px;border-radius:0;background:#FFFFFF;color:#111111;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"></path><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle></svg>3</a>
+</div>
+</div>
+</header>
+
+<!-- Hero with search -->
+<section style="position:relative;overflow:hidden;border-bottom:1px solid #1C1C1C">
+<img class="kb" src="../img/hero.jpg" alt="Оптическая муфта, коммутатор, SFP-модули и патч-корд" style="position:absolute;right:-4%;top:0;height:100%;width:70%;object-fit:cover;object-position:60% 50%">
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,#050505 32%,rgba(5,5,5,0.8) 50%,rgba(5,5,5,0) 74%)"></div>
+<svg aria-hidden="true" viewBox="0 0 1440 600" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">
+<g fill="none" stroke="rgba(212,175,106,0.32)" stroke-width="1" vector-effect="non-scaling-stroke">
+<path d="M0 560H660"></path><path d="M660 560C900 560 1010 70 1440 70"></path><path d="M660 560C900 560 1030 190 1440 190"></path><path d="M660 560C900 560 1050 310 1440 310"></path><path d="M660 560C900 560 1080 430 1440 430"></path><path d="M660 560C900 560 1110 540 1440 540"></path>
+</g>
+<g fill="none" stroke="#F0DCA6" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke">
+<path class="fl" d="M0 560H660" pathLength="100" stroke-dasharray="8 92"></path>
+<path class="fl" d="M660 560C900 560 1010 70 1440 70" pathLength="100" stroke-dasharray="6 94" style="animation-delay:1.05s"></path>
+<path class="fl" d="M660 560C900 560 1030 190 1440 190" pathLength="100" stroke-dasharray="6 94" style="animation-delay:1.15s"></path>
+<path class="fl" d="M660 560C900 560 1050 310 1440 310" pathLength="100" stroke-dasharray="6 94" style="animation-delay:1.25s"></path>
+<path class="fl" d="M660 560C900 560 1080 430 1440 430" pathLength="100" stroke-dasharray="6 94" style="animation-delay:1.35s"></path>
+<path class="fl" d="M660 560C900 560 1110 540 1440 540" pathLength="100" stroke-dasharray="6 94" style="animation-delay:1.45s"></path>
+</g>
+</svg>
+<span class="node" aria-hidden="true" style="position:absolute;left:calc(45.83% - 6px);top:calc(93.3% - 6px);width:12px;height:12px;border-radius:999px;background:#F0DCA6"></span>
+<div style="position:relative;max-width:1320px;margin:0 auto;padding:96px 40px 64px;display:flex;flex-direction:column;gap:26px">
+<h1 class="rise" style="margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:72px;line-height:1.05;max-width:640px;animation-delay:.08s">Создаём основу для связи</h1>
+<p class="rise" style="margin:0;font-size:18px;line-height:1.6;color:#C7C7C7;max-width:500px;animation-delay:.16s">Оборудование FTTH/GPON с ценами, остатками и проверкой инженера.</p>
+<div class="rise" style="display:flex;gap:10px;flex-wrap:wrap;max-width:640px;animation-delay:.24s">
+<label for="q" style="position:absolute;left:-9999px">Поиск по каталогу</label>
+<div class="qwrap" style="position:relative;flex:1 1 360px;display:flex"><input id="q" type="search" placeholder=" " style="width:100%;box-sizing:border-box;height:60px;padding:0 22px;border-radius:0;border:1px solid #333333;background:rgba(20,20,20,0.85);color:#FFFFFF;font-size:16px"><span class="qph" aria-hidden="true" style="position:absolute;left:23px;top:0;height:60px;display:flex;align-items:center;gap:10px;pointer-events:none;font-size:16px;color:#8A8A8A;white-space:nowrap"><span>Например:</span><span style="position:relative;display:block;width:19ch;height:24px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:15px;color:#E6E6E6"><span class="tw t0" style="--w:11ch;--n:11;--d:0.0s">SFP+ 10G LR</span><span class="tw" style="--w:15ch;--n:15;--d:3.2s">BDCOM GP1705-2G</span><span class="tw" style="--w:14ch;--n:14;--d:6.4s">ONU GPON Wi-Fi</span><span class="tw" style="--w:18ch;--n:18;--d:9.6s">Медиаконвертер WDM</span><span class="tw" style="--w:8ch;--n:8;--d:12.8s">Шкаф 42U</span></span></span></div>
+<button class="btnw" style="height:60px;padding:0 28px;border-radius:0;border:0;background:#FFFFFF;color:#111111;font-size:16px;font-weight:500;cursor:pointer">Найти</button>
+</div>
+</div>
+</section>
+
+<!-- Collections + categories -->
+<section style="max-width:1320px;margin:0 auto;padding:80px 40px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end">
+<h2 style="margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:44px;line-height:1.1">Каталог</h2>
+<a href="web-catalog.html" style="font-size:15px;color:#C7C7C7">Все товары →</a>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px">
+<sc-for list="{{collections}}" as="c" hint-placeholder-count="4">
+<a href="web-catalog.html" class="tile" style="position:relative;display:flex;flex-direction:column;border-radius:0;overflow:hidden;background:#101010;border:1px solid #1F1F1F">
+<div style="overflow:hidden;height:250px"><img src="{{c.img}}" alt="{{c.alt}}" style="width:100%;height:250px;object-fit:cover;display:block"></div>
+<span style="position:absolute;right:14px;top:14px;padding:5px 10px;border-radius:0;background:rgba(5,5,5,0.75);border:1px solid #333333;font-size:12px;color:#E6E6E6">{{c.badge}}</span>
+<div style="padding:18px 22px 20px;display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="flex:none;width:10px;height:10px;border-radius:999px;background:{{c.dot}}"></span>
+<div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:21px;line-height:1.25">{{c.title}}</div>
+</div>
+</a>
+</sc-for>
+</div>
+</section>
+
+<!-- Popular -->
+<section style="border-top:1px solid #1C1C1C">
+<div style="max-width:1320px;margin:0 auto;padding:64px 40px 72px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end">
+<h2 style="margin:0;font-family:Unbounded,sans-serif;font-size:36px">{{popTitle}}</h2>
+<div role="tablist" aria-label="Подборка" style="display:flex;border:1px solid #2E2E2E">
+<button role="tab" aria-selected="{{tab0}}" onClick="{{pick0}}" style="height:40px;padding:0 14px;border:0;background:{{t0bg}};color:{{t0fg}};font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;cursor:pointer">Популярное</button>
+<button role="tab" aria-selected="{{tab1}}" onClick="{{pick1}}" style="height:40px;padding:0 14px;border:0;border-left:1px solid #2E2E2E;background:{{t1bg}};color:{{t1fg}};font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;cursor:pointer">Ваши закупки</button>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+<sc-for list="{{pop}}" as="it" hint-placeholder-count="5">
+<div class="pop {{it.altCls}}" style="position:relative;display:flex;flex-direction:column;border:1px solid #1F1F1F;background:#0E0E0E;min-height:330px">
+<a href="web-product.html" class="pimg" style="display:block;position:relative;overflow:hidden;height:180px;background:#0B0B0B">
+<img class="i1" src="{{it.img}}" alt="{{it.name}}" style="position:absolute;inset:0;width:100%;height:180px;object-fit:cover;display:block">
+<img class="i2" src="{{it.img2}}" alt="" style="position:absolute;inset:0;width:100%;height:180px;object-fit:cover;display:block;opacity:0">
+<sc-if value="{{it.hasTag}}" hint-placeholder-val="{{ true }}"><span style="position:absolute;left:8px;top:8px;padding:4px 7px;background:#050505;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:0.05em;color:{{it.tagC}}">{{it.tag}}</span></sc-if>
+</a>
+<button class="plus {{it.plusCls}}" onClick="{{it.toggle}}" aria-label="{{it.aria}}" aria-expanded="{{it.open}}" style="position:absolute;right:10px;top:10px;height:40px;padding:0;cursor:pointer">
+<span class="pl" aria-hidden="true">{{it.sym}}</span>
+<svg class="pc" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"></path><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle></svg>
+</button>
+<div style="padding:14px;display:flex;flex-direction:column;gap:6px;flex:1">
+<a href="web-product.html" style="font-size:15px;font-weight:500;line-height:1.35;color:#FFFFFF">{{it.name}}</a>
+<span style="font-size:13px;line-height:1.4;color:#A3A3A3">{{it.meta}}</span>
+<span style="margin-top:auto;padding-top:10px;font-family:Unbounded,sans-serif;font-size:18px">{{it.price}}</span>
+</div>
+<sc-if value="{{it.open}}" hint-placeholder-val="{{ false }}">
+<div class="sheet" role="dialog" aria-label="{{it.sheetTitle}}" style="position:absolute;left:0;right:0;bottom:0;background:#0B0B0B;border-top:2px solid #D4AF6A;padding:14px;display:flex;flex-direction:column;gap:12px;z-index:2">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#D4AF6A">{{it.sheetTitle}}</span><button onClick="{{it.close}}" aria-label="Закрыть" style="width:32px;height:32px;border:0;background:none;color:#A3A3A3;font-size:16px;cursor:pointer">✕</button></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+<div style="display:flex;align-items:center;border:1px solid #333333;height:40px"><button aria-label="Меньше" onClick="{{it.dec}}" style="width:36px;height:40px;border:0;background:none;color:#FFFFFF;font-size:16px;cursor:pointer">−</button><span style="min-width:40px;text-align:center;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px">{{it.qty}}</span><button aria-label="Больше" onClick="{{it.inc}}" style="width:36px;height:40px;border:0;background:none;color:#FFFFFF;font-size:16px;cursor:pointer">+</button></div>
+<span style="font-family:Unbounded,sans-serif;font-size:15px">{{it.sum}}</span>
+</div>
+<span style="font-size:13px;color:#A3A3A3">Кратность {{it.step}} шт. · {{it.stock}}</span>
+<button onClick="{{it.add}}" style="height:42px;border:0;background:#FFFFFF;color:#111111;font-size:12px;font-weight:700;cursor:pointer">{{it.addLabel}}</button>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- Calculator -->
+<section id="calc" style="border-top:1px solid #1C1C1C">
+<div style="max-width:1320px;margin:0 auto;padding:80px 40px;display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
+<div style="flex:1 1 340px;display:flex;flex-direction:column;gap:18px;padding-top:8px">
+<div style="display:flex;align-items:center;gap:14px"><svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="#FFFFFF" aria-hidden="true"><defs><linearGradient id="cgl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C6A2F"></stop><stop offset="0.5" stop-color="#F0DCA6"></stop><stop offset="1" stop-color="#B8893E"></stop></linearGradient></defs><circle class="ld" cx="32" cy="32" r="28" stroke-width="3" pathLength="100" stroke-dasharray="100" transform="rotate(-90 32 32)"></circle><circle class="ld" cx="32" cy="32" r="16" stroke-width="4.4" pathLength="100" stroke-dasharray="100" transform="rotate(90 32 32)" style="animation-delay:.15s"></circle><circle class="lc" cx="32" cy="32" r="6" fill="url(#cgl)" stroke="none"></circle></svg><svg width="96" height="28" viewBox="-2 -4 164 48" fill="none" stroke="#FFFFFF" stroke-width="4.4" role="img" aria-label="TDN"><path d="M0 0H44M22 0V41.6"></path><path d="M58 0H82A20 20 0 0 1 82 40H58Z"></path><path d="M118 -1.6V41.6M158 -1.6V41.6M118 0L158 40"></path></svg></div>
+<h2 style="margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:44px;line-height:1.1">Калькулятор FTTH / GPON</h2>
+<p style="margin:0;font-size:16px;color:#C7C7C7;line-height:1.6;max-width:420px">Параметры сети → ведомость → корзина. Проверит инженер.</p>
+<div aria-label="Как считается: ONT делим на 32 — PON-порты, PON-порты делим на 8 — OLT" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:6px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;color:#E6E6E6"><span style="height:36px;padding:0 12px;border:1px solid #333333;background:#0E0E0E;display:flex;align-items:center">{{c}} ONT</span><span aria-hidden="true" style="width:36px;height:36px;border:1px solid #5C4A22;background:#16120A;color:#D4AF6A;display:grid;place-items:center;font-size:16px">÷</span><span style="color:#A3A3A3">32</span><span aria-hidden="true" style="color:#D4AF6A">=</span><span style="height:36px;padding:0 12px;border:1px solid #333333;background:#0E0E0E;display:flex;align-items:center">{{q}} PON</span><span aria-hidden="true" style="width:36px;height:36px;border:1px solid #5C4A22;background:#16120A;color:#D4AF6A;display:grid;place-items:center;font-size:16px">÷</span><span style="color:#A3A3A3">8</span><span aria-hidden="true" style="color:#D4AF6A">=</span><span style="height:36px;padding:0 12px;border:1px solid #D4AF6A;background:#16120A;color:#F0DCA6;display:flex;align-items:center">{{olt}} OLT</span></div>
+</div>
+<div style="flex:1 1 580px;min-width:0;position:relative;background:#0E0E0E;border:1px solid #262626;border-radius:0;padding:32px;display:flex;flex-direction:column;gap:24px;overflow:hidden">
+<div class="fiber" aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:1px"></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px">
+<label style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#9A9A9A">Домохозяйства, шт.<input type="number" min="1" value="{{n}}" onChange="{{setN}}" style="height:52px;padding:0 16px;border-radius:0;border:1px solid #333333;background:#050505;color:#FFFFFF;font-size:18px"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#9A9A9A">Подключения, %<input type="number" min="0" max="100" value="{{p}}" onChange="{{setP}}" style="height:52px;padding:0 16px;border-radius:0;border:1px solid #333333;background:#050505;color:#FFFFFF;font-size:18px"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#9A9A9A">Резерв ёмкости, %<input type="number" min="0" value="{{r}}" onChange="{{setR}}" style="height:52px;padding:0 16px;border-radius:0;border:1px solid #333333;background:#050505;color:#FFFFFF;font-size:18px"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#9A9A9A">Длина участка, м<input type="number" min="0" value="{{l}}" onChange="{{setL}}" style="height:52px;padding:0 16px;border-radius:0;border:1px solid #333333;background:#050505;color:#FFFFFF;font-size:18px"></label>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#262626;border:1px solid #262626;border-radius:0;overflow:hidden">
+<div style="background:#0B0B0B;padding:20px;display:flex;flex-direction:column;gap:6px"><div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:34px">{{a}}</div><div style="font-size:13px;color:#9A9A9A">подключений</div></div>
+<div style="background:#0B0B0B;padding:20px;display:flex;flex-direction:column;gap:6px"><div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:34px">{{c}}</div><div style="font-size:13px;color:#9A9A9A">ONT с резервом</div></div>
+<div style="background:#0B0B0B;padding:20px;display:flex;flex-direction:column;gap:6px"><div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:34px">{{q}}</div><div style="font-size:13px;color:#9A9A9A">PON-портов</div></div>
+<div style="background:#0B0B0B;padding:20px;display:flex;flex-direction:column;gap:6px"><div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:34px">{{olt}}</div><div style="font-size:13px;color:#9A9A9A">OLT</div></div>
+<div style="grid-column:1 / -1;background:#0B0B0B;padding:16px 20px;display:flex;align-items:baseline;gap:14px"><div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:26px">{{cable}} м</div><div style="font-size:13px;color:#9A9A9A">кабеля с запасом 10%</div></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="#" class="btn btnw" style="height:52px;padding:0 26px;border-radius:0;background:#FFFFFF;color:#111111;display:flex;align-items:center;gap:10px;font-weight:500">Ведомость в корзину <span aria-hidden="true">→</span></a>
+<a class="btn" href="#help" style="height:52px;padding:0 26px;border-radius:0;border:1px solid #5C4A22;color:#F0DCA6;display:flex;align-items:center;font-weight:500">Проверить с инженером</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Cabinets + consultation -->
+<section id="help" style="border-top:1px solid #1C1C1C">
+<div style="max-width:1320px;margin:0 auto;padding:80px 40px;display:flex;flex-direction:column;gap:28px">
+<h2 style="margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:44px">Кабинет и помощь</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">
+<div style="background:#0E0E0E;border:1px solid #262626;border-radius:0;padding:32px;display:flex;flex-direction:column;gap:14px;min-height:220px">
+<div style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#A3A3A3">ДЛЯ БИЗНЕСА</div>
+<div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:26px;line-height:1.2">Кабинет организации</div>
+<a class="btn btnw" href="web-login-business.html" style="margin-top:auto;align-self:flex-start;height:52px;padding:0 24px;border-radius:0;background:#FFFFFF;color:#111111;display:flex;align-items:center;gap:10px;font-weight:600">Вход для бизнеса <span aria-hidden="true">→</span></a>
+</div>
+<div style="background:#0E0E0E;border:1px solid #262626;border-radius:0;padding:32px;display:flex;flex-direction:column;gap:14px;min-height:220px">
+<div style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#A3A3A3">ДЛЯ ДОМА</div>
+<div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:26px;line-height:1.2">Частным клиентам и мастерам</div>
+<a class="btn" href="web-login-personal.html" style="margin-top:auto;align-self:flex-start;height:52px;padding:0 24px;border-radius:0;border:1px solid #5A5A5A;display:flex;align-items:center;gap:10px;font-weight:500">Вход по телефону <span aria-hidden="true">→</span></a>
+</div>
+<div style="position:relative;border-radius:0;padding:32px;display:flex;flex-direction:column;gap:14px;min-height:220px;background:radial-gradient(ellipse at 80% 0%,#2A2110 0%,#100D07 55%);border:1px solid #5C4A22;overflow:hidden">
+<div style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#D4AF6A">КОНСУЛЬТАЦИЯ</div>
+<div style="display:flex;align-items:center;gap:14px">
+<div style="position:relative;width:56px;height:56px;border-radius:999px;flex:none"><img src="../img/manager-photo.jpg" alt="" style="object-fit:cover;width:56px;height:56px;border-radius:999px;display:block;box-shadow:0 0 0 2px #D4AF6A"><span class="ping" aria-hidden="true" style="position:absolute;right:1px;bottom:1px;width:12px;height:12px;border-radius:999px;background:#5FD08B;border:2px solid #100D07"></span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:22px;line-height:1.2">Инженер на связи</div></div>
+</div>
+<div style="margin-top:auto;display:flex;flex-wrap:wrap;gap:10px">
+<a class="btn" href="#" style="height:52px;padding:0 22px;border-radius:0;background:linear-gradient(135deg,#8C6A2F 0%,#F0DCA6 45%,#B8893E 72%,#F3E2B3 100%);color:#111111;display:flex;align-items:center;gap:8px;font-weight:600">Написать инженеру</a>
+<a class="btn" href="#" style="height:52px;padding:0 20px;border-radius:0;border:1px solid #5C4A22;color:#F0DCA6;display:flex;align-items:center;font-weight:500">Заказать звонок</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Gifts compact -->
+<section style="border-top:1px solid #1C1C1C;background:radial-gradient(ellipse at 50% 0%,#17130A 0%,#050505 60%)">
+<div style="max-width:1320px;margin:0 auto;padding:72px 40px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end">
+<h2 style="margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:36px">Подарки к закупке</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px">
+<sc-for list="{{gifts}}" as="g" hint-placeholder-count="3">
+<a href="#" class="tile" style="display:flex;align-items:center;gap:18px;padding:18px 22px 18px 14px;border-radius:0;border:1px solid #2E2616;background:#0E0E0E">
+<div style="flex:none;width:118px;height:130px;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(circle at 50% 70%,{{g.glow}} 0%,rgba(14,14,14,0) 65%)">
+<svg class="bob" width="96" height="106" viewBox="0 0 190 210" aria-hidden="true" style="animation-delay:{{g.delay}}">
+<defs><linearGradient id="{{g.gid}}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C6A2F"></stop><stop offset="0.45" stop-color="#F0DCA6"></stop><stop offset="0.72" stop-color="#B8893E"></stop><stop offset="1" stop-color="#F3E2B3"></stop></linearGradient></defs>
+<rect x="28" y="92" width="134" height="106" rx="6" fill="{{g.box}}"></rect>
+<rect x="20" y="72" width="150" height="30" rx="6" fill="{{g.box}}"></rect>
+<rect x="28" y="92" width="134" height="12" fill="#000000" opacity="0.18"></rect>
+<rect x="84" y="72" width="22" height="126" fill="url(#{{g.gid}})"></rect>
+<path d="M95 72C78 44 50 40 50 58c0 12 24 14 45 14zM95 72c17-28 45-32 45-14 0 12-24 14-45 14z" fill="none" stroke="url(#{{g.gid}})" stroke-width="8" stroke-linejoin="round"></path>
+<circle cx="95" cy="72" r="9" fill="url(#{{g.gid}})"></circle>
+</svg>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+<div style="align-self:flex-start;padding:5px 10px;border-radius:0;border:1px solid #5C4A22;color:#D4AF6A;font-size:12px">{{g.tag}}</div>
+<div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:18px;line-height:1.3">{{g.title}}</div>
+</div>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- App download compact -->
+<section style="border-top:1px solid #1C1C1C;overflow:hidden">
+<div style="max-width:1320px;margin:0 auto;padding:72px 40px 0;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-end">
+<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:20px;padding-bottom:72px">
+<h2 style="margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:40px;line-height:1.1">Закупки в кармане</h2>
+<p style="margin:0;font-size:15px;color:#C7C7C7;line-height:1.6;max-width:440px">Корзина, проекты и статусы — в телефоне.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;padding-top:4px">
+<a href="#" class="btnw" style="height:60px;padding:0 20px 0 16px;border-radius:0;background:#FFFFFF;color:#111111;display:flex;align-items:center;gap:12px">
+<svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#111111" stroke-width="1.8" aria-hidden="true"><rect x="9" y="3" width="14" height="26" rx="3.5"></rect><path d="M14 25h4"></path><path d="M16 9v9M12.5 14.5L16 18l3.5-3.5"></path></svg>
+<span style="display:flex;flex-direction:column;line-height:1.15"><span style="font-size:12px;color:#555555">Загрузите в</span><span style="font-size:18px;font-weight:600">App Store</span></span>
+</a>
+<a href="#" style="height:60px;padding:0 20px 0 16px;border-radius:0;border:1px solid #3A3A3A;background:#121212;display:flex;align-items:center;gap:12px">
+<svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#FFFFFF" stroke-width="1.8" aria-hidden="true"><rect x="5" y="9" width="22" height="18" rx="4"></rect><path d="M10 9l-2.5-4M22 9l2.5-4"></path><circle cx="12" cy="15" r="1.2" fill="#FFFFFF" stroke="none"></circle><circle cx="20" cy="15" r="1.2" fill="#FFFFFF" stroke="none"></circle><path d="M16 17v6M13.5 20.5L16 23l2.5-2.5"></path></svg>
+<span style="display:flex;flex-direction:column;line-height:1.15"><span style="font-size:12px;color:#A3A3A3">Доступно в</span><span style="font-size:18px;font-weight:600">Google Play</span></span>
+</a>
+<div data-picture-slot="contain" style="width:60px;height:60px;border-radius:0;background:#1A1A1A;border:1px dashed #444444;display:flex;align-items:center;justify-content:center;font-size:12px;color:#BDBDBD">QR</div>
+</div>
+</div>
+<div style="flex:1 1 480px;position:relative;height:470px;min-width:0">
+<div class="bob" style="position:absolute;left:8%;top:70px;width:240px;height:518px;border-radius:38px;border:7px solid #1F1F1F;outline:1px solid #3A3A3A;overflow:hidden;background:#0B0B0B;transform:rotate(-6deg);animation-delay:1.2s">
+<div style="width:390px;height:844px;transform:scale(0.5795);transform-origin:0 0"><dc-import name="AppCalc" hint-size="390px,844px"></dc-import></div>
+</div>
+<div class="bob" style="position:absolute;right:10%;top:10px;width:240px;height:518px;border-radius:38px;border:7px solid #2A2A2A;outline:1px solid #4A4A4A;overflow:hidden;background:#0B0B0B;box-shadow:0 40px 80px rgba(0,0,0,0.6)">
+<div style="width:390px;height:844px;transform:scale(0.5795);transform-origin:0 0"><dc-import name="AppHome" hint-size="390px,844px"></dc-import></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer style="border-top:1px solid #1C1C1C">
+<div style="max-width:1320px;margin:0 auto;padding:48px 40px 32px;display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:12px;flex:1 1 260px">
+<svg width="96" height="28" viewBox="-2 -4 164 48" fill="none" stroke="#FFFFFF" stroke-width="4" role="img" aria-label="TDN"><path d="M0 0H44M22 0V41.6"></path><path d="M58 0H82A20 20 0 0 1 82 40H58Z"></path><circle cx="78" cy="20" r="4" fill="#D4AF6A" stroke="none"></circle><path d="M118 -1.6V41.6M158 -1.6V41.6M118 0L158 40"></path></svg>
+<div style="font-size:14px;color:#8A8A8A;line-height:1.6;max-width:300px">Build what connects.</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:14px"><div style="color:#8A8A8A">Каталог</div><a href="#">Активное оборудование</a><a href="#">Оптика и пассив</a><a href="#">Кабели</a></div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:14px"><div style="color:#8A8A8A">Решения</div><a href="#">FTTH / GPON</a><a href="#">Типовые комплекты</a><a href="#calc">Калькулятор</a></div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:14px"><div style="color:#8A8A8A">Клиентам</div><a href="#">Оплата и доставка</a><a href="#">Документы</a><a href="#help">Консультация</a></div>
+</div>
+<div style="max-width:1320px;margin:0 auto;padding:0 40px 36px;font-size:13px;color:#8A8A8A">© TDN · Публичная оферта · Политика персональных данных</div>
+</footer>
+
+<!-- Manager on the right edge -->
+<a href="web-support.html" class="mgr" aria-label="Ваш инженер-консультант, онлайн. Написать" style="position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:6;height:66px;box-sizing:border-box;padding:9px;background:#16120A;border:1px solid #5C4A22;border-right:0;box-shadow:0 18px 40px rgba(0,0,0,.55);display:flex;align-items:center;gap:14px;overflow:hidden;text-decoration:none">
+<span style="position:relative;flex:none;width:48px;height:48px">
+<img src="../img/manager-photo.jpg" alt="" style="object-fit:cover;position:absolute;inset:0;width:48px;height:48px;border-radius:999px;display:block;box-shadow:0 0 0 2px #D4AF6A">
+<span class="ping" aria-hidden="true" style="position:absolute;right:0;bottom:0;width:12px;height:12px;border-radius:999px;background:#2E9E5B;border:2px solid #16120A"></span>
+</span>
+<span class="mt" style="display:flex;flex-direction:column;gap:3px;white-space:nowrap"><span style="font-size:14px;font-weight:600;color:#F0DCA6">Амир · инженер TDN</span><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:0.05em;color:#C9B68C">ОНЛАЙН · НАПИСАТЬ →</span></span>
+</a>
+</div>
+</template>
+<script src="../js/tdn-runtime.js"></script>
+<script>
+TDN.define('AppCalc', (function () {
+  var DCLogic = TDN.Component;
+  class Component extends DCLogic {
+  num(v) { var x = parseFloat(v); return isNaN(x) ? 0 : Math.max(0, x); }
+  up(x) { return Math.ceil(Math.round(x * 1e6) / 1e6); }
+  renderVals() {
+    var s = this.state || {};
+    var n = s.n ?? 320, p = s.p ?? 60, r = s.r ?? 10, l = s.l ?? 1800;
+    var a = this.up(this.num(n) * Math.min(100, this.num(p)) / 100);
+    var c = this.up(a * (1 + this.num(r) / 100));
+    var q = this.up(c / 32), olt = this.up(q / 8), cable = this.up(this.num(l) * 1.1);
+    var total = c * 8900 + q * 39000 + q * 6500 + cable * 120 + olt * 1450000;
+    var f = (x) => x.toLocaleString('ru-RU');
+    return {
+      n: n, p: p, r: r, l: l,
+      setN: (e) => this.setState({ n: e.target.value }),
+      setP: (e) => this.setState({ p: e.target.value }),
+      setR: (e) => this.setState({ r: e.target.value }),
+      setL: (e) => this.setState({ l: e.target.value }),
+      a: a, c: c, q: q, olt: olt, total: f(total),
+      bom: [
+        { dot: '#FFFFFF', name: 'ONT GPON 1GE', qty: f(c) + ' шт.' },
+        { dot: '#4FA3E0', name: 'Модуль SFP GPON B+', qty: f(q) + ' шт.' },
+        { dot: '#8A8A8A', name: 'Делитель PLC 1:32', qty: f(q) + ' шт.' },
+        { dot: '#F2C230', name: 'Кабель, участок', qty: f(cable) + ' м' },
+        { dot: '#8A8A8A', name: 'OLT на 8 портов', qty: f(olt) + ' шт.' }
+      ]
+    };
+  }
+}
+  return Component;
+})());
+TDN.define('AppHome', (function () {
+  var DCLogic = TDN.Component;
+  class Component extends DCLogic {
+  renderVals() {
+    return {
+      cols: [
+        { img: '../img/ont2.jpg', dot: '#FFFFFF', title: 'Абонентские ONT' },
+        { img: '../img/closure2.jpg', dot: '#E5322D', title: 'Оптические муфты' },
+        { img: '../img/cable.jpg', dot: '#F2C230', title: 'Кабель и патч-корды' },
+        { img: '../img/sfp2.jpg', dot: '#4FA3E0', title: 'Оптические модули' }
+      ]
+    };
+  }
+}
+  return Component;
+})());
+TDN.define('AppTabBar', (function () {
+  var DCLogic = TDN.Component;
+  class Component extends DCLogic {
+  renderVals() {
+    var a = this.props.active ?? 'home';
+    var t = (id) => {
+      var on = a === id;
+      return { on: on, pad: on ? '14px' : '0', bg: on ? '#1A150B' : 'transparent', bd: on ? '#5C4A22' : 'transparent', fill: on ? 'tbAct' : 'tbIdle' };
+    };
+    return { h: t('home'), k: t('catalog'), p: t('projects'), c: t('cart'), u: t('profile') };
+  }
+}
+  return Component;
+})());
+TDN.define('MainFiber', (function () {
+  var DCLogic = TDN.Component;
+  class Component extends DCLogic {
+  reduced() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return true; } }
+  countTo(from, to) {
+    if (this.raf) cancelAnimationFrame(this.raf);
+    if (this.reduced()) { this.setState({ shown: to }); return; }
+    var start = performance.now(), dur = 700;
+    var step = (now) => {
+      var k = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - k, 3), cur = {};
+      Object.keys(to).forEach((key) => { cur[key] = Math.round(from[key] + (to[key] - from[key]) * e); });
+      this.setState({ shown: cur });
+      if (k < 1) this.raf = requestAnimationFrame(step);
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+  heroStart(ms) { clearTimeout(this._ht); if (this.reduced()) return; this._hStart = Date.now(); this._hLeft = ms; this._ht = setTimeout(() => this.goSlide((this.state && this.state.slide || 0) + 1), ms); }
+  heroStop() { clearTimeout(this._ht); if (this._hStart) this._hLeft = Math.max(300, this._hLeft - (Date.now() - this._hStart)); this._hStart = 0; }
+  goSlide(i) { var st = this.state || {}; this.setState({ slide: ((i % 4) + 4) % 4 }); this._hLeft = 7000; this._hStart = 0; clearTimeout(this._ht); if (!st.hold && !st.paused) this.heroStart(7000); }
+  componentDidMount() { this._anim = this._t; this.countTo({ a: 0, c: 0, q: 0, olt: 0, cable: 0 }, this._t); this.heroStart(7000); }
+  componentDidUpdate() {
+    if (this._t && JSON.stringify(this._t) !== JSON.stringify(this._anim)) {
+      var from = (this.state && this.state.shown) || this._t;
+      this._anim = this._t; this.countTo(from, this._t);
+    }
+  }
+  componentWillUnmount() { if (this.raf) cancelAnimationFrame(this.raf); clearTimeout(this._ht); }
+  num(v, d) { var x = parseFloat(v); return isNaN(x) ? d : x; }
+  up(x) { return Math.ceil(Math.round(x * 1e6) / 1e6); }
+  renderVals() {
+    var s = this.state || {};
+    var tab = s.tab ?? 0;
+    var popular = [
+      { img: '../img/onu_gp1705.jpg', img2: '../img/onu_gp1705.jpg', name: 'BDCOM GP1705-2G', meta: 'ONU GPON Wi-Fi · >50 шт.', price: '20 300 ₸', priceN: 20300, step: 10, q0: 10, stock: 'в наличии', tag: 'ХИТ', tagC: '#D4AF6A' },
+      { img: '../img/onu_gp1702.jpg', img2: '../img/onu_gp1702.jpg', name: 'BDCOM GP1702-1G', meta: 'ONU GPON · >50 шт.', price: '9 100 ₸', priceN: 9100, step: 10, q0: 10, stock: 'в наличии', tag: '', tagC: '#C7C7C7' },
+      { img: '../img/sfp_bdcom.jpg', img2: '../img/sfp_bdcom.jpg', name: 'BDCOM OLT-GSFP-C++', meta: 'SFP для OLT · 41 шт.', price: '15 400 ₸', priceN: 15400, step: 1, q0: 1, stock: 'в наличии', tag: '', tagC: '#C7C7C7' },
+      { img: '../img/mc_tplink.jpg', img2: '../img/mc_tplink_2.jpg', name: 'TP-Link MC111CS', meta: 'Медиаконвертер · 35 шт.', price: '36 981 ₸', priceN: 36981, step: 1, q0: 1, stock: 'в наличии', tag: '', tagC: '#7DBBF2' },
+      { img: '../img/srv_supermicro.jpg', img2: '../img/srv_supermicro.jpg', name: 'Supermicro SYS-221P-C9R', meta: 'Сервер 2U · 3 шт.', price: '2 500 095 ₸', priceN: 2500095, step: 1, q0: 1, stock: 'в наличии, 3 шт.', tag: '', tagC: '#C7C7C7' }
+    ];
+    var repeat = [
+      { img: '../img/onu_gp1702.jpg', img2: '../img/onu_gp1702.jpg', name: 'BDCOM GP1702-1G', meta: 'Брали 212 шт. · 02.12', price: '9 100 ₸', priceN: 9100, step: 4, q0: 212, stock: 'в наличии', tag: '', tagC: '#D4AF6A' },
+      { img: '../img/sfp_tplink.jpg', img2: '../img/sfp_tplink.jpg', name: 'TP-Link TL-SM311LM', meta: 'Брали 40 шт. · 12.12', price: '13 079 ₸', priceN: 13079, step: 1, q0: 40, stock: 'в наличии, 24 шт.', tag: '', tagC: '#C7C7C7' },
+      { img: '../img/mc_mikrotik.jpg', img2: '../img/mc_mikrotik.jpg', name: 'MikroTik RBFTC11', meta: 'Брали 12 шт. · 25.11', price: '26 180 ₸', priceN: 26180, step: 1, q0: 12, stock: 'в наличии', tag: '', tagC: '#C7C7C7' },
+      { img: '../img/sfp_bdcom.jpg', img2: '../img/sfp_bdcom.jpg', name: 'BDCOM OLT-GSFP-C++', meta: 'Брали 7 шт. · 21.12', price: '15 400 ₸', priceN: 15400, step: 1, q0: 7, stock: 'в наличии', tag: '', tagC: '#C7C7C7' },
+      { img: '../img/cab_ship.jpg', img2: '../img/cab_ship.jpg', name: 'Шкаф Ship 42U', meta: 'Брали 2 шт. · 18.11', price: '497 574 ₸', priceN: 497574, step: 1, q0: 2, stock: 'в наличии, 23 шт.', tag: '', tagC: '#C7C7C7' }
+    ];
+    var n = s.n ?? 320, p = s.p ?? 60, r = s.r ?? 10, l = s.l ?? 1800;
+    var N = Math.max(0, this.num(n, 0)), P = Math.min(100, Math.max(0, this.num(p, 0)));
+    var R = Math.max(0, this.num(r, 0)), L = Math.max(0, this.num(l, 0));
+    var a = this.up(N * P / 100), c = this.up(a * (1 + R / 100));
+    var q = this.up(c / 32), olt = this.up(q / 8), cable = this.up(L * 1.1);
+    this._t = { a: a, c: c, q: q, olt: olt, cable: cable };
+    var sh = s.shown || this._t;
+    return {
+      n: n, p: p, r: r, l: l,
+      setN: (e) => this.setState({ n: e.target.value }),
+      setP: (e) => this.setState({ p: e.target.value }),
+      setR: (e) => this.setState({ r: e.target.value }),
+      setL: (e) => this.setState({ l: e.target.value }),
+      a: sh.a, c: sh.c, q: sh.q, olt: sh.olt, cable: sh.cable.toLocaleString('ru-RU'),
+      st0: (s.slide || 0) === 0 ? 'cur' : '', st1: s.slide === 1 ? 'cur' : '', st2: s.slide === 2 ? 'cur' : '', st3: s.slide === 3 ? 'cur' : '',
+      heroCount: '0' + ((s.slide || 0) + 1), heroLabel: ['Инженерная коллекция', 'Абонентские ONU', 'Оптические модули', 'Калькулятор FTTH'][s.slide || 0],
+      heroHold: (s.hold || s.paused) ? 'hold' : '', paused: !!s.paused, playing: !s.paused, pauseLabel: s.paused ? 'Продолжить показ' : 'Пауза',
+      go0: () => this.goSlide(0), go1: () => this.goSlide(1), go2: () => this.goSlide(2), go3: () => this.goSlide(3),
+      prevSlide: () => this.goSlide((s.slide || 0) - 1), nextSlide: () => this.goSlide((s.slide || 0) + 1),
+      heroIn: () => { this.heroStop(); this.setState({ hold: true }); },
+      heroOut: () => { this.setState({ hold: false }); if (!(this.state || {}).paused) this.heroStart(this._hLeft || 7000); },
+      togglePause: () => { if ((this.state || {}).paused) { this.setState({ paused: false }); if (!(this.state || {}).hold) this.heroStart(this._hLeft || 7000); } else { this.heroStop(); this.setState({ paused: true }); } },
+      popTitle: tab === 0 ? 'Популярное у операторов' : 'Ваши частые закупки',
+      tab0: tab === 0, tab1: tab === 1,
+      pick0: () => this.setState({ tab: 0 }), pick1: () => this.setState({ tab: 1 }),
+      t0bg: tab === 0 ? '#FFFFFF' : 'transparent', t0fg: tab === 0 ? '#111111' : '#C7C7C7',
+      t1bg: tab === 1 ? '#FFFFFF' : 'transparent', t1fg: tab === 1 ? '#111111' : '#C7C7C7',
+      pop: (tab === 0 ? popular : repeat).map((x, i) => {
+        var key = tab + '-' + i, open = s.open === key, done = !!(s.added || {})[key];
+        var qty = (s.qty || {})[key] ?? x.q0;
+        var setQ = (v) => this.setState({ qty: Object.assign({}, s.qty || {}, { [key]: v }) });
+        return Object.assign({}, x, {
+          hasTag: !!x.tag, altCls: x.img2 !== x.img ? 'alt' : '',
+          open: open, qty: qty,
+          plusCls: open ? 'on' : (done ? 'done' : ''),
+          sym: done && !open ? '✓' : '+',
+          aria: done ? 'В корзине, изменить количество' : (tab === 0 ? 'Добавить в корзину' : 'Повторить закупку'),
+          sheetTitle: tab === 0 ? 'ДОБАВИТЬ В КОРЗИНУ' : 'ПОВТОРИТЬ ЗАКУПКУ',
+          toggle: () => this.setState({ open: open ? null : key }),
+          close: () => this.setState({ open: null }),
+          inc: () => setQ(qty + x.step), dec: () => setQ(Math.max(x.step, qty - x.step)),
+          sum: (qty * x.priceN).toLocaleString('ru-RU') + ' ₸',
+          add: () => this.setState({ open: null, added: Object.assign({}, s.added || {}, { [key]: true }) }),
+          addLabel: done ? 'Обновить в корзине' : 'В корзину · ' + qty + ' шт.'
+        });
+      }),
+      collections: [
+        { img: '../img/ont.jpg', alt: 'Белый абонентский терминал ONT', dot: '#FFFFFF', tag: 'БЕЛАЯ', badge: 'Хит', title: 'Абонентские ONT', text: 'Терминалы GPON для частного сектора и МКД' },
+        { img: '../img/closure.jpg', alt: 'Красная оптическая муфта', dot: '#E5322D', tag: 'КРАСНАЯ', badge: 'IP68', title: 'Оптические муфты', text: 'Сращивание и защита волокон на линии' },
+        { img: '../img/cable.jpg', alt: 'Жёлтый оптический кабель на катушке', dot: '#F2C230', tag: 'ЖЁЛТАЯ', badge: 'G.657A', title: 'Кабель и патч-корды', text: 'Дроп-кабель, патч-корды, пигтейлы' },
+        { img: '../img/sfp.jpg', alt: 'Голубые оптические SFP-модули', dot: '#4FA3E0', tag: 'ГОЛУБАЯ', badge: 'Новинка · 10G', title: 'Оптические модули', text: 'SFP, SFP+, GPON-модули для OLT' }
+      ],
+      categories: ['Активное сетевое оборудование', 'Оптика и пассивные компоненты', 'Серверы и шкафы', 'Кабели', 'Монтаж и аксессуары', 'ЗИП'],
+      gifts: [
+        { gid: 'gg1', box: '#F4F4F4', delay: '0s', glow: 'rgba(212,175,106,0.22)', tag: 'Первый заказ', title: 'Набор патч-кордов в подарок', text: 'К первой закупке организации через TDN.' },
+        { gid: 'gg2', box: '#C9302C', delay: '.6s', glow: 'rgba(229,50,45,0.24)', tag: 'Проект из калькулятора', title: 'Инженерная проверка бесплатно', text: 'Спецификацию проверит инженер до оплаты.' },
+        { gid: 'gg3', box: '#1C1C1C', delay: '1.2s', glow: 'rgba(212,175,106,0.32)', tag: 'Премиум-партнёр', title: 'Персональные условия', text: 'Свой менеджер, договорные цены, приоритет отгрузки.' }
+      ]
+    };
+  }
+}
+  return Component;
+})());
+TDN.mount('#screen', 'MainFiber', {});
+</script>
+</body>
+</html>

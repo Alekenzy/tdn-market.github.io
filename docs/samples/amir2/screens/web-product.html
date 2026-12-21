@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web · Карточка товара — TDN</title>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/tokens.css">
+<!-- Макет: 1440×2160 px. Стили экрана — как в макете. -->
+<style>
+body{margin:0;background:#050505}
+a{color:#FFFFFF}a:hover{color:#D9D9D9}
+input,button{font:inherit}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}
+h1,h2{text-transform:uppercase;font-weight:400!important;letter-spacing:-0.015em}button,.btn{text-transform:uppercase;letter-spacing:.06em}
+.tile{transition:transform .3s ease,border-color .3s ease}.tile:hover{transform:translateY(-4px);border-color:#5A5A5A}.tile img{transition:transform .6s ease}.tile:hover img{transform:scale(1.06)}
+.m{font-family:'JetBrains Mono',ui-monospace,monospace}
+body{margin:0}
+.hl{text-decoration:none}.hl:hover{opacity:.75}
+.ping{animation:ping 1.8s ease-out infinite}@keyframes ping{0%{box-shadow:0 0 0 0 rgba(95,208,139,.6)}100%{box-shadow:0 0 0 10px rgba(95,208,139,0)}}
+@media (prefers-reduced-motion: reduce){.ping{animation:none}}
+</style>
+<style>/* рамка просмотра: не часть дизайна */
+body{margin:0;background:#050505}#screen{width:1440px;margin:0 auto}
+</style>
+</head>
+<body>
+<div id="screen">
+
+<div style="background:#050505;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;min-width:0">
+
+<header style="background:#050505;color:#FFFFFF;border-bottom:1px solid #1C1C1C;font-family:Inter,system-ui,sans-serif">
+<div style="max-width:1360px;margin:0 auto;padding:16px 40px;display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+<a href="web-home.html" class="hl" aria-label="TDN, на главную" style="display:flex;align-items:center;gap:12px;color:#FFFFFF">
+<svg width="28" height="28" viewBox="0 0 64 64" fill="none" stroke="#FFFFFF" aria-hidden="true"><circle cx="32" cy="32" r="28" stroke-width="3"></circle><circle cx="32" cy="32" r="16" stroke-width="4.4"></circle><circle cx="32" cy="32" r="6" fill="#D4AF6A" stroke="none"></circle></svg>
+<svg width="70" height="21" viewBox="-2 -4 164 48" fill="none" stroke="#FFFFFF" stroke-width="4.4" aria-hidden="true"><path d="M0 0H44M22 0V41.6"></path><path d="M58 0H82A20 20 0 0 1 82 40H58Z"></path><path d="M118 -1.6V41.6M158 -1.6V41.6M118 0L158 40"></path></svg>
+</a>
+<nav aria-label="Основная навигация" style="display:flex;gap:24px;font-size:14px;padding-left:12px">
+<a href="web-catalog.html" class="hl" style="color:#FFFFFF">Каталог</a><a href="#" class="hl" style="color:#FFFFFF">Решения</a><a href="app-calc.html" class="hl" style="color:#FFFFFF">Калькулятор</a><a href="web-support.html" class="hl" style="color:#FFFFFF">Сервис</a>
+</nav>
+<label style="flex:1 1 260px;position:relative;display:flex">
+<span style="position:absolute;left:-9999px">Поиск по каталогу</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="1.8" aria-hidden="true" style="position:absolute;left:14px;top:14px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input type="search" placeholder="Артикул, модель, параметр" style="flex:1;height:44px;padding:0 14px 0 40px;border:1px solid #2E2E2E;background:#0E0E0E;color:#FFFFFF;font-size:14px;font-family:inherit">
+</label>
+<a href="web-support.html" class="hl" style="height:44px;padding:0 14px;border:1px solid #5C4A22;background:#16120A;color:#F0DCA6;display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:0.05em;font-family:'JetBrains Mono',ui-monospace,monospace"><span class="ping" aria-hidden="true" style="width:8px;height:8px;border-radius:999px;background:#2E9E5B"></span>ИНЖЕНЕР</a>
+
+<a href="web-cabinet-orders.html" class="hl" style="height:44px;padding:0 14px 0 6px;border:1px solid #2E2E2E;display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.2;color:#FFFFFF"><span aria-hidden="true" style="width:32px;height:32px;background:#FFFFFF;color:#050505;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">ВК</span><span style="display:flex;flex-direction:column"><span style="font-weight:600">ТОО «Ваша компания»</span><span style="color:#A3A3A3;font-size:12px">Закупщик</span></span></a>
+
+
+<a href="web-checkout-business.html" class="hl" aria-label="Корзина, 3 позиции" style="height:44px;padding:0 16px;background:#FFFFFF;color:#050505;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"></path><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle></svg>3</a>
+</div>
+</header>
+
+
+<div style="max-width:1360px;margin:0 auto;padding:20px 40px 0">
+<nav aria-label="Хлебные крошки" class="m" style="font-size:12px;letter-spacing:0.05em;color:#A3A3A3;display:flex;gap:10px;flex-wrap:wrap"><a href="web-home.html" style="color:#A3A3A3">ГЛАВНАЯ</a><span aria-hidden="true">/</span><a href="web-catalog.html" style="color:#A3A3A3">КАТАЛОГ</a><span aria-hidden="true">/</span><span>ОПТИЧЕСКИЕ МОДУЛИ</span></nav>
+</div>
+
+
+<section style="max-width:1360px;margin:0 auto;padding:24px 40px 56px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+<div style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:12px">
+<div style="position:relative;background:#0E0E0E;border:1px solid #1C1C1C;overflow:hidden">
+<img src="../img/sfp.jpg" alt="Модуль SFP GPON OLT Class B+, два модуля на чёрном камне" style="width:100%;height:520px;object-fit:cover;display:block">
+<span class="m" style="position:absolute;left:16px;top:16px;padding:6px 10px;background:#050505;border:1px solid #2E2E2E;font-size:12px;letter-spacing:0.05em">ГОЛУБАЯ КОЛЛЕКЦИЯ</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+<img src="../img/sfp.jpg" alt="Вид 1" style="width:100%;height:96px;object-fit:cover;border:1px solid #FFFFFF;display:block">
+<img src="../img/sfp2.jpg" alt="Вид 2" style="width:100%;height:96px;object-fit:cover;border:1px solid #262626;display:block;opacity:.7">
+<img src="../img/hero.jpg" alt="В составе узла" style="width:100%;height:96px;object-fit:cover;border:1px solid #262626;display:block;opacity:.7">
+<div style="height:96px;border:1px solid #262626;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:#A3A3A3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"></path></svg>3D-вид</div>
+</div>
+</div>
+
+<div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<span class="m" style="padding:6px 10px;background:#10261A;color:#5FD08B;font-size:12px;letter-spacing:0.05em">● В НАЛИЧИИ · 460 ШТ.</span>
+<span class="m" style="padding:6px 10px;background:#241C0C;color:#D4AF6A;font-size:12px;letter-spacing:0.05em">✓ ПРОВЕРЕНО ИНЖЕНЕРОМ</span>
+<span class="m" style="padding:6px 10px;border:1px solid #2E2E2E;color:#C7C7C7;font-size:12px;letter-spacing:0.05em">ХИТ</span>
+</div>
+<div class="m" style="font-size:12px;letter-spacing:0.05em;color:#A3A3A3">АРТ. TDN-SFP-B+ · ПРОИЗВ. [БРЕНД]</div>
+<h1 style="margin:0;font-family:Unbounded,sans-serif;font-size:36px;line-height:1.15">Модуль SFP GPON OLT Class B+</h1>
+<div style="font-size:15px;color:#C7C7C7;line-height:1.6">Оптический модуль для портов OLT. 2.488 / 1.244 Гбит/с, Tx 1490 / Rx 1310 нм, разъём SC/UPC, до 20 км.</div>
+
+<div style="border:1px solid #262626;background:#0E0E0E;padding:22px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end">
+<div style="display:flex;flex-direction:column;gap:4px"><span class="m" style="font-size:12px;letter-spacing:0.05em;color:#A3A3A3">ВАША ЦЕНА · ДОГОВОР</span><span style="font-family:Unbounded,sans-serif;font-size:34px">39 000 ₸</span><span style="font-size:12px;color:#A3A3A3">без НДС · действует до [дата]</span></div>
+<div style="display:flex;flex-direction:column;gap:4px"><span class="m" style="font-size:12px;letter-spacing:0.05em;color:#A3A3A3">РОЗНИЦА</span><span style="font-size:18px;color:#8A8A8A;text-decoration:line-through">42 500 ₸</span><span style="font-size:12px;color:#A3A3A3">с НДС</span></div>
+</div>
+<div class="m" style="display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:0.05em;color:#A3A3A3"><span aria-hidden="true" style="width:7px;height:7px;border-radius:999px;background:#2E9E5B"></span>ЦЕНА И ОСТАТОК ОБНОВЛЕНЫ 2 МИН НАЗАД</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<div style="display:flex;align-items:center;border:1px solid #333333;height:52px">
+<button aria-label="Уменьшить" style="width:48px;height:52px;border:0;background:none;color:#FFFFFF;font-size:20px;cursor:pointer">−</button>
+<span class="m" style="min-width:48px;text-align:center;font-size:16px">8</span>
+<button aria-label="Увеличить" style="width:48px;height:52px;border:0;background:none;color:#FFFFFF;font-size:20px;cursor:pointer">+</button>
+</div>
+<button style="flex:1 1 180px;height:52px;border:0;background:#FFFFFF;color:#111111;font-size:14px;font-weight:600;cursor:pointer">В корзину · 312&nbsp;000 ₸</button>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<a href="app-calc.html" class="btn" style="flex:1;height:46px;border:1px solid #3A3A3A;display:flex;align-items:center;justify-content:center;font-size:13px;text-decoration:none">В проект</a>
+<a href="#" class="btn" style="flex:1;height:46px;border:1px solid #3A3A3A;display:flex;align-items:center;justify-content:center;font-size:13px;text-decoration:none">Запросить КП</a>
+<a href="#" class="btn" style="flex:1;height:46px;border:1px solid #3A3A3A;display:flex;align-items:center;justify-content:center;font-size:13px;text-decoration:none">Сравнить</a>
+</div>
+</div>
+
+<div style="border:1px solid #262626">
+<div class="m" style="padding:12px 18px;border-bottom:1px solid #262626;font-size:12px;letter-spacing:0.06em;color:#A3A3A3;display:flex;justify-content:space-between"><span>СКЛАД</span><span>ДОСТУПНО</span><span>СРОК</span></div>
+
+<div style="padding:12px 18px;border-bottom:1px solid #1C1C1C;display:grid;grid-template-columns:1.4fr 1fr 1fr;font-size:14px"><span>Алматы, склад TDN</span><span class="m" style="color:#5FD08B">340 шт.</span><span style="color:#A3A3A3;text-align:right">сегодня</span></div>
+
+<div style="padding:12px 18px;border-bottom:1px solid #1C1C1C;display:grid;grid-template-columns:1.4fr 1fr 1fr;font-size:14px"><span>Астана</span><span class="m" style="color:#5FD08B">120 шт.</span><span style="color:#A3A3A3;text-align:right">1–2 дня</span></div>
+
+<div style="padding:12px 18px;border-bottom:1px solid #1C1C1C;display:grid;grid-template-columns:1.4fr 1fr 1fr;font-size:14px"><span>Под заказ</span><span class="m" style="color:#D4AF6A">от 100 шт.</span><span style="color:#A3A3A3;text-align:right">14 дней</span></div>
+
+</div>
+
+<a href="web-support.html" style="display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid #5C4A22;background:#16120A;text-decoration:none">
+<img src="../img/manager-photo.jpg" alt="" style="object-fit:cover;width:40px;height:40px;border-radius:999px;display:block;flex:none;box-shadow:0 0 0 1px #D4AF6A">
+<span style="display:flex;flex-direction:column;gap:2px;flex:1"><span style="font-size:14px;font-weight:600;color:#F0DCA6">Не уверены в совместимости?</span><span style="font-size:13px;color:#C9B68C">Инженер проверит модуль под ваш OLT</span></span>
+<span aria-hidden="true" style="color:#F0DCA6">→</span>
+</a>
+</div>
+</section>
+
+
+<section style="border-top:1px solid #1C1C1C">
+<div style="max-width:1360px;margin:0 auto;padding:0 40px">
+<div role="tablist" class="m" style="display:flex;gap:0;border-bottom:1px solid #262626;font-size:12px;letter-spacing:0.05em">
+<span role="tab" aria-selected="true" style="padding:20px 24px;border-bottom:2px solid #FFFFFF;margin-bottom:-1px">ХАРАКТЕРИСТИКИ</span>
+<span role="tab" aria-selected="false" style="padding:20px 24px;color:#A3A3A3">СОВМЕСТИМОСТЬ</span>
+<span role="tab" aria-selected="false" style="padding:20px 24px;color:#A3A3A3">ДОКУМЕНТАЦИЯ · 3</span>
+<span role="tab" aria-selected="false" style="padding:20px 24px;color:#A3A3A3">АНАЛОГИ · 3</span>
+</div>
+</div>
+<div style="max-width:1360px;margin:0 auto;padding:40px 40px 72px;display:flex;flex-wrap:wrap;gap:40px">
+<div style="flex:1 1 560px;min-width:0;border-top:1px solid #262626">
+
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid #1C1C1C;font-size:14px"><span style="color:#A3A3A3">Стандарт</span><span class="m" style="font-size:13px">GPON · ITU-T G.984.2</span></div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid #1C1C1C;font-size:14px"><span style="color:#A3A3A3">Класс</span><span class="m" style="font-size:13px">B+</span></div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid #1C1C1C;font-size:14px"><span style="color:#A3A3A3">Скорость Tx / Rx</span><span class="m" style="font-size:13px">2.488 / 1.244 Гбит/с</span></div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid #1C1C1C;font-size:14px"><span style="color:#A3A3A3">Длина волны Tx / Rx</span><span class="m" style="font-size:13px">1490 / 1310 нм</span></div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid #1C1C1C;font-size:14px"><span style="color:#A3A3A3">Разъём</span><span class="m" style="font-size:13px">SC/UPC</span></div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid #1C1C1C;font-size:14px"><span style="color:#A3A3A3">Дальность</span><span class="m" style="font-size:13px">до 20 км</span></div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid #1C1C1C;font-size:14px"><span style="color:#A3A3A3">Бюджет оптики</span><span class="m" style="font-size:13px">28 дБ</span></div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid #1C1C1C;font-size:14px"><span style="color:#A3A3A3">Рабочая температура</span><span class="m" style="font-size:13px">0 … +70 °C</span></div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid #1C1C1C;font-size:14px"><span style="color:#A3A3A3">Единица · кратность</span><span class="m" style="font-size:13px">шт. · 1</span></div>
+
+</div>
+<div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-family:Unbounded,sans-serif;font-size:20px">Совместимость</h2>
+
+<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #1E3B2A;background:#0C1A12;font-size:14px"><span class="m" aria-hidden="true" style="width:22px;color:#5FD08B">✓</span><span style="flex:1">OLT TDN-OLT-8 · 8 портов</span><span class="m" style="font-size:12px;letter-spacing:0.05em;color:#5FD08B">СОВМЕСТИМ</span></div>
+
+<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #1E3B2A;background:#0C1A12;font-size:14px"><span class="m" aria-hidden="true" style="width:22px;color:#5FD08B">✓</span><span style="flex:1">Делитель PLC 1:32 SC/UPC</span><span class="m" style="font-size:12px;letter-spacing:0.05em;color:#5FD08B">СОВМЕСТИМ</span></div>
+
+<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #1E3B2A;background:#0C1A12;font-size:14px"><span class="m" aria-hidden="true" style="width:22px;color:#5FD08B">✓</span><span style="flex:1">ONT GPON 1GE</span><span class="m" style="font-size:12px;letter-spacing:0.05em;color:#5FD08B">СОВМЕСТИМ</span></div>
+
+<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #5C4A22;background:#16120A;font-size:14px"><span class="m" aria-hidden="true" style="width:22px;color:#D4AF6A">?</span><span style="flex:1">OLT других производителей</span><span class="m" style="font-size:12px;letter-spacing:0.05em;color:#D4AF6A">ПРОВЕРКА ИНЖЕНЕРА</span></div>
+
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-family:Unbounded,sans-serif;font-size:20px">Документы</h2>
+
+<a href="#" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #262626;text-decoration:none;font-size:14px"><span class="m" style="padding:4px 6px;border:1px solid #3A3A3A;font-size:11px;letter-spacing:0.05em">PDF</span><span style="flex:1">Паспорт изделия</span><span class="m" style="font-size:12px;color:#A3A3A3">1.2 МБ</span></a>
+
+<a href="#" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #262626;text-decoration:none;font-size:14px"><span class="m" style="padding:4px 6px;border:1px solid #3A3A3A;font-size:11px;letter-spacing:0.05em">PDF</span><span style="flex:1">Сертификат соответствия</span><span class="m" style="font-size:12px;color:#A3A3A3">0.8 МБ</span></a>
+
+<a href="#" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #262626;text-decoration:none;font-size:14px"><span class="m" style="padding:4px 6px;border:1px solid #3A3A3A;font-size:11px;letter-spacing:0.05em">XLSX</span><span style="flex:1">Спецификация</span><span class="m" style="font-size:12px;color:#A3A3A3">24 КБ</span></a>
+
+</div>
+</div>
+</div>
+</section>
+
+
+<section style="border-top:1px solid #1C1C1C">
+<div style="max-width:1360px;margin:0 auto;padding:56px 40px 80px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px"><h2 style="margin:0;font-family:Unbounded,sans-serif;font-size:32px">Аналоги и комплект</h2><span style="font-size:13px;color:#8A8A8A">Аналог не заменяет товар в корзине автоматически</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+
+<a href="#" class="tile" style="display:flex;flex-direction:column;border:1px solid #1F1F1F;background:#0E0E0E;text-decoration:none">
+<div style="overflow:hidden;height:170px"><img src="../img/sfp2.jpg" alt="SFP GPON OLT Class C+" style="width:100%;height:170px;object-fit:cover;display:block"></div>
+<div style="padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px">
+<span class="m" style="font-size:12px;letter-spacing:0.05em;color:#D4AF6A">АНАЛОГ · ДАЛЬШЕ БЮДЖЕТ</span>
+<span style="font-size:15px;font-weight:600">SFP GPON OLT Class C+</span>
+<span style="font-family:Unbounded,sans-serif;font-size:18px;padding-top:4px">46 500 ₸</span>
+</div>
+</a>
+
+<a href="#" class="tile" style="display:flex;flex-direction:column;border:1px solid #1F1F1F;background:#0E0E0E;text-decoration:none">
+<div style="overflow:hidden;height:170px"><img src="../img/ont.jpg" alt="ONT GPON 1GE" style="width:100%;height:170px;object-fit:cover;display:block"></div>
+<div style="padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px">
+<span class="m" style="font-size:12px;letter-spacing:0.05em;color:#A3A3A3">В КОМПЛЕКТ</span>
+<span style="font-size:15px;font-weight:600">ONT GPON 1GE</span>
+<span style="font-family:Unbounded,sans-serif;font-size:18px;padding-top:4px">8 900 ₸</span>
+</div>
+</a>
+
+<a href="#" class="tile" style="display:flex;flex-direction:column;border:1px solid #1F1F1F;background:#0E0E0E;text-decoration:none">
+<div style="overflow:hidden;height:170px"><img src="../img/cable.jpg" alt="Патч-корд SC/UPC, 3 м" style="width:100%;height:170px;object-fit:cover;display:block"></div>
+<div style="padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px">
+<span class="m" style="font-size:12px;letter-spacing:0.05em;color:#A3A3A3">В КОМПЛЕКТ</span>
+<span style="font-size:15px;font-weight:600">Патч-корд SC/UPC, 3 м</span>
+<span style="font-family:Unbounded,sans-serif;font-size:18px;padding-top:4px">1 450 ₸</span>
+</div>
+</a>
+
+<a href="#" class="tile" style="display:flex;flex-direction:column;border:1px solid #1F1F1F;background:#0E0E0E;text-decoration:none">
+<div style="overflow:hidden;height:170px"><img src="../img/closure.jpg" alt="Муфта оптическая 48" style="width:100%;height:170px;object-fit:cover;display:block"></div>
+<div style="padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px">
+<span class="m" style="font-size:12px;letter-spacing:0.05em;color:#A3A3A3">В КОМПЛЕКТ</span>
+<span style="font-size:15px;font-weight:600">Муфта оптическая 48</span>
+<span style="font-family:Unbounded,sans-serif;font-size:18px;padding-top:4px">19 000 ₸</span>
+</div>
+</a>
+
+</div>
+</div>
+</section>
+</div>
+
+</div>
+
+<!-- ============================================================
+  Демо-логика экрана. Разметка выше уже отрисована; ниже — тот же
+  экран как шаблон + класс с состоянием, чтобы работали клики,
+  слайдер, калькулятор. Переносите логику в свой фреймворк.
+============================================================= -->
+<template id="tpl-WebHeader">
+<header style="background:{{bg}};color:{{tx}};border-bottom:1px solid {{bd}};font-family:Inter,system-ui,sans-serif">
+<div style="max-width:1360px;margin:0 auto;padding:16px 40px;display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+<a href="web-home.html" class="hl" aria-label="TDN, на главную" style="display:flex;align-items:center;gap:12px;color:{{tx}}">
+<svg width="28" height="28" viewBox="0 0 64 64" fill="none" stroke="{{tx}}" aria-hidden="true"><circle cx="32" cy="32" r="28" stroke-width="3"></circle><circle cx="32" cy="32" r="16" stroke-width="4.4"></circle><circle cx="32" cy="32" r="6" fill="{{gold}}" stroke="none"></circle></svg>
+<svg width="70" height="21" viewBox="-2 -4 164 48" fill="none" stroke="{{tx}}" stroke-width="4.4" aria-hidden="true"><path d="M0 0H44M22 0V41.6"></path><path d="M58 0H82A20 20 0 0 1 82 40H58Z"></path><path d="M118 -1.6V41.6M158 -1.6V41.6M118 0L158 40"></path></svg>
+</a>
+<nav aria-label="Основная навигация" style="display:flex;gap:24px;font-size:14px;padding-left:12px">
+<a href="web-catalog.html" class="hl" style="color:{{tx}}">Каталог</a><a href="#" class="hl" style="color:{{tx}}">Решения</a><a href="app-calc.html" class="hl" style="color:{{tx}}">Калькулятор</a><a href="web-support.html" class="hl" style="color:{{tx}}">Сервис</a>
+</nav>
+<label style="flex:1 1 260px;position:relative;display:flex">
+<span style="position:absolute;left:-9999px">Поиск по каталогу</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{mu}}" stroke-width="1.8" aria-hidden="true" style="position:absolute;left:14px;top:14px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input type="search" placeholder="Артикул, модель, параметр" style="flex:1;height:44px;padding:0 14px 0 40px;border:1px solid {{ib}};background:{{inBg}};color:{{tx}};font-size:14px;font-family:inherit">
+</label>
+<a href="web-support.html" class="hl" style="height:44px;padding:0 14px;border:1px solid {{goldBd}};background:{{goldBg}};color:{{goldTx}};display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:0.05em;font-family:'JetBrains Mono',ui-monospace,monospace"><span class="ping" aria-hidden="true" style="width:8px;height:8px;border-radius:999px;background:#2E9E5B"></span>ИНЖЕНЕР</a>
+<sc-if value="{{isB2b}}" hint-placeholder-val="{{ true }}">
+<a href="web-cabinet-orders.html" class="hl" style="height:44px;padding:0 14px 0 6px;border:1px solid {{ib}};display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.2;color:{{tx}}"><span aria-hidden="true" style="width:32px;height:32px;background:{{tx}};color:{{bg}};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">ВК</span><span style="display:flex;flex-direction:column"><span style="font-weight:600">ТОО «Ваша компания»</span><span style="color:{{mu}};font-size:12px">Закупщик</span></span></a>
+</sc-if>
+<sc-if value="{{isB2c}}" hint-placeholder-val="{{ false }}">
+<a href="#" class="hl" style="height:44px;padding:0 14px;border:1px solid {{ib}};display:flex;align-items:center;gap:8px;font-size:13px;color:{{tx}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Мои заказы</a>
+</sc-if>
+<a href="web-checkout-business.html" class="hl" aria-label="Корзина, 3 позиции" style="height:44px;padding:0 16px;background:{{tx}};color:{{bg}};display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"></path><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle></svg>3</a>
+</div>
+</header>
+</template>
+<template id="tpl-Product">
+<div style="background:#050505;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;min-width:0">
+<dc-import name="WebHeader" theme="dark" account="b2b" hint-size="100%,77px"></dc-import>
+
+<div style="max-width:1360px;margin:0 auto;padding:20px 40px 0">
+<nav aria-label="Хлебные крошки" class="m" style="font-size:12px;letter-spacing:0.05em;color:#A3A3A3;display:flex;gap:10px;flex-wrap:wrap"><a href="web-home.html" style="color:#A3A3A3">ГЛАВНАЯ</a><span aria-hidden="true">/</span><a href="web-catalog.html" style="color:#A3A3A3">КАТАЛОГ</a><span aria-hidden="true">/</span><span>ОПТИЧЕСКИЕ МОДУЛИ</span></nav>
+</div>
+
+<!-- Top -->
+<section style="max-width:1360px;margin:0 auto;padding:24px 40px 56px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+<div style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:12px">
+<div style="position:relative;background:#0E0E0E;border:1px solid #1C1C1C;overflow:hidden">
+<img src="../img/sfp.jpg" alt="Модуль SFP GPON OLT Class B+, два модуля на чёрном камне" style="width:100%;height:520px;object-fit:cover;display:block">
+<span class="m" style="position:absolute;left:16px;top:16px;padding:6px 10px;background:#050505;border:1px solid #2E2E2E;font-size:12px;letter-spacing:0.05em">ГОЛУБАЯ КОЛЛЕКЦИЯ</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+<img src="../img/sfp.jpg" alt="Вид 1" style="width:100%;height:96px;object-fit:cover;border:1px solid #FFFFFF;display:block">
+<img src="../img/sfp2.jpg" alt="Вид 2" style="width:100%;height:96px;object-fit:cover;border:1px solid #262626;display:block;opacity:.7">
+<img src="../img/hero.jpg" alt="В составе узла" style="width:100%;height:96px;object-fit:cover;border:1px solid #262626;display:block;opacity:.7">
+<div style="height:96px;border:1px solid #262626;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:#A3A3A3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"></path></svg>3D-вид</div>
+</div>
+</div>
+
+<div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<span class="m" style="padding:6px 10px;background:#10261A;color:#5FD08B;font-size:12px;letter-spacing:0.05em">● В НАЛИЧИИ · 460 ШТ.</span>
+<span class="m" style="padding:6px 10px;background:#241C0C;color:#D4AF6A;font-size:12px;letter-spacing:0.05em">✓ ПРОВЕРЕНО ИНЖЕНЕРОМ</span>
+<span class="m" style="padding:6px 10px;border:1px solid #2E2E2E;color:#C7C7C7;font-size:12px;letter-spacing:0.05em">ХИТ</span>
+</div>
+<div class="m" style="font-size:12px;letter-spacing:0.05em;color:#A3A3A3">АРТ. TDN-SFP-B+ · ПРОИЗВ. [БРЕНД]</div>
+<h1 style="margin:0;font-family:Unbounded,sans-serif;font-size:36px;line-height:1.15">Модуль SFP GPON OLT Class B+</h1>
+<div style="font-size:15px;color:#C7C7C7;line-height:1.6">Оптический модуль для портов OLT. 2.488 / 1.244 Гбит/с, Tx 1490 / Rx 1310 нм, разъём SC/UPC, до 20 км.</div>
+
+<div style="border:1px solid #262626;background:#0E0E0E;padding:22px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end">
+<div style="display:flex;flex-direction:column;gap:4px"><span class="m" style="font-size:12px;letter-spacing:0.05em;color:#A3A3A3">ВАША ЦЕНА · ДОГОВОР</span><span style="font-family:Unbounded,sans-serif;font-size:34px">39 000 ₸</span><span style="font-size:12px;color:#A3A3A3">без НДС · действует до [дата]</span></div>
+<div style="display:flex;flex-direction:column;gap:4px"><span class="m" style="font-size:12px;letter-spacing:0.05em;color:#A3A3A3">РОЗНИЦА</span><span style="font-size:18px;color:#8A8A8A;text-decoration:line-through">42 500 ₸</span><span style="font-size:12px;color:#A3A3A3">с НДС</span></div>
+</div>
+<div class="m" style="display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:0.05em;color:#A3A3A3"><span aria-hidden="true" style="width:7px;height:7px;border-radius:999px;background:#2E9E5B"></span>ЦЕНА И ОСТАТОК ОБНОВЛЕНЫ 2 МИН НАЗАД</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<div style="display:flex;align-items:center;border:1px solid #333333;height:52px">
+<button aria-label="Уменьшить" onClick="{{dec}}" style="width:48px;height:52px;border:0;background:none;color:#FFFFFF;font-size:20px;cursor:pointer">−</button>
+<span class="m" style="min-width:48px;text-align:center;font-size:16px">{{qty}}</span>
+<button aria-label="Увеличить" onClick="{{inc}}" style="width:48px;height:52px;border:0;background:none;color:#FFFFFF;font-size:20px;cursor:pointer">+</button>
+</div>
+<button onClick="{{add}}" style="flex:1 1 180px;height:52px;border:0;background:{{addBg}};color:{{addFg}};font-size:14px;font-weight:600;cursor:pointer">{{addLabel}}</button>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<a href="app-calc.html" class="btn" style="flex:1;height:46px;border:1px solid #3A3A3A;display:flex;align-items:center;justify-content:center;font-size:13px;text-decoration:none">В проект</a>
+<a href="#" class="btn" style="flex:1;height:46px;border:1px solid #3A3A3A;display:flex;align-items:center;justify-content:center;font-size:13px;text-decoration:none">Запросить КП</a>
+<a href="#" class="btn" style="flex:1;height:46px;border:1px solid #3A3A3A;display:flex;align-items:center;justify-content:center;font-size:13px;text-decoration:none">Сравнить</a>
+</div>
+</div>
+
+<div style="border:1px solid #262626">
+<div class="m" style="padding:12px 18px;border-bottom:1px solid #262626;font-size:12px;letter-spacing:0.06em;color:#A3A3A3;display:flex;justify-content:space-between"><span>СКЛАД</span><span>ДОСТУПНО</span><span>СРОК</span></div>
+<sc-for list="{{stock}}" as="s" hint-placeholder-count="3">
+<div style="padding:12px 18px;border-bottom:1px solid #1C1C1C;display:grid;grid-template-columns:1.4fr 1fr 1fr;font-size:14px"><span>{{s.city}}</span><span class="m" style="color:{{s.c}}">{{s.qty}}</span><span style="color:#A3A3A3;text-align:right">{{s.eta}}</span></div>
+</sc-for>
+</div>
+
+<a href="web-support.html" style="display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid #5C4A22;background:#16120A;text-decoration:none">
+<img src="../img/manager-photo.jpg" alt="" style="object-fit:cover;width:40px;height:40px;border-radius:999px;display:block;flex:none;box-shadow:0 0 0 1px #D4AF6A">
+<span style="display:flex;flex-direction:column;gap:2px;flex:1"><span style="font-size:14px;font-weight:600;color:#F0DCA6">Не уверены в совместимости?</span><span style="font-size:13px;color:#C9B68C">Инженер проверит модуль под ваш OLT</span></span>
+<span aria-hidden="true" style="color:#F0DCA6">→</span>
+</a>
+</div>
+</section>
+
+<!-- Details -->
+<section style="border-top:1px solid #1C1C1C">
+<div style="max-width:1360px;margin:0 auto;padding:0 40px">
+<div role="tablist" class="m" style="display:flex;gap:0;border-bottom:1px solid #262626;font-size:12px;letter-spacing:0.05em">
+<span role="tab" aria-selected="true" style="padding:20px 24px;border-bottom:2px solid #FFFFFF;margin-bottom:-1px">ХАРАКТЕРИСТИКИ</span>
+<span role="tab" aria-selected="false" style="padding:20px 24px;color:#A3A3A3">СОВМЕСТИМОСТЬ</span>
+<span role="tab" aria-selected="false" style="padding:20px 24px;color:#A3A3A3">ДОКУМЕНТАЦИЯ · 3</span>
+<span role="tab" aria-selected="false" style="padding:20px 24px;color:#A3A3A3">АНАЛОГИ · 3</span>
+</div>
+</div>
+<div style="max-width:1360px;margin:0 auto;padding:40px 40px 72px;display:flex;flex-wrap:wrap;gap:40px">
+<div style="flex:1 1 560px;min-width:0;border-top:1px solid #262626">
+<sc-for list="{{specs}}" as="p" hint-placeholder-count="9">
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid #1C1C1C;font-size:14px"><span style="color:#A3A3A3">{{p.k}}</span><span class="m" style="font-size:13px">{{p.v}}</span></div>
+</sc-for>
+</div>
+<div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-family:Unbounded,sans-serif;font-size:20px">Совместимость</h2>
+<sc-for list="{{compat}}" as="c" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid {{c.bd}};background:{{c.bg}};font-size:14px"><span class="m" aria-hidden="true" style="width:22px;color:{{c.fg}}">{{c.icon}}</span><span style="flex:1">{{c.name}}</span><span class="m" style="font-size:12px;letter-spacing:0.05em;color:{{c.fg}}">{{c.state}}</span></div>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-family:Unbounded,sans-serif;font-size:20px">Документы</h2>
+<sc-for list="{{docs}}" as="d" hint-placeholder-count="3">
+<a href="#" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #262626;text-decoration:none;font-size:14px"><span class="m" style="padding:4px 6px;border:1px solid #3A3A3A;font-size:11px;letter-spacing:0.05em">{{d.ext}}</span><span style="flex:1">{{d.name}}</span><span class="m" style="font-size:12px;color:#A3A3A3">{{d.size}}</span></a>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Analogs -->
+<section style="border-top:1px solid #1C1C1C">
+<div style="max-width:1360px;margin:0 auto;padding:56px 40px 80px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px"><h2 style="margin:0;font-family:Unbounded,sans-serif;font-size:32px">Аналоги и комплект</h2><span style="font-size:13px;color:#8A8A8A">Аналог не заменяет товар в корзине автоматически</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+<sc-for list="{{analogs}}" as="a" hint-placeholder-count="4">
+<a href="#" class="tile" style="display:flex;flex-direction:column;border:1px solid #1F1F1F;background:#0E0E0E;text-decoration:none">
+<div style="overflow:hidden;height:170px"><img src="{{a.img}}" alt="{{a.name}}" style="width:100%;height:170px;object-fit:cover;display:block"></div>
+<div style="padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px">
+<span class="m" style="font-size:12px;letter-spacing:0.05em;color:{{a.tagC}}">{{a.tag}}</span>
+<span style="font-size:15px;font-weight:600">{{a.name}}</span>
+<span style="font-family:Unbounded,sans-serif;font-size:18px;padding-top:4px">{{a.price}}</span>
+</div>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+</div>
+</template>
+<script src="../js/tdn-runtime.js"></script>
+<script>
+TDN.define('WebHeader', (function () {
+  var DCLogic = TDN.Component;
+  class Component extends DCLogic {
+  renderVals() {
+    var light = (this.props.theme ?? 'dark') === 'light';
+    var acc = this.props.account ?? 'b2b';
+    var T = light
+      ? { bg: '#FFFFFF', tx: '#111111', mu: '#555555', bd: '#E3E3E3', ib: '#DADADA', inBg: '#F4F4F4', gold: '#8A6420', goldBd: '#C9A45C', goldBg: '#F7EFDD', goldTx: '#6B4E18' }
+      : { bg: '#050505', tx: '#FFFFFF', mu: '#A3A3A3', bd: '#1C1C1C', ib: '#2E2E2E', inBg: '#0E0E0E', gold: '#D4AF6A', goldBd: '#5C4A22', goldBg: '#16120A', goldTx: '#F0DCA6' };
+    return Object.assign({}, T, { isB2b: acc === 'b2b', isB2c: acc === 'b2c' });
+  }
+}
+  return Component;
+})());
+TDN.define('Product', (function () {
+  var DCLogic = TDN.Component;
+  class Component extends DCLogic {
+  renderVals() {
+    var s = this.state || {};
+    var qty = s.qty ?? 8, added = !!s.added;
+    var ok = { bd: '#1E3B2A', bg: '#0C1A12', fg: '#5FD08B', icon: '✓', state: 'СОВМЕСТИМ' };
+    var chk = { bd: '#5C4A22', bg: '#16120A', fg: '#D4AF6A', icon: '?', state: 'ПРОВЕРКА ИНЖЕНЕРА' };
+    return {
+      qty: qty,
+      inc: () => this.setState({ qty: qty + 1 }),
+      dec: () => this.setState({ qty: Math.max(1, qty - 1) }),
+      add: () => this.setState({ added: true }),
+      addLabel: added ? 'В корзине ✓ · ' + qty + ' шт.' : 'В корзину · ' + (qty * 39000).toLocaleString('ru-RU') + ' ₸',
+      addBg: added ? '#16120A' : '#FFFFFF', addFg: added ? '#F0DCA6' : '#111111',
+      stock: [
+        { city: 'Алматы, склад TDN', qty: '340 шт.', c: '#5FD08B', eta: 'сегодня' },
+        { city: 'Астана', qty: '120 шт.', c: '#5FD08B', eta: '1–2 дня' },
+        { city: 'Под заказ', qty: 'от 100 шт.', c: '#D4AF6A', eta: '14 дней' }
+      ],
+      specs: [
+        { k: 'Стандарт', v: 'GPON · ITU-T G.984.2' }, { k: 'Класс', v: 'B+' },
+        { k: 'Скорость Tx / Rx', v: '2.488 / 1.244 Гбит/с' }, { k: 'Длина волны Tx / Rx', v: '1490 / 1310 нм' },
+        { k: 'Разъём', v: 'SC/UPC' }, { k: 'Дальность', v: 'до 20 км' },
+        { k: 'Бюджет оптики', v: '28 дБ' }, { k: 'Рабочая температура', v: '0 … +70 °C' },
+        { k: 'Единица · кратность', v: 'шт. · 1' }
+      ],
+      compat: [
+        Object.assign({ name: 'OLT TDN-OLT-8 · 8 портов' }, ok),
+        Object.assign({ name: 'Делитель PLC 1:32 SC/UPC' }, ok),
+        Object.assign({ name: 'ONT GPON 1GE' }, ok),
+        Object.assign({ name: 'OLT других производителей' }, chk)
+      ],
+      docs: [
+        { ext: 'PDF', name: 'Паспорт изделия', size: '1.2 МБ' },
+        { ext: 'PDF', name: 'Сертификат соответствия', size: '0.8 МБ' },
+        { ext: 'XLSX', name: 'Спецификация', size: '24 КБ' }
+      ],
+      analogs: [
+        { img: '../img/sfp2.jpg', name: 'SFP GPON OLT Class C+', tag: 'АНАЛОГ · ДАЛЬШЕ БЮДЖЕТ', tagC: '#D4AF6A', price: '46 500 ₸' },
+        { img: '../img/ont.jpg', name: 'ONT GPON 1GE', tag: 'В КОМПЛЕКТ', tagC: '#A3A3A3', price: '8 900 ₸' },
+        { img: '../img/cable.jpg', name: 'Патч-корд SC/UPC, 3 м', tag: 'В КОМПЛЕКТ', tagC: '#A3A3A3', price: '1 450 ₸' },
+        { img: '../img/closure.jpg', name: 'Муфта оптическая 48', tag: 'В КОМПЛЕКТ', tagC: '#A3A3A3', price: '19 000 ₸' }
+      ]
+    };
+  }
+}
+  return Component;
+})());
+TDN.mount('#screen', 'Product', {});
+</script>
+</body>
+</html>

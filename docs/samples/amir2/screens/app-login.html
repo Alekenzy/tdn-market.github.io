@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App · Вход: компания / частное лицо — TDN</title>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/tokens.css">
+<!-- Макет: 390×844 px. Стили экрана — как в макете. -->
+<style>
+body{margin:0}
+a{color:#FFFFFF;text-decoration:none}a:hover{color:#BDBDBD}
+input,button{font:inherit}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}
+h1,h2{text-transform:uppercase;font-weight:400!important;letter-spacing:-0.015em}button,.btn{text-transform:uppercase;letter-spacing:.06em}.card,.tile{transition:transform .3s ease,border-color .3s ease}.card:hover,.tile:hover{transform:translateY(-4px);border-color:#5A5A5A}.card:active,.tile:active{transform:scale(.97)}.card img,.tile img{transition:transform .6s ease}.card:hover img,.tile:hover img{transform:scale(1.06)}
+</style>
+<style>/* рамка просмотра: не часть дизайна */
+body{margin:0;min-height:100vh;background:#1A1A1A;display:flex;justify-content:center;align-items:flex-start;padding:40px 16px;box-sizing:border-box}#screen{flex:none;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+</style>
+</head>
+<body>
+<div id="screen">
+
+<div style="width:390px;height:844px;box-sizing:border-box;background:#0B0B0B;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden;display:flex;flex-direction:column">
+<div style="position:relative;height:330px;flex:none">
+<img src="../img/hero.jpg" alt="Сетевое оборудование TDN" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%">
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,0.55) 0%,rgba(11,11,11,0) 35%,rgba(11,11,11,0.2) 65%,#0B0B0B 100%)"></div>
+<div style="position:absolute;left:24px;top:56px;display:flex;align-items:center;gap:10px"><svg width="26" height="26" viewBox="0 0 64 64" fill="none" stroke="#FFFFFF" aria-hidden="true"><circle cx="32" cy="32" r="28" stroke-width="3"></circle><circle cx="32" cy="32" r="16" stroke-width="4.4"></circle><circle cx="32" cy="32" r="6" fill="#D4AF6A" stroke="none"></circle></svg><svg width="74" height="22" viewBox="-2 -4 164 48" fill="none" stroke="#FFFFFF" stroke-width="4.4" role="img" aria-label="TDN"><path d="M0 0H44M22 0V41.6"></path><path d="M58 0H82A20 20 0 0 1 82 40H58Z"></path><circle cx="78" cy="20" r="4.4" fill="#D4AF6A" stroke="none"></circle><path d="M118 -1.6V41.6M158 -1.6V41.6M118 0L158 40"></path></svg></div>
+</div>
+<div style="padding:0 24px 28px;display:flex;flex-direction:column;gap:20px;flex:1">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h1 style="margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:30px;line-height:1.15">Вход в TDN</h1>
+<p style="margin:0;font-size:14px;color:#A3A3A3;line-height:1.5">Одна учётная запись для сайта и приложения</p>
+</div>
+<div role="tablist" aria-label="Тип аккаунта" style="display:flex;gap:4px;background:#161616;border:1px solid #262626;border-radius:0;padding:4px">
+<button role="tab" aria-selected="true" style="flex:1;height:44px;border:0;border-radius:0;background:#FFFFFF;color:#111111;font-size:14px;font-weight:500;cursor:pointer">Компания</button>
+<button role="tab" aria-selected="false" style="flex:1;height:44px;border:0;border-radius:0;background:transparent;color:#C7C7C7;font-size:14px;font-weight:500;cursor:pointer">Частное лицо</button>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:14px">
+<label style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#A3A3A3">Рабочий email или телефон<input type="text" value="zakup@company.kz" style="height:52px;padding:0 16px;border-radius:0;border:1px solid #333333;background:#141414;color:#FFFFFF;font-size:16px"></label>
+<a class="btn" href="app-home.html" style="height:52px;border-radius:0;background:#FFFFFF;color:#111111;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:500">Получить код <span aria-hidden="true">→</span></a>
+<div style="font-size:13px;color:#A3A3A3;line-height:1.5">Нет доступа? <a href="#" style="text-decoration:underline">Зарегистрировать организацию по БИН</a> или попросите приглашение у администратора компании.</div>
+</div>
+
+
+<a class="btn" href="app-home.html" style="margin-top:auto;height:48px;border-radius:0;border:1px solid #333333;display:flex;align-items:center;justify-content:center;font-size:14px;color:#C7C7C7">Смотреть каталог без входа</a>
+</div>
+</div>
+
+</div>
+
+<!-- ============================================================
+  Демо-логика экрана. Разметка выше уже отрисована; ниже — тот же
+  экран как шаблон + класс с состоянием, чтобы работали клики,
+  слайдер, калькулятор. Переносите логику в свой фреймворк.
+============================================================= -->
+<template id="tpl-AppLogin">
+<div style="width:390px;height:844px;box-sizing:border-box;background:#0B0B0B;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden;display:flex;flex-direction:column">
+<div style="position:relative;height:330px;flex:none">
+<img src="../img/hero.jpg" alt="Сетевое оборудование TDN" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%">
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,0.55) 0%,rgba(11,11,11,0) 35%,rgba(11,11,11,0.2) 65%,#0B0B0B 100%)"></div>
+<div style="position:absolute;left:24px;top:56px;display:flex;align-items:center;gap:10px"><svg width="26" height="26" viewBox="0 0 64 64" fill="none" stroke="#FFFFFF" aria-hidden="true"><circle cx="32" cy="32" r="28" stroke-width="3"></circle><circle cx="32" cy="32" r="16" stroke-width="4.4"></circle><circle cx="32" cy="32" r="6" fill="#D4AF6A" stroke="none"></circle></svg><svg width="74" height="22" viewBox="-2 -4 164 48" fill="none" stroke="#FFFFFF" stroke-width="4.4" role="img" aria-label="TDN"><path d="M0 0H44M22 0V41.6"></path><path d="M58 0H82A20 20 0 0 1 82 40H58Z"></path><circle cx="78" cy="20" r="4.4" fill="#D4AF6A" stroke="none"></circle><path d="M118 -1.6V41.6M158 -1.6V41.6M118 0L158 40"></path></svg></div>
+</div>
+<div style="padding:0 24px 28px;display:flex;flex-direction:column;gap:20px;flex:1">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h1 style="margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:30px;line-height:1.15">Вход в TDN</h1>
+<p style="margin:0;font-size:14px;color:#A3A3A3;line-height:1.5">Одна учётная запись для сайта и приложения</p>
+</div>
+<div role="tablist" aria-label="Тип аккаунта" style="display:flex;gap:4px;background:#161616;border:1px solid #262626;border-radius:0;padding:4px">
+<button role="tab" aria-selected="{{isOrg}}" onClick="{{pickOrg}}" style="flex:1;height:44px;border:0;border-radius:0;background:{{orgBg}};color:{{orgFg}};font-size:14px;font-weight:500;cursor:pointer">Компания</button>
+<button role="tab" aria-selected="{{isPerson}}" onClick="{{pickPerson}}" style="flex:1;height:44px;border:0;border-radius:0;background:{{perBg}};color:{{perFg}};font-size:14px;font-weight:500;cursor:pointer">Частное лицо</button>
+</div>
+<sc-if value="{{isOrg}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:14px">
+<label style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#A3A3A3">Рабочий email или телефон<input type="text" value="zakup@company.kz" style="height:52px;padding:0 16px;border-radius:0;border:1px solid #333333;background:#141414;color:#FFFFFF;font-size:16px"></label>
+<a class="btn" href="app-home.html" style="height:52px;border-radius:0;background:#FFFFFF;color:#111111;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:500">Получить код <span aria-hidden="true">→</span></a>
+<div style="font-size:13px;color:#A3A3A3;line-height:1.5">Нет доступа? <a href="#" style="text-decoration:underline">Зарегистрировать организацию по БИН</a> или попросите приглашение у администратора компании.</div>
+</div>
+</sc-if>
+<sc-if value="{{isPerson}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px">
+<label style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#A3A3A3">Номер телефона<input type="tel" value="+7 7__ ___ __ __" style="height:52px;padding:0 16px;border-radius:0;border:1px solid #333333;background:#141414;color:#FFFFFF;font-size:16px"></label>
+<a class="btn" href="app-home.html" style="height:52px;border-radius:0;background:#FFFFFF;color:#111111;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:500">Получить код по SMS <span aria-hidden="true">→</span></a>
+<div style="font-size:13px;color:#A3A3A3;line-height:1.5">Розничные цены, оплата картой и доставка по Казахстану.</div>
+</div>
+</sc-if>
+<a class="btn" href="app-home.html" style="margin-top:auto;height:48px;border-radius:0;border:1px solid #333333;display:flex;align-items:center;justify-content:center;font-size:14px;color:#C7C7C7">Смотреть каталог без входа</a>
+</div>
+</div>
+</template>
+<script src="../js/tdn-runtime.js"></script>
+<script>
+TDN.define('AppLogin', (function () {
+  var DCLogic = TDN.Component;
+  class Component extends DCLogic {
+  renderVals() {
+    var mode = (this.state && this.state.mode) || 'org';
+    var org = mode === 'org';
+    return {
+      isOrg: org, isPerson: !org,
+      pickOrg: () => this.setState({ mode: 'org' }),
+      pickPerson: () => this.setState({ mode: 'person' }),
+      orgBg: org ? '#FFFFFF' : 'transparent', orgFg: org ? '#111111' : '#C7C7C7',
+      perBg: org ? 'transparent' : '#FFFFFF', perFg: org ? '#C7C7C7' : '#111111'
+    };
+  }
+}
+  return Component;
+})());
+TDN.mount('#screen', 'AppLogin', {});
+</script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web · Инженер-консультант — обращения — TDN</title>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/tokens.css">
+<!-- Макет: 1440×1080 px. Стили экрана — как в макете. -->
+<style>
+body{margin:0;background:#050505}
+a{color:#FFFFFF}a:hover{color:#D9D9D9}
+input,button,textarea{font:inherit}
+input:focus-visible,button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}
+h1,h2{text-transform:uppercase;font-weight:400!important;letter-spacing:-0.015em}button,.btn{text-transform:uppercase;letter-spacing:.06em}
+.m{font-family:'JetBrains Mono',ui-monospace,monospace}
+.rise{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.dots span{animation:blink 1.2s infinite}.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}@keyframes blink{50%{opacity:.2}}
+@media (prefers-reduced-motion: reduce){.rise,.dots span{animation:none}}
+body{margin:0}
+.hl{text-decoration:none}.hl:hover{opacity:.75}
+.ping{animation:ping 1.8s ease-out infinite}@keyframes ping{0%{box-shadow:0 0 0 0 rgba(95,208,139,.6)}100%{box-shadow:0 0 0 10px rgba(95,208,139,0)}}
+@media (prefers-reduced-motion: reduce){.ping{animation:none}}
+</style>
+<style>/* рамка просмотра: не часть дизайна */
+body{margin:0;background:#050505}#screen{width:1440px;margin:0 auto}
+</style>
+</head>
+<body>
+<div id="screen">
+
+<div style="background:#050505;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;min-width:0">
+
+<header style="background:#050505;color:#FFFFFF;border-bottom:1px solid #1C1C1C;font-family:Inter,system-ui,sans-serif">
+<div style="max-width:1360px;margin:0 auto;padding:16px 40px;display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+<a href="web-home.html" class="hl" aria-label="TDN, на главную" style="display:flex;align-items:center;gap:12px;color:#FFFFFF">
+<svg width="28" height="28" viewBox="0 0 64 64" fill="none" stroke="#FFFFFF" aria-hidden="true"><circle cx="32" cy="32" r="28" stroke-width="3"></circle><circle cx="32" cy="32" r="16" stroke-width="4.4"></circle><circle cx="32" cy="32" r="6" fill="#D4AF6A" stroke="none"></circle></svg>
+<svg width="70" height="21" viewBox="-2 -4 164 48" fill="none" stroke="#FFFFFF" stroke-width="4.4" aria-hidden="true"><path d="M0 0H44M22 0V41.6"></path><path d="M58 0H82A20 20 0 0 1 82 40H58Z"></path><path d="M118 -1.6V41.6M158 -1.6V41.6M118 0L158 40"></path></svg>
+</a>
+<nav aria-label="Основная навигация" style="display:flex;gap:24px;font-size:14px;padding-left:12px">
+<a href="web-catalog.html" class="hl" style="color:#FFFFFF">Каталог</a><a href="#" class="hl" style="color:#FFFFFF">Решения</a><a href="app-calc.html" class="hl" style="color:#FFFFFF">Калькулятор</a><a href="web-support.html" class="hl" style="color:#FFFFFF">Сервис</a>
+</nav>
+<label style="flex:1 1 260px;position:relative;display:flex">
+<span style="position:absolute;left:-9999px">Поиск по каталогу</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="1.8" aria-hidden="true" style="position:absolute;left:14px;top:14px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input type="search" placeholder="Артикул, модель, параметр" style="flex:1;height:44px;padding:0 14px 0 40px;border:1px solid #2E2E2E;background:#0E0E0E;color:#FFFFFF;font-size:14px;font-family:inherit">
+</label>
+<a href="web-support.html" class="hl" style="height:44px;padding:0 14px;border:1px solid #5C4A22;background:#16120A;color:#F0DCA6;display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:0.05em;font-family:'JetBrains Mono',ui-monospace,monospace"><span class="ping" aria-hidden="true" style="width:8px;height:8px;border-radius:999px;background:#2E9E5B"></span>ИНЖЕНЕР</a>
+
+<a href="web-cabinet-orders.html" class="hl" style="height:44px;padding:0 14px 0 6px;border:1px solid #2E2E2E;display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.2;color:#FFFFFF"><span aria-hidden="true" style="width:32px;height:32px;background:#FFFFFF;color:#050505;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">ВК</span><span style="display:flex;flex-direction:column"><span style="font-weight:600">ТОО «Ваша компания»</span><span style="color:#A3A3A3;font-size:12px">Закупщик</span></span></a>
+
+
+<a href="web-checkout-business.html" class="hl" aria-label="Корзина, 3 позиции" style="height:44px;padding:0 16px;background:#FFFFFF;color:#050505;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"></path><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle></svg>3</a>
+</div>
+</header>
+
+
+<div style="max-width:1360px;margin:0 auto;padding:32px 40px 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+<div style="display:flex;flex-direction:column;gap:10px"><span class="m" style="font-size:12px;letter-spacing:0.06em;color:#D4AF6A">СЕРВИС · ОБРАЩЕНИЯ</span><h1 style="margin:0;font-family:Unbounded,sans-serif;font-size:44px">Инженер-консультант</h1></div>
+<div style="display:flex;gap:10px"><button style="height:48px;padding:0 20px;border:0;background:linear-gradient(135deg,#8C6A2F 0%,#F0DCA6 45%,#B8893E 72%,#F3E2B3 100%);color:#111111;font-size:13px;font-weight:700;cursor:pointer">+ Новое обращение</button><button style="height:48px;padding:0 18px;border:1px solid #3A3A3A;background:transparent;color:#FFFFFF;font-size:13px;cursor:pointer">Заказать звонок</button></div>
+</div>
+
+<div style="max-width:1360px;margin:0 auto;padding:24px 40px 72px;display:flex;flex-wrap:wrap;gap:0;align-items:stretch">
+
+<aside style="flex:1 1 280px;max-width:320px;border:1px solid #262626;background:#0B0B0B;display:flex;flex-direction:column">
+<div class="m" style="padding:14px 18px;border-bottom:1px solid #262626;font-size:12px;letter-spacing:0.06em;color:#A3A3A3">ОБРАЩЕНИЯ · 3</div>
+
+<button style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-bottom:1px solid #1C1C1C;border-left:3px solid #D4AF6A;background:#121212">
+<span style="display:flex;justify-content:space-between"><span class="m" style="font-size:12px;font-weight:600">№ 1024</span><span class="m" style="font-size:11px;letter-spacing:0.05em;color:#D4AF6A">ОТКРЫТО</span></span>
+<span style="font-size:14px;line-height:1.35">Совместимость SFP B+ с OLT на 18 км</span>
+<span class="m" style="font-size:12px;color:#8A8A8A">SKU · ПРОЕКТ FTTH 320</span>
+</button>
+
+<button style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-bottom:1px solid #1C1C1C;border-left:3px solid transparent;background:transparent">
+<span style="display:flex;justify-content:space-between"><span class="m" style="font-size:12px;font-weight:600">№ 1019</span><span class="m" style="font-size:11px;letter-spacing:0.05em;color:#5FD08B">ПРОВЕРЕНО</span></span>
+<span style="font-size:14px;line-height:1.35">Проверка спецификации проекта</span>
+<span class="m" style="font-size:12px;color:#8A8A8A">ПРОЕКТ · FTTH 120</span>
+</button>
+
+<button style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-bottom:1px solid #1C1C1C;border-left:3px solid transparent;background:transparent">
+<span style="display:flex;justify-content:space-between"><span class="m" style="font-size:12px;font-weight:600">№ 1007</span><span class="m" style="font-size:11px;letter-spacing:0.05em;color:#A3A3A3">ЗАКРЫТО</span></span>
+<span style="font-size:14px;line-height:1.35">Частичная отгрузка по заказу</span>
+<span class="m" style="font-size:12px;color:#8A8A8A">ЗАКАЗ · 0399</span>
+</button>
+
+</aside>
+
+
+<section style="flex:999 1 520px;min-width:0;border:1px solid #262626;border-left:0;background:#080808;display:flex;flex-direction:column;min-height:760px">
+<div style="display:flex;align-items:center;gap:14px;padding:16px 22px;border-bottom:1px solid #262626">
+<span style="position:relative;width:42px;height:42px;border-radius:999px;flex:none"><img src="../img/manager-photo.jpg" alt="" style="object-fit:cover;width:42px;height:42px;border-radius:999px;display:block;box-shadow:0 0 0 1px #D4AF6A"><span style="position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:999px;background:#2E9E5B;border:2px solid #080808"></span></span>
+<span style="display:flex;flex-direction:column;gap:2px;flex:1"><span style="font-size:15px;font-weight:600">Инженер TDN · Амир Ж.</span><span class="m" style="font-size:12px;color:#5FD08B">В СЕТИ · ОБРАЩЕНИЕ № 1024</span></span>
+<span class="m" style="padding:6px 10px;border:1px solid #5C4A22;color:#D4AF6A;font-size:11px;letter-spacing:0.05em">ПО ТОВАРУ</span>
+</div>
+<div style="flex:1;padding:24px 22px;display:flex;flex-direction:column;gap:18px">
+<div class="m" style="align-self:center;font-size:11px;letter-spacing:0.06em;color:#A3A3A3">СЕГОДНЯ · 10:42</div>
+<div class="rise" style="align-self:flex-end;max-width:72%;display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+<div style="padding:14px 16px;background:#FFFFFF;color:#111111;font-size:14px;line-height:1.5">Подойдёт ли модуль SFP B+ к нашему OLT? Линия до самого дальнего узла — около 18 км, деление 1:32.</div>
+<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #333333;font-size:13px"><span class="m" style="font-size:11px;padding:3px 5px;border:1px solid #3A3A3A">PDF</span>Схема участка.pdf<span class="m" style="font-size:12px;color:#A3A3A3">2.4 МБ</span></div>
+</div>
+<div class="rise" style="align-self:flex-start;max-width:78%;display:flex;flex-direction:column;gap:10px;animation-delay:.15s">
+<div style="padding:14px 16px;background:#141414;border:1px solid #262626;font-size:14px;line-height:1.55">Посмотрел схему. При 18 км и делении 1:32 запаса бюджета у класса B+ почти не остаётся — рекомендую модуль класса C+. Заменять в корзине без вашего согласия не буду, предлагаю вариант ниже.</div>
+<div style="display:flex;gap:14px;align-items:center;padding:12px;border:1px solid #5C4A22;background:#16120A">
+<img src="../img/sfp2.jpg" alt="" style="width:64px;height:64px;object-fit:cover;display:block">
+<span style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font-size:14px;font-weight:600">SFP GPON OLT Class C+</span><span class="m" style="font-size:12px;color:#C9B68C">TDN-SFP-C+ · В НАЛИЧИИ · 46 500 ₸</span></span>
+<button style="height:40px;padding:0 14px;border:0;background:#F0DCA6;color:#111111;font-size:12px;font-weight:700;cursor:pointer">Заменить в корзине</button>
+</div>
+<span class="m" style="font-size:11px;letter-spacing:0.05em;color:#A3A3A3">10:51 · ПРОЕКТ ОТМЕЧЕН «ТРЕБУЕТ ПРОВЕРКИ»</span>
+</div>
+<div class="dots" aria-label="Инженер печатает" style="align-self:flex-start;display:flex;gap:5px;padding:12px 14px;background:#141414;border:1px solid #262626"><span style="width:6px;height:6px;border-radius:999px;background:#A3A3A3"></span><span style="width:6px;height:6px;border-radius:999px;background:#A3A3A3"></span><span style="width:6px;height:6px;border-radius:999px;background:#A3A3A3"></span></div>
+</div>
+<div style="border-top:1px solid #262626;padding:16px 22px;display:flex;flex-direction:column;gap:10px">
+<div class="m" style="display:flex;flex-wrap:wrap;gap:6px;font-size:11px;letter-spacing:0.05em">
+<span style="padding:5px 8px;border:1px solid #3A3A3A;color:#C7C7C7">SKU · TDN-SFP-B+ ✕</span><span style="padding:5px 8px;border:1px solid #3A3A3A;color:#C7C7C7">ПРОЕКТ · FTTH 320 ✕</span><span style="padding:5px 8px;border:1px dashed #3A3A3A;color:#A3A3A3">+ ЗАКАЗ</span>
+</div>
+<div style="display:flex;gap:10px">
+<button aria-label="Прикрепить файл" style="width:52px;height:52px;border:1px solid #333333;background:transparent;color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 11l-8.5 8.5a5 5 0 01-7-7L13 4a3.5 3.5 0 015 5l-8.5 8.5a2 2 0 01-3-3L14 7"></path></svg></button>
+<label style="flex:1;display:flex"><span style="position:absolute;left:-9999px">Сообщение</span><input placeholder="Сообщение инженеру" style="flex:1;height:52px;padding:0 16px;border:1px solid #333333;background:#121212;color:#FFFFFF;font-size:14px;min-width:0"></label>
+<button style="height:52px;padding:0 22px;border:0;background:#FFFFFF;color:#111111;font-size:12px;font-weight:700;cursor:pointer">Отправить</button>
+</div>
+</div>
+</section>
+
+
+<aside style="flex:1 1 280px;max-width:320px;border:1px solid #262626;border-left:0;background:#0B0B0B;display:flex;flex-direction:column">
+<div class="m" style="padding:14px 18px;border-bottom:1px solid #262626;font-size:12px;letter-spacing:0.06em;color:#A3A3A3">КОНТЕКСТ</div>
+<div style="padding:16px 18px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid #1C1C1C">
+<a href="web-product.html" style="display:flex;gap:10px;align-items:center;text-decoration:none"><img src="../img/sfp.jpg" alt="" style="width:48px;height:48px;object-fit:cover"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:600">SFP GPON B+</span><span class="m" style="font-size:11px;color:#A3A3A3">TDN-SFP-B+</span></span></a>
+<a href="app-calc.html" style="display:flex;justify-content:space-between;padding:10px 12px;border:1px solid #262626;font-size:13px;text-decoration:none">Проект FTTH · 320 домов<span class="m" style="font-size:11px;color:#D4AF6A">ПРОВЕРКА</span></a>
+<a href="web-cabinet-orders.html" style="display:flex;justify-content:space-between;padding:10px 12px;border:1px solid #262626;font-size:13px;text-decoration:none">Заказ № 0412<span class="m" style="font-size:11px;color:#D4AF6A">СОГЛАСОВАНИЕ</span></a>
+</div>
+<div style="padding:16px 18px;display:flex;flex-direction:column;gap:10px;font-size:13px">
+<span class="m" style="font-size:11px;letter-spacing:0.06em;color:#A3A3A3">КАК МЫ ОТВЕЧАЕМ</span>
+<span style="color:#C7C7C7;line-height:1.5">Ответ в чате и на email. История обращения сохраняется в кабинете. Инженер может вернуть проект на доработку или подтвердить спецификацию.</span>
+</div>
+<div style="margin:auto 18px 18px;padding:16px;border:1px solid #5C4A22;background:#16120A;display:flex;flex-direction:column;gap:6px">
+<span class="m" style="font-size:11px;letter-spacing:0.06em;color:#D4AF6A">ПЕРСОНАЛЬНЫЙ МЕНЕДЖЕР</span>
+<span style="font-size:14px;font-weight:600;color:#F0DCA6">[Имя Фамилия]</span>
+<span style="font-size:12px;color:#C9B68C">Условия, сроки, договор</span>
+</div>
+</aside>
+</div>
+</div>
+
+</div>
+
+<!-- ============================================================
+  Демо-логика экрана. Разметка выше уже отрисована; ниже — тот же
+  экран как шаблон + класс с состоянием, чтобы работали клики,
+  слайдер, калькулятор. Переносите логику в свой фреймворк.
+============================================================= -->
+<template id="tpl-WebHeader">
+<header style="background:{{bg}};color:{{tx}};border-bottom:1px solid {{bd}};font-family:Inter,system-ui,sans-serif">
+<div style="max-width:1360px;margin:0 auto;padding:16px 40px;display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+<a href="web-home.html" class="hl" aria-label="TDN, на главную" style="display:flex;align-items:center;gap:12px;color:{{tx}}">
+<svg width="28" height="28" viewBox="0 0 64 64" fill="none" stroke="{{tx}}" aria-hidden="true"><circle cx="32" cy="32" r="28" stroke-width="3"></circle><circle cx="32" cy="32" r="16" stroke-width="4.4"></circle><circle cx="32" cy="32" r="6" fill="{{gold}}" stroke="none"></circle></svg>
+<svg width="70" height="21" viewBox="-2 -4 164 48" fill="none" stroke="{{tx}}" stroke-width="4.4" aria-hidden="true"><path d="M0 0H44M22 0V41.6"></path><path d="M58 0H82A20 20 0 0 1 82 40H58Z"></path><path d="M118 -1.6V41.6M158 -1.6V41.6M118 0L158 40"></path></svg>
+</a>
+<nav aria-label="Основная навигация" style="display:flex;gap:24px;font-size:14px;padding-left:12px">
+<a href="web-catalog.html" class="hl" style="color:{{tx}}">Каталог</a><a href="#" class="hl" style="color:{{tx}}">Решения</a><a href="app-calc.html" class="hl" style="color:{{tx}}">Калькулятор</a><a href="web-support.html" class="hl" style="color:{{tx}}">Сервис</a>
+</nav>
+<label style="flex:1 1 260px;position:relative;display:flex">
+<span style="position:absolute;left:-9999px">Поиск по каталогу</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{mu}}" stroke-width="1.8" aria-hidden="true" style="position:absolute;left:14px;top:14px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input type="search" placeholder="Артикул, модель, параметр" style="flex:1;height:44px;padding:0 14px 0 40px;border:1px solid {{ib}};background:{{inBg}};color:{{tx}};font-size:14px;font-family:inherit">
+</label>
+<a href="web-support.html" class="hl" style="height:44px;padding:0 14px;border:1px solid {{goldBd}};background:{{goldBg}};color:{{goldTx}};display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:0.05em;font-family:'JetBrains Mono',ui-monospace,monospace"><span class="ping" aria-hidden="true" style="width:8px;height:8px;border-radius:999px;background:#2E9E5B"></span>ИНЖЕНЕР</a>
+<sc-if value="{{isB2b}}" hint-placeholder-val="{{ true }}">
+<a href="web-cabinet-orders.html" class="hl" style="height:44px;padding:0 14px 0 6px;border:1px solid {{ib}};display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.2;color:{{tx}}"><span aria-hidden="true" style="width:32px;height:32px;background:{{tx}};color:{{bg}};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">ВК</span><span style="display:flex;flex-direction:column"><span style="font-weight:600">ТОО «Ваша компания»</span><span style="color:{{mu}};font-size:12px">Закупщик</span></span></a>
+</sc-if>
+<sc-if value="{{isB2c}}" hint-placeholder-val="{{ false }}">
+<a href="#" class="hl" style="height:44px;padding:0 14px;border:1px solid {{ib}};display:flex;align-items:center;gap:8px;font-size:13px;color:{{tx}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Мои заказы</a>
+</sc-if>
+<a href="web-checkout-business.html" class="hl" aria-label="Корзина, 3 позиции" style="height:44px;padding:0 16px;background:{{tx}};color:{{bg}};display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"></path><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle></svg>3</a>
+</div>
+</header>
+</template>
+<template id="tpl-Support">
+<div style="background:#050505;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;min-width:0">
+<dc-import name="WebHeader" theme="dark" account="b2b" hint-size="100%,77px"></dc-import>
+
+<div style="max-width:1360px;margin:0 auto;padding:32px 40px 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+<div style="display:flex;flex-direction:column;gap:10px"><span class="m" style="font-size:12px;letter-spacing:0.06em;color:#D4AF6A">СЕРВИС · ОБРАЩЕНИЯ</span><h1 style="margin:0;font-family:Unbounded,sans-serif;font-size:44px">Инженер-консультант</h1></div>
+<div style="display:flex;gap:10px"><button style="height:48px;padding:0 20px;border:0;background:linear-gradient(135deg,#8C6A2F 0%,#F0DCA6 45%,#B8893E 72%,#F3E2B3 100%);color:#111111;font-size:13px;font-weight:700;cursor:pointer">+ Новое обращение</button><button style="height:48px;padding:0 18px;border:1px solid #3A3A3A;background:transparent;color:#FFFFFF;font-size:13px;cursor:pointer">Заказать звонок</button></div>
+</div>
+
+<div style="max-width:1360px;margin:0 auto;padding:24px 40px 72px;display:flex;flex-wrap:wrap;gap:0;align-items:stretch">
+<!-- tickets -->
+<aside style="flex:1 1 280px;max-width:320px;border:1px solid #262626;background:#0B0B0B;display:flex;flex-direction:column">
+<div class="m" style="padding:14px 18px;border-bottom:1px solid #262626;font-size:12px;letter-spacing:0.06em;color:#A3A3A3">ОБРАЩЕНИЯ · 3</div>
+<sc-for list="{{tickets}}" as="t" hint-placeholder-count="3">
+<button onClick="{{t.pick}}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-bottom:1px solid #1C1C1C;border-left:3px solid {{t.bl}};background:{{t.bg}}">
+<span style="display:flex;justify-content:space-between"><span class="m" style="font-size:12px;font-weight:600">№ {{t.no}}</span><span class="m" style="font-size:11px;letter-spacing:0.05em;color:{{t.sc}}">{{t.status}}</span></span>
+<span style="font-size:14px;line-height:1.35">{{t.title}}</span>
+<span class="m" style="font-size:12px;color:#8A8A8A">{{t.ctx}}</span>
+</button>
+</sc-for>
+</aside>
+
+<!-- chat -->
+<section style="flex:999 1 520px;min-width:0;border:1px solid #262626;border-left:0;background:#080808;display:flex;flex-direction:column;min-height:760px">
+<div style="display:flex;align-items:center;gap:14px;padding:16px 22px;border-bottom:1px solid #262626">
+<span style="position:relative;width:42px;height:42px;border-radius:999px;flex:none"><img src="../img/manager-photo.jpg" alt="" style="object-fit:cover;width:42px;height:42px;border-radius:999px;display:block;box-shadow:0 0 0 1px #D4AF6A"><span style="position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:999px;background:#2E9E5B;border:2px solid #080808"></span></span>
+<span style="display:flex;flex-direction:column;gap:2px;flex:1"><span style="font-size:15px;font-weight:600">Инженер TDN · Амир Ж.</span><span class="m" style="font-size:12px;color:#5FD08B">В СЕТИ · ОБРАЩЕНИЕ № 1024</span></span>
+<span class="m" style="padding:6px 10px;border:1px solid #5C4A22;color:#D4AF6A;font-size:11px;letter-spacing:0.05em">ПО ТОВАРУ</span>
+</div>
+<div style="flex:1;padding:24px 22px;display:flex;flex-direction:column;gap:18px">
+<div class="m" style="align-self:center;font-size:11px;letter-spacing:0.06em;color:#A3A3A3">СЕГОДНЯ · 10:42</div>
+<div class="rise" style="align-self:flex-end;max-width:72%;display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+<div style="padding:14px 16px;background:#FFFFFF;color:#111111;font-size:14px;line-height:1.5">Подойдёт ли модуль SFP B+ к нашему OLT? Линия до самого дальнего узла — около 18 км, деление 1:32.</div>
+<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #333333;font-size:13px"><span class="m" style="font-size:11px;padding:3px 5px;border:1px solid #3A3A3A">PDF</span>Схема участка.pdf<span class="m" style="font-size:12px;color:#A3A3A3">2.4 МБ</span></div>
+</div>
+<div class="rise" style="align-self:flex-start;max-width:78%;display:flex;flex-direction:column;gap:10px;animation-delay:.15s">
+<div style="padding:14px 16px;background:#141414;border:1px solid #262626;font-size:14px;line-height:1.55">Посмотрел схему. При 18 км и делении 1:32 запаса бюджета у класса B+ почти не остаётся — рекомендую модуль класса C+. Заменять в корзине без вашего согласия не буду, предлагаю вариант ниже.</div>
+<div style="display:flex;gap:14px;align-items:center;padding:12px;border:1px solid #5C4A22;background:#16120A">
+<img src="../img/sfp2.jpg" alt="" style="width:64px;height:64px;object-fit:cover;display:block">
+<span style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font-size:14px;font-weight:600">SFP GPON OLT Class C+</span><span class="m" style="font-size:12px;color:#C9B68C">TDN-SFP-C+ · В НАЛИЧИИ · 46 500 ₸</span></span>
+<button style="height:40px;padding:0 14px;border:0;background:#F0DCA6;color:#111111;font-size:12px;font-weight:700;cursor:pointer">Заменить в корзине</button>
+</div>
+<span class="m" style="font-size:11px;letter-spacing:0.05em;color:#A3A3A3">10:51 · ПРОЕКТ ОТМЕЧЕН «ТРЕБУЕТ ПРОВЕРКИ»</span>
+</div>
+<div class="dots" aria-label="Инженер печатает" style="align-self:flex-start;display:flex;gap:5px;padding:12px 14px;background:#141414;border:1px solid #262626"><span style="width:6px;height:6px;border-radius:999px;background:#A3A3A3"></span><span style="width:6px;height:6px;border-radius:999px;background:#A3A3A3"></span><span style="width:6px;height:6px;border-radius:999px;background:#A3A3A3"></span></div>
+</div>
+<div style="border-top:1px solid #262626;padding:16px 22px;display:flex;flex-direction:column;gap:10px">
+<div class="m" style="display:flex;flex-wrap:wrap;gap:6px;font-size:11px;letter-spacing:0.05em">
+<span style="padding:5px 8px;border:1px solid #3A3A3A;color:#C7C7C7">SKU · TDN-SFP-B+ ✕</span><span style="padding:5px 8px;border:1px solid #3A3A3A;color:#C7C7C7">ПРОЕКТ · FTTH 320 ✕</span><span style="padding:5px 8px;border:1px dashed #3A3A3A;color:#A3A3A3">+ ЗАКАЗ</span>
+</div>
+<div style="display:flex;gap:10px">
+<button aria-label="Прикрепить файл" style="width:52px;height:52px;border:1px solid #333333;background:transparent;color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 11l-8.5 8.5a5 5 0 01-7-7L13 4a3.5 3.5 0 015 5l-8.5 8.5a2 2 0 01-3-3L14 7"></path></svg></button>
+<label style="flex:1;display:flex"><span style="position:absolute;left:-9999px">Сообщение</span><input placeholder="Сообщение инженеру" style="flex:1;height:52px;padding:0 16px;border:1px solid #333333;background:#121212;color:#FFFFFF;font-size:14px;min-width:0"></label>
+<button style="height:52px;padding:0 22px;border:0;background:#FFFFFF;color:#111111;font-size:12px;font-weight:700;cursor:pointer">Отправить</button>
+</div>
+</div>
+</section>
+
+<!-- context -->
+<aside style="flex:1 1 280px;max-width:320px;border:1px solid #262626;border-left:0;background:#0B0B0B;display:flex;flex-direction:column">
+<div class="m" style="padding:14px 18px;border-bottom:1px solid #262626;font-size:12px;letter-spacing:0.06em;color:#A3A3A3">КОНТЕКСТ</div>
+<div style="padding:16px 18px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid #1C1C1C">
+<a href="web-product.html" style="display:flex;gap:10px;align-items:center;text-decoration:none"><img src="../img/sfp.jpg" alt="" style="width:48px;height:48px;object-fit:cover"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:600">SFP GPON B+</span><span class="m" style="font-size:11px;color:#A3A3A3">TDN-SFP-B+</span></span></a>
+<a href="app-calc.html" style="display:flex;justify-content:space-between;padding:10px 12px;border:1px solid #262626;font-size:13px;text-decoration:none">Проект FTTH · 320 домов<span class="m" style="font-size:11px;color:#D4AF6A">ПРОВЕРКА</span></a>
+<a href="web-cabinet-orders.html" style="display:flex;justify-content:space-between;padding:10px 12px;border:1px solid #262626;font-size:13px;text-decoration:none">Заказ № 0412<span class="m" style="font-size:11px;color:#D4AF6A">СОГЛАСОВАНИЕ</span></a>
+</div>
+<div style="padding:16px 18px;display:flex;flex-direction:column;gap:10px;font-size:13px">
+<span class="m" style="font-size:11px;letter-spacing:0.06em;color:#A3A3A3">КАК МЫ ОТВЕЧАЕМ</span>
+<span style="color:#C7C7C7;line-height:1.5">Ответ в чате и на email. История обращения сохраняется в кабинете. Инженер может вернуть проект на доработку или подтвердить спецификацию.</span>
+</div>
+<div style="margin:auto 18px 18px;padding:16px;border:1px solid #5C4A22;background:#16120A;display:flex;flex-direction:column;gap:6px">
+<span class="m" style="font-size:11px;letter-spacing:0.06em;color:#D4AF6A">ПЕРСОНАЛЬНЫЙ МЕНЕДЖЕР</span>
+<span style="font-size:14px;font-weight:600;color:#F0DCA6">[Имя Фамилия]</span>
+<span style="font-size:12px;color:#C9B68C">Условия, сроки, договор</span>
+</div>
+</aside>
+</div>
+</div>
+</template>
+<script src="../js/tdn-runtime.js"></script>
+<script>
+TDN.define('WebHeader', (function () {
+  var DCLogic = TDN.Component;
+  class Component extends DCLogic {
+  renderVals() {
+    var light = (this.props.theme ?? 'dark') === 'light';
+    var acc = this.props.account ?? 'b2b';
+    var T = light
+      ? { bg: '#FFFFFF', tx: '#111111', mu: '#555555', bd: '#E3E3E3', ib: '#DADADA', inBg: '#F4F4F4', gold: '#8A6420', goldBd: '#C9A45C', goldBg: '#F7EFDD', goldTx: '#6B4E18' }
+      : { bg: '#050505', tx: '#FFFFFF', mu: '#A3A3A3', bd: '#1C1C1C', ib: '#2E2E2E', inBg: '#0E0E0E', gold: '#D4AF6A', goldBd: '#5C4A22', goldBg: '#16120A', goldTx: '#F0DCA6' };
+    return Object.assign({}, T, { isB2b: acc === 'b2b', isB2c: acc === 'b2c' });
+  }
+}
+  return Component;
+})());
+TDN.define('Support', (function () {
+  var DCLogic = TDN.Component;
+  class Component extends DCLogic {
+  renderVals() {
+    var sel = (this.state && this.state.sel) ?? 0;
+    var raw = [
+      { no: '1024', title: 'Совместимость SFP B+ с OLT на 18 км', ctx: 'SKU · ПРОЕКТ FTTH 320', status: 'ОТКРЫТО', sc: '#D4AF6A' },
+      { no: '1019', title: 'Проверка спецификации проекта', ctx: 'ПРОЕКТ · FTTH 120', status: 'ПРОВЕРЕНО', sc: '#5FD08B' },
+      { no: '1007', title: 'Частичная отгрузка по заказу', ctx: 'ЗАКАЗ · 0399', status: 'ЗАКРЫТО', sc: '#A3A3A3' }
+    ];
+    return {
+      tickets: raw.map((t, i) => Object.assign({}, t, { bl: i === sel ? '#D4AF6A' : 'transparent', bg: i === sel ? '#121212' : 'transparent', pick: () => this.setState({ sel: i }) }))
+    };
+  }
+}
+  return Component;
+})());
+TDN.mount('#screen', 'Support', {});
+</script>
+</body>
+</html>

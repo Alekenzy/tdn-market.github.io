@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web · Оформление заказа — бизнес — TDN</title>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/tokens.css">
+<!-- Макет: 1440×1700 px. Стили экрана — как в макете. -->
+<style>
+body{margin:0;background:#050505}
+a{color:#FFFFFF}a:hover{color:#D9D9D9}
+input,button,select,textarea{font:inherit}
+input:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}
+h1,h2{text-transform:uppercase;font-weight:400!important;letter-spacing:-0.015em}button,.btn{text-transform:uppercase;letter-spacing:.06em}
+.m{font-family:'JetBrains Mono',ui-monospace,monospace}
+.opt{transition:border-color .2s ease}.opt:hover{border-color:#5A5A5A}
+body{margin:0}
+.hl{text-decoration:none}.hl:hover{opacity:.75}
+.ping{animation:ping 1.8s ease-out infinite}@keyframes ping{0%{box-shadow:0 0 0 0 rgba(95,208,139,.6)}100%{box-shadow:0 0 0 10px rgba(95,208,139,0)}}
+@media (prefers-reduced-motion: reduce){.ping{animation:none}}
+</style>
+<style>/* рамка просмотра: не часть дизайна */
+body{margin:0;background:#050505}#screen{width:1440px;margin:0 auto}
+</style>
+</head>
+<body>
+<div id="screen">
+
+<div style="background:#050505;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;min-width:0">
+
+<header style="background:#050505;color:#FFFFFF;border-bottom:1px solid #1C1C1C;font-family:Inter,system-ui,sans-serif">
+<div style="max-width:1360px;margin:0 auto;padding:16px 40px;display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+<a href="web-home.html" class="hl" aria-label="TDN, на главную" style="display:flex;align-items:center;gap:12px;color:#FFFFFF">
+<svg width="28" height="28" viewBox="0 0 64 64" fill="none" stroke="#FFFFFF" aria-hidden="true"><circle cx="32" cy="32" r="28" stroke-width="3"></circle><circle cx="32" cy="32" r="16" stroke-width="4.4"></circle><circle cx="32" cy="32" r="6" fill="#D4AF6A" stroke="none"></circle></svg>
+<svg width="70" height="21" viewBox="-2 -4 164 48" fill="none" stroke="#FFFFFF" stroke-width="4.4" aria-hidden="true"><path d="M0 0H44M22 0V41.6"></path><path d="M58 0H82A20 20 0 0 1 82 40H58Z"></path><path d="M118 -1.6V41.6M158 -1.6V41.6M118 0L158 40"></path></svg>
+</a>
+<nav aria-label="Основная навигация" style="display:flex;gap:24px;font-size:14px;padding-left:12px">
+<a href="web-catalog.html" class="hl" style="color:#FFFFFF">Каталог</a><a href="#" class="hl" style="color:#FFFFFF">Решения</a><a href="app-calc.html" class="hl" style="color:#FFFFFF">Калькулятор</a><a href="web-support.html" class="hl" style="color:#FFFFFF">Сервис</a>
+</nav>
+<label style="flex:1 1 260px;position:relative;display:flex">
+<span style="position:absolute;left:-9999px">Поиск по каталогу</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="1.8" aria-hidden="true" style="position:absolute;left:14px;top:14px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input type="search" placeholder="Артикул, модель, параметр" style="flex:1;height:44px;padding:0 14px 0 40px;border:1px solid #2E2E2E;background:#0E0E0E;color:#FFFFFF;font-size:14px;font-family:inherit">
+</label>
+<a href="web-support.html" class="hl" style="height:44px;padding:0 14px;border:1px solid #5C4A22;background:#16120A;color:#F0DCA6;display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:0.05em;font-family:'JetBrains Mono',ui-monospace,monospace"><span class="ping" aria-hidden="true" style="width:8px;height:8px;border-radius:999px;background:#2E9E5B"></span>ИНЖЕНЕР</a>
+
+<a href="web-cabinet-orders.html" class="hl" style="height:44px;padding:0 14px 0 6px;border:1px solid #2E2E2E;display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.2;color:#FFFFFF"><span aria-hidden="true" style="width:32px;height:32px;background:#FFFFFF;color:#050505;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">ВК</span><span style="display:flex;flex-direction:column"><span style="font-weight:600">ТОО «Ваша компания»</span><span style="color:#A3A3A3;font-size:12px">Закупщик</span></span></a>
+
+
+<a href="web-checkout-business.html" class="hl" aria-label="Корзина, 3 позиции" style="height:44px;padding:0 16px;background:#FFFFFF;color:#050505;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"></path><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle></svg>3</a>
+</div>
+</header>
+
+
+<div style="max-width:1360px;margin:0 auto;padding:36px 40px 0;display:flex;flex-direction:column;gap:22px">
+<h1 style="margin:0;font-family:Unbounded,sans-serif;font-size:44px">Оформление заказа</h1>
+<ol class="m" style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:12px;letter-spacing:0.06em">
+<li style="padding:12px 0;border-top:2px solid #FFFFFF;color:#FFFFFF">01 · СОСТАВ ✓</li>
+<li style="padding:12px 0;border-top:2px solid #FFFFFF;color:#FFFFFF">02 · ДОСТАВКА</li>
+<li style="padding:12px 0;border-top:2px solid #3A3A3A;color:#A3A3A3">03 · СОГЛАСОВАНИЕ</li>
+<li style="padding:12px 0;border-top:2px solid #3A3A3A;color:#A3A3A3">04 · СЧЁТ И ОТГРУЗКА</li>
+</ol>
+</div>
+
+<div style="max-width:1360px;margin:0 auto;padding:24px 40px 80px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+<main style="flex:999 1 620px;min-width:0;display:flex;flex-direction:column;gap:20px">
+
+
+<section style="border:1px solid #262626;background:#0B0B0B">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid #262626"><h2 style="margin:0;font-family:Unbounded,sans-serif;font-size:18px">Состав · 3 позиции</h2><span class="m" style="font-size:12px;letter-spacing:0.05em;padding:5px 8px;border:1px solid #3A3A3A;color:#C7C7C7">ИЗ ПРОЕКТА FTTH · 320 ДОМОВ</span></div>
+<div role="status" style="display:flex;gap:12px;align-items:center;padding:12px 22px;background:#2A2208;border-bottom:1px solid #5C4A10;font-size:13px;color:#F5E3A8">
+<span class="m" aria-hidden="true" style="color:#F2C230">!</span><span style="flex:1">Цена модуля SFP изменилась с 39 000 на 40 200 ₸. Подтвердите, чтобы продолжить.</span>
+<button style="height:36px;padding:0 14px;border:0;background:#F2C230;color:#111111;font-size:12px;font-weight:700;cursor:pointer">Принять</button>
+</div>
+
+<div style="display:grid;grid-template-columns:64px minmax(0,1fr) 90px 120px 140px;gap:16px;align-items:center;padding:14px 22px;border-bottom:1px solid #1C1C1C">
+<img src="../img/ont.jpg" alt="" style="width:64px;height:64px;object-fit:cover;display:block">
+<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font-size:15px;font-weight:500">ONT GPON 1GE</span><span class="m" style="font-size:12px;letter-spacing:0.06em;color:#A3A3A3">TDN-ONT-1GE · <span style="color:#5FD08B">В НАЛИЧИИ</span></span></div>
+<span class="m" style="font-size:14px">212 шт.</span>
+<span class="m" style="font-size:13px;color:#A3A3A3">× 9 500 ₸</span>
+<span style="font-family:Unbounded,sans-serif;font-size:16px;text-align:right">2 014 000 ₸</span>
+</div>
+
+<div style="display:grid;grid-template-columns:64px minmax(0,1fr) 90px 120px 140px;gap:16px;align-items:center;padding:14px 22px;border-bottom:1px solid #1C1C1C">
+<img src="../img/sfp.jpg" alt="" style="width:64px;height:64px;object-fit:cover;display:block">
+<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font-size:15px;font-weight:500">Модуль SFP GPON B+</span><span class="m" style="font-size:12px;letter-spacing:0.06em;color:#A3A3A3">TDN-SFP-B+ · <span style="color:#5FD08B">В НАЛИЧИИ</span></span></div>
+<span class="m" style="font-size:14px">7 шт.</span>
+<span class="m" style="font-size:13px;color:#A3A3A3">× 40 200 ₸</span>
+<span style="font-family:Unbounded,sans-serif;font-size:16px;text-align:right">281 400 ₸</span>
+</div>
+
+<div style="display:grid;grid-template-columns:64px minmax(0,1fr) 90px 120px 140px;gap:16px;align-items:center;padding:14px 22px;border-bottom:1px solid #1C1C1C">
+<img src="../img/cable.jpg" alt="" style="width:64px;height:64px;object-fit:cover;display:block">
+<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font-size:15px;font-weight:500">Патч-корд SC/UPC, 3 м</span><span class="m" style="font-size:12px;letter-spacing:0.06em;color:#A3A3A3">TDN-PC-SC3 · <span style="color:#D4AF6A">ЧАСТИЧНО · 150 ИЗ 212</span></span></div>
+<span class="m" style="font-size:14px">212 шт.</span>
+<span class="m" style="font-size:13px;color:#A3A3A3">× 1 600 ₸</span>
+<span style="font-family:Unbounded,sans-serif;font-size:16px;text-align:right">339 200 ₸</span>
+</div>
+
+</section>
+
+
+<section style="border:1px solid #262626;background:#0B0B0B;padding:22px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-family:Unbounded,sans-serif;font-size:18px">Организация и получатель</h2>
+<div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:14px">
+<label style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:#A3A3A3">Организация<select style="height:50px;padding:0 12px;border:1px solid #333333;background:#121212;color:#FFFFFF;font-size:14px;min-width:0"><option>ТОО «Ваша компания» · БИН 180540012345</option></select></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:#A3A3A3">Контактное лицо<input value="Ваше имя" style="height:50px;padding:0 14px;border:1px solid #333333;background:#121212;color:#FFFFFF;font-size:14px;min-width:0"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:#A3A3A3">Телефон<input value="+7 701 000 00 00" style="height:50px;padding:0 14px;border:1px solid #333333;background:#121212;color:#FFFFFF;font-size:14px;min-width:0"></label>
+</div>
+</section>
+
+
+<section style="border:1px solid #262626;background:#0B0B0B;padding:22px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-family:Unbounded,sans-serif;font-size:18px">Доставка</h2>
+<div role="radiogroup" aria-label="Способ получения" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+
+<button role="radio" aria-checked="true" class="opt" style="text-transform:none;letter-spacing:0;text-align:left;padding:16px;border:1px solid #FFFFFF;background:#141414;color:#FFFFFF;cursor:pointer;display:flex;flex-direction:column;gap:6px">
+<span style="display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600">Доставка TDN<span aria-hidden="true" style="width:16px;height:16px;border-radius:999px;border:1.5px solid #FFFFFF;box-sizing:border-box;display:flex;align-items:center;justify-content:center"><span style="width:8px;height:8px;border-radius:999px;background:#FFFFFF"></span></span></span>
+<span style="font-size:13px;color:#A3A3A3">До объекта по Алматинской области</span>
+<span class="m" style="font-size:12px;letter-spacing:0.05em;color:#D4AF6A">ПЛАН · 2–3 ДНЯ</span>
+</button>
+
+<button role="radio" aria-checked="false" class="opt" style="text-transform:none;letter-spacing:0;text-align:left;padding:16px;border:1px solid #262626;background:#0B0B0B;color:#FFFFFF;cursor:pointer;display:flex;flex-direction:column;gap:6px">
+<span style="display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600">Самовывоз<span aria-hidden="true" style="width:16px;height:16px;border-radius:999px;border:1.5px solid #5A5A5A;box-sizing:border-box;display:flex;align-items:center;justify-content:center"><span style="width:8px;height:8px;border-radius:999px;background:transparent"></span></span></span>
+<span style="font-size:13px;color:#A3A3A3">Склад TDN, Алматы</span>
+<span class="m" style="font-size:12px;letter-spacing:0.05em;color:#D4AF6A">ГОТОВО ЧЕРЕЗ 1 ДЕНЬ</span>
+</button>
+
+<button role="radio" aria-checked="false" class="opt" style="text-transform:none;letter-spacing:0;text-align:left;padding:16px;border:1px solid #262626;background:#0B0B0B;color:#FFFFFF;cursor:pointer;display:flex;flex-direction:column;gap:6px">
+<span style="display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600">Транспортная компания<span aria-hidden="true" style="width:16px;height:16px;border-radius:999px;border:1.5px solid #5A5A5A;box-sizing:border-box;display:flex;align-items:center;justify-content:center"><span style="width:8px;height:8px;border-radius:999px;background:transparent"></span></span></span>
+<span style="font-size:13px;color:#A3A3A3">По Казахстану, расчёт менеджером</span>
+<span class="m" style="font-size:12px;letter-spacing:0.05em;color:#D4AF6A">СРОК ПО ЗАПРОСУ</span>
+</button>
+
+</div>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:#A3A3A3">Адрес объекта<input value="Алматинская обл., [населённый пункт], ул. [улица], участок [№]" style="height:50px;padding:0 14px;border:1px solid #333333;background:#121212;color:#FFFFFF;font-size:14px"></label>
+<label style="display:flex;gap:10px;align-items:center;font-size:14px;color:#C7C7C7"><input type="checkbox" checked="" style="width:18px;height:18px;accent-color:#FFFFFF;margin:0">Разрешить частичную отгрузку — что есть на складе, отправим сразу</label>
+<div class="m" style="font-size:12px;letter-spacing:0.05em;color:#A3A3A3">ПЛАНОВАЯ ДАТА — ОРИЕНТИР, ТОЧНУЮ ПОДТВЕРДИТ СКЛАД</div>
+</section>
+
+
+<section style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">
+<div style="border:1px solid #262626;background:#0B0B0B;padding:22px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-family:Unbounded,sans-serif;font-size:18px">Оплата</h2>
+
+<div style="display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid #FFFFFF;background:#141414">
+<span aria-hidden="true" style="width:16px;height:16px;margin-top:2px;border-radius:999px;border:1.5px solid #FFFFFF;box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:none"><span style="width:8px;height:8px;border-radius:999px;background:#FFFFFF"></span></span>
+<span style="display:flex;flex-direction:column;gap:4px"><span style="font-size:14px;font-weight:600">Счёт на оплату</span><span style="font-size:13px;color:#A3A3A3">Безналичный расчёт, счёт придёт после согласования</span></span>
+</div>
+
+<div style="display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid #262626;background:#0B0B0B">
+<span aria-hidden="true" style="width:16px;height:16px;margin-top:2px;border-radius:999px;border:1.5px solid #5A5A5A;box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:none"><span style="width:8px;height:8px;border-radius:999px;background:transparent"></span></span>
+<span style="display:flex;flex-direction:column;gap:4px"><span style="font-size:14px;font-weight:600">Картой компании онлайн</span><span style="font-size:13px;color:#A3A3A3">Через платёжного провайдера, подтверждение по факту оплаты</span></span>
+</div>
+
+<div style="display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid #262626;background:#0B0B0B">
+<span aria-hidden="true" style="width:16px;height:16px;margin-top:2px;border-radius:999px;border:1.5px solid #5A5A5A;box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:none"><span style="width:8px;height:8px;border-radius:999px;background:transparent"></span></span>
+<span style="display:flex;flex-direction:column;gap:4px"><span style="font-size:14px;font-weight:600">Отсрочка по договору</span><span style="font-size:13px;color:#A3A3A3">Доступно, если предусмотрено договором</span></span>
+</div>
+
+</div>
+<div style="border:1px solid #262626;background:#0B0B0B;padding:22px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-family:Unbounded,sans-serif;font-size:18px">Согласование</h2>
+<ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column">
+
+<li style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #1C1C1C">
+<span aria-hidden="true" style="width:34px;height:34px;border-radius:999px;background:#FFFFFF;color:#111111;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none">ВК</span>
+<span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:500">Вы</span><span style="font-size:12px;color:#A3A3A3">Закупщик · создаёт заказ</span></span>
+<span class="m" style="font-size:11px;letter-spacing:0.05em;color:#5FD08B">ГОТОВО</span>
+</li>
+
+<li style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #1C1C1C">
+<span aria-hidden="true" style="width:34px;height:34px;border-radius:999px;background:#262626;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none">Ф</span>
+<span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:500">[Имя Фамилия]</span><span style="font-size:12px;color:#A3A3A3">Финансист · согласует сумму</span></span>
+<span class="m" style="font-size:11px;letter-spacing:0.05em;color:#D4AF6A">СЛЕДУЮЩИЙ</span>
+</li>
+
+<li style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #1C1C1C">
+<span aria-hidden="true" style="width:34px;height:34px;border-radius:999px;background:#1C1C1C;color:#A3A3A3;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none">С</span>
+<span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:500">[Имя Фамилия]</span><span style="font-size:12px;color:#A3A3A3">Собственник · свыше лимита</span></span>
+<span class="m" style="font-size:11px;letter-spacing:0.05em;color:#A3A3A3">ПО ПРАВИЛУ</span>
+</li>
+
+</ol>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:#A3A3A3">Комментарий согласующему<textarea rows="2" style="padding:12px 14px;border:1px solid #333333;background:#121212;color:#FFFFFF;font-size:14px;resize:none">Закупка под объект, сроки — до конца месяца</textarea></label>
+</div>
+</section>
+</main>
+
+
+<aside style="flex:1 1 340px;max-width:420px;position:sticky;top:24px;display:flex;flex-direction:column;gap:16px">
+<div style="border:1px solid #3A3A3A;background:#0E0E0E;padding:24px;display:flex;flex-direction:column;gap:16px">
+<div class="m" style="font-size:12px;letter-spacing:0.06em;color:#A3A3A3">ИТОГО ПО ЗАКАЗУ</div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:14px">
+<div style="display:flex;justify-content:space-between"><span style="color:#A3A3A3">Позиции · 431 шт.</span><span class="m">2 634 600 ₸</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#A3A3A3">Доставка</span><span class="m">по тарифу</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#A3A3A3">НДС</span><span class="m">рассчитает ERP</span></div>
+</div>
+<div style="height:1px;background:#262626"></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="m" style="font-size:12px;letter-spacing:0.06em;color:#A3A3A3">БЕЗ НДС</span><span style="font-family:Unbounded,sans-serif;font-size:30px">2 634 600 ₸</span></div>
+<button style="height:56px;border:0;background:#FFFFFF;color:#111111;font-size:14px;font-weight:700;cursor:pointer">Отправить на согласование</button>
+<button style="height:48px;border:1px solid #3A3A3A;background:transparent;color:#FFFFFF;font-size:13px;cursor:pointer">Сформировать КП · PDF</button>
+<a href="#" style="font-size:13px;color:#A3A3A3;text-align:center">Сохранить черновик</a>
+<div style="font-size:12px;color:#A3A3A3;line-height:1.5">Перед созданием заказа перепроверим цены и наличие. Повторное нажатие не создаст второй заказ.</div>
+</div>
+<a href="web-support.html" style="display:flex;gap:12px;align-items:center;padding:16px;border:1px solid #5C4A22;background:#16120A;text-decoration:none">
+<span aria-hidden="true" style="width:40px;height:40px;border-radius:999px;background:linear-gradient(135deg,#8C6A2F,#F0DCA6 50%,#B8893E);color:#111111;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none">МН</span>
+<span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:600;color:#F0DCA6">Ваш менеджер · [Имя]</span><span style="font-size:12px;color:#C9B68C">Поможет с условиями и сроками</span></span>
+</a>
+</aside>
+</div>
+</div>
+
+</div>
+
+<!-- ============================================================
+  Демо-логика экрана. Разметка выше уже отрисована; ниже — тот же
+  экран как шаблон + класс с состоянием, чтобы работали клики,
+  слайдер, калькулятор. Переносите логику в свой фреймворк.
+============================================================= -->
+<template id="tpl-WebHeader">
+<header style="background:{{bg}};color:{{tx}};border-bottom:1px solid {{bd}};font-family:Inter,system-ui,sans-serif">
+<div style="max-width:1360px;margin:0 auto;padding:16px 40px;display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+<a href="web-home.html" class="hl" aria-label="TDN, на главную" style="display:flex;align-items:center;gap:12px;color:{{tx}}">
+<svg width="28" height="28" viewBox="0 0 64 64" fill="none" stroke="{{tx}}" aria-hidden="true"><circle cx="32" cy="32" r="28" stroke-width="3"></circle><circle cx="32" cy="32" r="16" stroke-width="4.4"></circle><circle cx="32" cy="32" r="6" fill="{{gold}}" stroke="none"></circle></svg>
+<svg width="70" height="21" viewBox="-2 -4 164 48" fill="none" stroke="{{tx}}" stroke-width="4.4" aria-hidden="true"><path d="M0 0H44M22 0V41.6"></path><path d="M58 0H82A20 20 0 0 1 82 40H58Z"></path><path d="M118 -1.6V41.6M158 -1.6V41.6M118 0L158 40"></path></svg>
+</a>
+<nav aria-label="Основная навигация" style="display:flex;gap:24px;font-size:14px;padding-left:12px">
+<a href="web-catalog.html" class="hl" style="color:{{tx}}">Каталог</a><a href="#" class="hl" style="color:{{tx}}">Решения</a><a href="app-calc.html" class="hl" style="color:{{tx}}">Калькулятор</a><a href="web-support.html" class="hl" style="color:{{tx}}">Сервис</a>
+</nav>
+<label style="flex:1 1 260px;position:relative;display:flex">
+<span style="position:absolute;left:-9999px">Поиск по каталогу</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{mu}}" stroke-width="1.8" aria-hidden="true" style="position:absolute;left:14px;top:14px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input type="search" placeholder="Артикул, модель, параметр" style="flex:1;height:44px;padding:0 14px 0 40px;border:1px solid {{ib}};background:{{inBg}};color:{{tx}};font-size:14px;font-family:inherit">
+</label>
+<a href="web-support.html" class="hl" style="height:44px;padding:0 14px;border:1px solid {{goldBd}};background:{{goldBg}};color:{{goldTx}};display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:0.05em;font-family:'JetBrains Mono',ui-monospace,monospace"><span class="ping" aria-hidden="true" style="width:8px;height:8px;border-radius:999px;background:#2E9E5B"></span>ИНЖЕНЕР</a>
+<sc-if value="{{isB2b}}" hint-placeholder-val="{{ true }}">
+<a href="web-cabinet-orders.html" class="hl" style="height:44px;padding:0 14px 0 6px;border:1px solid {{ib}};display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.2;color:{{tx}}"><span aria-hidden="true" style="width:32px;height:32px;background:{{tx}};color:{{bg}};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">ВК</span><span style="display:flex;flex-direction:column"><span style="font-weight:600">ТОО «Ваша компания»</span><span style="color:{{mu}};font-size:12px">Закупщик</span></span></a>
+</sc-if>
+<sc-if value="{{isB2c}}" hint-placeholder-val="{{ false }}">
+<a href="#" class="hl" style="height:44px;padding:0 14px;border:1px solid {{ib}};display:flex;align-items:center;gap:8px;font-size:13px;color:{{tx}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Мои заказы</a>
+</sc-if>
+<a href="web-checkout-business.html" class="hl" aria-label="Корзина, 3 позиции" style="height:44px;padding:0 16px;background:{{tx}};color:{{bg}};display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"></path><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle></svg>3</a>
+</div>
+</header>
+</template>
+<template id="tpl-Checkout">
+<div style="background:#050505;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;min-width:0">
+<dc-import name="WebHeader" theme="dark" account="b2b" hint-size="100%,77px"></dc-import>
+
+<div style="max-width:1360px;margin:0 auto;padding:36px 40px 0;display:flex;flex-direction:column;gap:22px">
+<h1 style="margin:0;font-family:Unbounded,sans-serif;font-size:44px">Оформление заказа</h1>
+<ol class="m" style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:12px;letter-spacing:0.06em">
+<li style="padding:12px 0;border-top:2px solid #FFFFFF;color:#FFFFFF">01 · СОСТАВ ✓</li>
+<li style="padding:12px 0;border-top:2px solid #FFFFFF;color:#FFFFFF">02 · ДОСТАВКА</li>
+<li style="padding:12px 0;border-top:2px solid #3A3A3A;color:#A3A3A3">03 · СОГЛАСОВАНИЕ</li>
+<li style="padding:12px 0;border-top:2px solid #3A3A3A;color:#A3A3A3">04 · СЧЁТ И ОТГРУЗКА</li>
+</ol>
+</div>
+
+<div style="max-width:1360px;margin:0 auto;padding:24px 40px 80px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+<main style="flex:999 1 620px;min-width:0;display:flex;flex-direction:column;gap:20px">
+
+<!-- Items -->
+<section style="border:1px solid #262626;background:#0B0B0B">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid #262626"><h2 style="margin:0;font-family:Unbounded,sans-serif;font-size:18px">Состав · 3 позиции</h2><span class="m" style="font-size:12px;letter-spacing:0.05em;padding:5px 8px;border:1px solid #3A3A3A;color:#C7C7C7">ИЗ ПРОЕКТА FTTH · 320 ДОМОВ</span></div>
+<div role="status" style="display:flex;gap:12px;align-items:center;padding:12px 22px;background:#2A2208;border-bottom:1px solid #5C4A10;font-size:13px;color:#F5E3A8">
+<span class="m" aria-hidden="true" style="color:#F2C230">!</span><span style="flex:1">Цена модуля SFP изменилась с 39 000 на 40 200 ₸. Подтвердите, чтобы продолжить.</span>
+<button style="height:36px;padding:0 14px;border:0;background:#F2C230;color:#111111;font-size:12px;font-weight:700;cursor:pointer">Принять</button>
+</div>
+<sc-for list="{{items}}" as="it" hint-placeholder-count="3">
+<div style="display:grid;grid-template-columns:64px minmax(0,1fr) 90px 120px 140px;gap:16px;align-items:center;padding:14px 22px;border-bottom:1px solid #1C1C1C">
+<img src="{{it.img}}" alt="" style="width:64px;height:64px;object-fit:cover;display:block">
+<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font-size:15px;font-weight:500">{{it.name}}</span><span class="m" style="font-size:12px;letter-spacing:0.06em;color:#A3A3A3">{{it.sku}} · <span style="color:{{it.stC}}">{{it.st}}</span></span></div>
+<span class="m" style="font-size:14px">{{it.qty}}</span>
+<span class="m" style="font-size:13px;color:#A3A3A3">× {{it.price}}</span>
+<span style="font-family:Unbounded,sans-serif;font-size:16px;text-align:right">{{it.sum}}</span>
+</div>
+</sc-for>
+</section>
+
+<!-- Org -->
+<section style="border:1px solid #262626;background:#0B0B0B;padding:22px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-family:Unbounded,sans-serif;font-size:18px">Организация и получатель</h2>
+<div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:14px">
+<label style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:#A3A3A3">Организация<select style="height:50px;padding:0 12px;border:1px solid #333333;background:#121212;color:#FFFFFF;font-size:14px;min-width:0"><option>ТОО «Ваша компания» · БИН 180540012345</option></select></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:#A3A3A3">Контактное лицо<input value="Ваше имя" style="height:50px;padding:0 14px;border:1px solid #333333;background:#121212;color:#FFFFFF;font-size:14px;min-width:0"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:#A3A3A3">Телефон<input value="+7 701 000 00 00" style="height:50px;padding:0 14px;border:1px solid #333333;background:#121212;color:#FFFFFF;font-size:14px;min-width:0"></label>
+</div>
+</section>
+
+<!-- Delivery -->
+<section style="border:1px solid #262626;background:#0B0B0B;padding:22px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-family:Unbounded,sans-serif;font-size:18px">Доставка</h2>
+<div role="radiogroup" aria-label="Способ получения" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+<sc-for list="{{ship}}" as="s" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{s.on}}" onClick="{{s.pick}}" class="opt" style="text-transform:none;letter-spacing:0;text-align:left;padding:16px;border:1px solid {{s.bd}};background:{{s.bg}};color:#FFFFFF;cursor:pointer;display:flex;flex-direction:column;gap:6px">
+<span style="display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600">{{s.title}}<span aria-hidden="true" style="width:16px;height:16px;border-radius:999px;border:1.5px solid {{s.dot}};box-sizing:border-box;display:flex;align-items:center;justify-content:center"><span style="width:8px;height:8px;border-radius:999px;background:{{s.fill}}"></span></span></span>
+<span style="font-size:13px;color:#A3A3A3">{{s.text}}</span>
+<span class="m" style="font-size:12px;letter-spacing:0.05em;color:#D4AF6A">{{s.eta}}</span>
+</button>
+</sc-for>
+</div>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:#A3A3A3">Адрес объекта<input value="Алматинская обл., [населённый пункт], ул. [улица], участок [№]" style="height:50px;padding:0 14px;border:1px solid #333333;background:#121212;color:#FFFFFF;font-size:14px"></label>
+<label style="display:flex;gap:10px;align-items:center;font-size:14px;color:#C7C7C7"><input type="checkbox" checked="" style="width:18px;height:18px;accent-color:#FFFFFF;margin:0">Разрешить частичную отгрузку — что есть на складе, отправим сразу</label>
+<div class="m" style="font-size:12px;letter-spacing:0.05em;color:#A3A3A3">ПЛАНОВАЯ ДАТА — ОРИЕНТИР, ТОЧНУЮ ПОДТВЕРДИТ СКЛАД</div>
+</section>
+
+<!-- Payment + approval -->
+<section style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">
+<div style="border:1px solid #262626;background:#0B0B0B;padding:22px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-family:Unbounded,sans-serif;font-size:18px">Оплата</h2>
+<sc-for list="{{pay}}" as="p" hint-placeholder-count="3">
+<div style="display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid {{p.bd}};background:{{p.bg}}">
+<span aria-hidden="true" style="width:16px;height:16px;margin-top:2px;border-radius:999px;border:1.5px solid {{p.dot}};box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:none"><span style="width:8px;height:8px;border-radius:999px;background:{{p.fill}}"></span></span>
+<span style="display:flex;flex-direction:column;gap:4px"><span style="font-size:14px;font-weight:600">{{p.title}}</span><span style="font-size:13px;color:#A3A3A3">{{p.text}}</span></span>
+</div>
+</sc-for>
+</div>
+<div style="border:1px solid #262626;background:#0B0B0B;padding:22px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-family:Unbounded,sans-serif;font-size:18px">Согласование</h2>
+<ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column">
+<sc-for list="{{route}}" as="r" hint-placeholder-count="3">
+<li style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #1C1C1C">
+<span aria-hidden="true" style="width:34px;height:34px;border-radius:999px;background:{{r.av}};color:{{r.avFg}};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none">{{r.ini}}</span>
+<span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:500">{{r.name}}</span><span style="font-size:12px;color:#A3A3A3">{{r.role}}</span></span>
+<span class="m" style="font-size:11px;letter-spacing:0.05em;color:{{r.stC}}">{{r.st}}</span>
+</li>
+</sc-for>
+</ol>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:#A3A3A3">Комментарий согласующему<textarea rows="2" style="padding:12px 14px;border:1px solid #333333;background:#121212;color:#FFFFFF;font-size:14px;resize:none">Закупка под объект, сроки — до конца месяца</textarea></label>
+</div>
+</section>
+</main>
+
+<!-- Summary -->
+<aside style="flex:1 1 340px;max-width:420px;position:sticky;top:24px;display:flex;flex-direction:column;gap:16px">
+<div style="border:1px solid #3A3A3A;background:#0E0E0E;padding:24px;display:flex;flex-direction:column;gap:16px">
+<div class="m" style="font-size:12px;letter-spacing:0.06em;color:#A3A3A3">ИТОГО ПО ЗАКАЗУ</div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:14px">
+<div style="display:flex;justify-content:space-between"><span style="color:#A3A3A3">Позиции · 431 шт.</span><span class="m">2 634 600 ₸</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#A3A3A3">Доставка</span><span class="m">по тарифу</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#A3A3A3">НДС</span><span class="m">рассчитает ERP</span></div>
+</div>
+<div style="height:1px;background:#262626"></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="m" style="font-size:12px;letter-spacing:0.06em;color:#A3A3A3">БЕЗ НДС</span><span style="font-family:Unbounded,sans-serif;font-size:30px">2 634 600 ₸</span></div>
+<button style="height:56px;border:0;background:#FFFFFF;color:#111111;font-size:14px;font-weight:700;cursor:pointer">Отправить на согласование</button>
+<button style="height:48px;border:1px solid #3A3A3A;background:transparent;color:#FFFFFF;font-size:13px;cursor:pointer">Сформировать КП · PDF</button>
+<a href="#" style="font-size:13px;color:#A3A3A3;text-align:center">Сохранить черновик</a>
+<div style="font-size:12px;color:#A3A3A3;line-height:1.5">Перед созданием заказа перепроверим цены и наличие. Повторное нажатие не создаст второй заказ.</div>
+</div>
+<a href="web-support.html" style="display:flex;gap:12px;align-items:center;padding:16px;border:1px solid #5C4A22;background:#16120A;text-decoration:none">
+<span aria-hidden="true" style="width:40px;height:40px;border-radius:999px;background:linear-gradient(135deg,#8C6A2F,#F0DCA6 50%,#B8893E);color:#111111;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none">МН</span>
+<span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:600;color:#F0DCA6">Ваш менеджер · [Имя]</span><span style="font-size:12px;color:#C9B68C">Поможет с условиями и сроками</span></span>
+</a>
+</aside>
+</div>
+</div>
+</template>
+<script src="../js/tdn-runtime.js"></script>
+<script>
+TDN.define('WebHeader', (function () {
+  var DCLogic = TDN.Component;
+  class Component extends DCLogic {
+  renderVals() {
+    var light = (this.props.theme ?? 'dark') === 'light';
+    var acc = this.props.account ?? 'b2b';
+    var T = light
+      ? { bg: '#FFFFFF', tx: '#111111', mu: '#555555', bd: '#E3E3E3', ib: '#DADADA', inBg: '#F4F4F4', gold: '#8A6420', goldBd: '#C9A45C', goldBg: '#F7EFDD', goldTx: '#6B4E18' }
+      : { bg: '#050505', tx: '#FFFFFF', mu: '#A3A3A3', bd: '#1C1C1C', ib: '#2E2E2E', inBg: '#0E0E0E', gold: '#D4AF6A', goldBd: '#5C4A22', goldBg: '#16120A', goldTx: '#F0DCA6' };
+    return Object.assign({}, T, { isB2b: acc === 'b2b', isB2c: acc === 'b2c' });
+  }
+}
+  return Component;
+})());
+TDN.define('Checkout', (function () {
+  var DCLogic = TDN.Component;
+  class Component extends DCLogic {
+  renderVals() {
+    var s = this.state || {};
+    var shipSel = s.ship ?? 0;
+    var on = (b) => b ? { bd: '#FFFFFF', bg: '#141414', dot: '#FFFFFF', fill: '#FFFFFF' } : { bd: '#262626', bg: '#0B0B0B', dot: '#5A5A5A', fill: 'transparent' };
+    var ship = [
+      { title: 'Доставка TDN', text: 'До объекта по Алматинской области', eta: 'ПЛАН · 2–3 ДНЯ' },
+      { title: 'Самовывоз', text: 'Склад TDN, Алматы', eta: 'ГОТОВО ЧЕРЕЗ 1 ДЕНЬ' },
+      { title: 'Транспортная компания', text: 'По Казахстану, расчёт менеджером', eta: 'СРОК ПО ЗАПРОСУ' }
+    ].map((x, i) => Object.assign({}, x, on(i === shipSel), { on: i === shipSel, pick: () => this.setState({ ship: i }) }));
+    var pay = [
+      Object.assign({ title: 'Счёт на оплату', text: 'Безналичный расчёт, счёт придёт после согласования' }, on(true)),
+      Object.assign({ title: 'Картой компании онлайн', text: 'Через платёжного провайдера, подтверждение по факту оплаты' }, on(false)),
+      Object.assign({ title: 'Отсрочка по договору', text: 'Доступно, если предусмотрено договором' }, on(false))
+    ];
+    return {
+      ship: ship, pay: pay,
+      items: [
+        { img: '../img/ont.jpg', name: 'ONT GPON 1GE', sku: 'TDN-ONT-1GE', st: 'В НАЛИЧИИ', stC: '#5FD08B', qty: '212 шт.', price: '9 500 ₸', sum: '2 014 000 ₸' },
+        { img: '../img/sfp.jpg', name: 'Модуль SFP GPON B+', sku: 'TDN-SFP-B+', st: 'В НАЛИЧИИ', stC: '#5FD08B', qty: '7 шт.', price: '40 200 ₸', sum: '281 400 ₸' },
+        { img: '../img/cable.jpg', name: 'Патч-корд SC/UPC, 3 м', sku: 'TDN-PC-SC3', st: 'ЧАСТИЧНО · 150 ИЗ 212', stC: '#D4AF6A', qty: '212 шт.', price: '1 600 ₸', sum: '339 200 ₸' }
+      ],
+      route: [
+        { ini: 'ВК', name: 'Вы', role: 'Закупщик · создаёт заказ', st: 'ГОТОВО', stC: '#5FD08B', av: '#FFFFFF', avFg: '#111111' },
+        { ini: 'Ф', name: '[Имя Фамилия]', role: 'Финансист · согласует сумму', st: 'СЛЕДУЮЩИЙ', stC: '#D4AF6A', av: '#262626', avFg: '#FFFFFF' },
+        { ini: 'С', name: '[Имя Фамилия]', role: 'Собственник · свыше лимита', st: 'ПО ПРАВИЛУ', stC: '#A3A3A3', av: '#1C1C1C', avFg: '#A3A3A3' }
+      ]
+    };
+  }
+}
+  return Component;
+})());
+TDN.mount('#screen', 'Checkout', {});
+</script>
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · Цвет, типографика, сетка — TDN</title>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/tokens.css">
+<!-- Макет: 1440×4480 px. Стили экрана — как в макете. -->
+<style>
+body{margin:0}
+h1,h2{text-transform:uppercase;font-weight:400!important;letter-spacing:-0.015em}button,.btn{text-transform:uppercase;letter-spacing:.06em}.card,.tile{transition:transform .3s ease,border-color .3s ease}.card:hover,.tile:hover{transform:translateY(-4px);border-color:#5A5A5A}.card:active,.tile:active{transform:scale(.97)}.card img,.tile img{transition:transform .6s ease}.card:hover img,.tile:hover img{transform:scale(1.06)}
+</style>
+<style>/* рамка просмотра: не часть дизайна */
+body{margin:0;background:#050505}#screen{width:1440px;margin:0 auto}
+</style>
+</head>
+<body>
+<div id="screen">
+
+<div style="width:1440px;background:#0B0B0B;color:#FFFFFF;font-family:Inter,system-ui,sans-serif">
+
+<section style="padding:56px 72px 72px;display:flex;flex-direction:column;gap:56px;border-bottom:1px solid #222222">
+<div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#A3A3A3"><span>TDN · БРЕНД-ИДЕНТИКА</span><span>02 — ОСНОВЫ</span><span>ВЕРСИЯ 0.1</span></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px">
+<h1 style="margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:64px;line-height:1.05">Цвет, шрифт<br>и ритм</h1>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#C7C7C7;max-width:460px">Базовые цвета — чёрный и белый. Цвет работает через сам продукт: красная муфта, жёлтый кабель, голубой модуль. Интерфейс остаётся монохромным.</p>
+</div>
+</section>
+
+
+<section style="padding:72px;display:flex;flex-direction:column;gap:28px">
+<div style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#A3A3A3">ОСНОВНАЯ ПАЛИТРА</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+
+<div style="border-radius:0;overflow:hidden;border:1px solid #2A2A2A">
+<div style="height:220px;background:#111111;padding:20px;box-sizing:border-box;display:flex;align-items:flex-end;font-family:Unbounded,sans-serif;font-weight:300;font-size:22px;color:#FFFFFF">Чёрный</div>
+<div style="padding:18px 20px;display:flex;flex-direction:column;gap:6px;background:#111111;font-size:14px">
+<div style="display:flex;justify-content:space-between"><span style="font-weight:500">#111111</span><span style="color:#8A8A8A">tdn-black</span></div>
+<div style="color:#A3A3A3;line-height:1.5">Фон тёмной темы, основной текст на светлом</div>
+</div>
+</div>
+
+<div style="border-radius:0;overflow:hidden;border:1px solid #2A2A2A">
+<div style="height:220px;background:#FFFFFF;padding:20px;box-sizing:border-box;display:flex;align-items:flex-end;font-family:Unbounded,sans-serif;font-weight:300;font-size:22px;color:#111111">Белый</div>
+<div style="padding:18px 20px;display:flex;flex-direction:column;gap:6px;background:#111111;font-size:14px">
+<div style="display:flex;justify-content:space-between"><span style="font-weight:500">#FFFFFF</span><span style="color:#8A8A8A">tdn-white</span></div>
+<div style="color:#A3A3A3;line-height:1.5">Главная кнопка на тёмном, фон карточек</div>
+</div>
+</div>
+
+<div style="border-radius:0;overflow:hidden;border:1px solid #2A2A2A">
+<div style="height:220px;background:#F4F4F4;padding:20px;box-sizing:border-box;display:flex;align-items:flex-end;font-family:Unbounded,sans-serif;font-weight:300;font-size:22px;color:#111111">Светло-серый</div>
+<div style="padding:18px 20px;display:flex;flex-direction:column;gap:6px;background:#111111;font-size:14px">
+<div style="display:flex;justify-content:space-between"><span style="font-weight:500">#F4F4F4</span><span style="color:#8A8A8A">tdn-mist</span></div>
+<div style="color:#A3A3A3;line-height:1.5">Фон светлой темы, поля ввода</div>
+</div>
+</div>
+
+<div style="border-radius:0;overflow:hidden;border:1px solid #2A2A2A">
+<div style="height:220px;background:#555555;padding:20px;box-sizing:border-box;display:flex;align-items:flex-end;font-family:Unbounded,sans-serif;font-weight:300;font-size:22px;color:#FFFFFF">Графит</div>
+<div style="padding:18px 20px;display:flex;flex-direction:column;gap:6px;background:#111111;font-size:14px">
+<div style="display:flex;justify-content:space-between"><span style="font-weight:500">#555555</span><span style="color:#8A8A8A">tdn-graphite</span></div>
+<div style="color:#A3A3A3;line-height:1.5">Второстепенный текст на светлом</div>
+</div>
+</div>
+
+</div>
+
+<div style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#A3A3A3;padding-top:28px">НЕЙТРАЛЬНАЯ ШКАЛА</div>
+<div style="display:grid;grid-template-columns:repeat(13,minmax(0,1fr));border-radius:0;overflow:hidden;border:1px solid #2A2A2A">
+
+<div style="height:120px;background:#0B0B0B;padding:12px 10px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;font-size:12px;color:#FFFFFF"><span style="font-weight:600">950</span><span>#0B0B0B</span></div>
+
+<div style="height:120px;background:#111111;padding:12px 10px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;font-size:12px;color:#FFFFFF"><span style="font-weight:600">900</span><span>#111111</span></div>
+
+<div style="height:120px;background:#141414;padding:12px 10px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;font-size:12px;color:#FFFFFF"><span style="font-weight:600">850</span><span>#141414</span></div>
+
+<div style="height:120px;background:#1F1F1F;padding:12px 10px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;font-size:12px;color:#FFFFFF"><span style="font-weight:600">800</span><span>#1F1F1F</span></div>
+
+<div style="height:120px;background:#2E2E2E;padding:12px 10px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;font-size:12px;color:#FFFFFF"><span style="font-weight:600">700</span><span>#2E2E2E</span></div>
+
+<div style="height:120px;background:#555555;padding:12px 10px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;font-size:12px;color:#FFFFFF"><span style="font-weight:600">600</span><span>#555555</span></div>
+
+<div style="height:120px;background:#767676;padding:12px 10px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;font-size:12px;color:#FFFFFF"><span style="font-weight:600">500</span><span>#767676</span></div>
+
+<div style="height:120px;background:#8A8A8A;padding:12px 10px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;font-size:12px;color:#111111"><span style="font-weight:600">400</span><span>#8A8A8A</span></div>
+
+<div style="height:120px;background:#A3A3A3;padding:12px 10px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;font-size:12px;color:#111111"><span style="font-weight:600">300</span><span>#A3A3A3</span></div>
+
+<div style="height:120px;background:#C7C7C7;padding:12px 10px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;font-size:12px;color:#111111"><span style="font-weight:600">200</span><span>#C7C7C7</span></div>
+
+<div style="height:120px;background:#DADADA;padding:12px 10px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;font-size:12px;color:#111111"><span style="font-weight:600">150</span><span>#DADADA</span></div>
+
+<div style="height:120px;background:#F4F4F4;padding:12px 10px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;font-size:12px;color:#111111"><span style="font-weight:600">100</span><span>#F4F4F4</span></div>
+
+<div style="height:120px;background:#FFFFFF;padding:12px 10px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;font-size:12px;color:#111111"><span style="font-weight:600">0</span><span>#FFFFFF</span></div>
+
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;padding-top:28px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#A3A3A3">ЦВЕТА КОЛЛЕКЦИЙ</div>
+<div style="font-size:14px;color:#A3A3A3;line-height:1.5">Только маркеры коллекций, фото и упаковка. Не для кнопок и текста.</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="height:96px;border-radius:0;background:#FFFFFF;border:1px solid #2A2A2A"></div>
+<div style="font-size:14px;font-weight:500">Белая</div>
+<div style="font-size:12px;color:#A3A3A3;line-height:1.4">#FFFFFF · ONT</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="height:96px;border-radius:0;background:#E5322D;border:1px solid #2A2A2A"></div>
+<div style="font-size:14px;font-weight:500">Красная</div>
+<div style="font-size:12px;color:#A3A3A3;line-height:1.4">#E5322D · муфты</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="height:96px;border-radius:0;background:#F2C230;border:1px solid #2A2A2A"></div>
+<div style="font-size:14px;font-weight:500">Жёлтая</div>
+<div style="font-size:12px;color:#A3A3A3;line-height:1.4">#F2C230 · кабель</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="height:96px;border-radius:0;background:#4FA3E0;border:1px solid #2A2A2A"></div>
+<div style="font-size:14px;font-weight:500">Голубая</div>
+<div style="font-size:12px;color:#A3A3A3;line-height:1.4">#4FA3E0 · модули</div>
+</div>
+
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#A3A3A3">СИСТЕМНЫЕ СТАТУСЫ</div>
+<div style="font-size:14px;color:#A3A3A3;line-height:1.5">Наличие, оплата, ошибки обмена с ERP. Всегда вместе с текстом или иконкой.</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="height:96px;border-radius:0;background:#2E9E5B"></div>
+<div style="font-size:14px;font-weight:500">Успех</div>
+<div style="font-size:12px;color:#A3A3A3;line-height:1.4">#2E9E5B · в наличии, оплачен</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="height:96px;border-radius:0;background:#C98A00"></div>
+<div style="font-size:14px;font-weight:500">Внимание</div>
+<div style="font-size:12px;color:#A3A3A3;line-height:1.4">#C98A00 · под заказ, цена изменилась</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="height:96px;border-radius:0;background:#D93A35"></div>
+<div style="font-size:14px;font-weight:500">Ошибка</div>
+<div style="font-size:12px;color:#A3A3A3;line-height:1.4">#D93A35 · нет в наличии, сбой</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="height:96px;border-radius:0;background:#3D8BD9"></div>
+<div style="font-size:14px;font-weight:500">Инфо</div>
+<div style="font-size:12px;color:#A3A3A3;line-height:1.4">#3D8BD9 · проверено инженером</div>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+
+<section style="padding:0 72px 72px;display:flex;flex-direction:column;gap:20px">
+<div style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#D4AF6A">ПРЕМИАЛЬНЫЙ АКЦЕНТ · ЗОЛОТО</div>
+<div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:12px">
+<div style="height:180px;border-radius:0;background:linear-gradient(135deg,#8C6A2F 0%,#F0DCA6 45%,#B8893E 72%,#F3E2B3 100%);padding:20px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;color:#111111"><span style="font-family:Unbounded,sans-serif;font-size:20px">Металлик</span><span style="font-size:13px">Логотип, фольга, премиум-бейджи</span></div>
+
+<div style="display:flex;flex-direction:column;gap:10px"><div style="height:120px;border-radius:0;background:#D4AF6A;border:1px solid #2A2A2A"></div><div style="font-size:14px;font-weight:500">Золото · #D4AF6A</div><div style="font-size:12px;color:#A3A3A3;line-height:1.4">Акцент на тёмном, контраст 8:1</div></div>
+
+<div style="display:flex;flex-direction:column;gap:10px"><div style="height:120px;border-radius:0;background:#E9D29A;border:1px solid #2A2A2A"></div><div style="font-size:14px;font-weight:500">Шампань · #E9D29A</div><div style="font-size:12px;color:#A3A3A3;line-height:1.4">Блик, градиент</div></div>
+
+<div style="display:flex;flex-direction:column;gap:10px"><div style="height:120px;border-radius:0;background:#8C6A2F;border:1px solid #2A2A2A"></div><div style="font-size:14px;font-weight:500">Бронза · #8C6A2F</div><div style="font-size:12px;color:#A3A3A3;line-height:1.4">Тень градиента</div></div>
+
+<div style="display:flex;flex-direction:column;gap:10px"><div style="height:120px;border-radius:0;background:#8A6420;border:1px solid #2A2A2A"></div><div style="font-size:14px;font-weight:500">Золото-текст · #8A6420</div><div style="font-size:12px;color:#A3A3A3;line-height:1.4">Акцент на светлом, 4.9:1</div></div>
+
+</div>
+<div style="font-size:14px;color:#A3A3A3;line-height:1.6;max-width:900px">Золото — не цвет интерфейса, а знак качества: ядро знака, проверка инженером, партнёрские условия, акцентные линии. Не больше одного золотого элемента в поле зрения. Кнопки остаются чёрно-белыми.</div>
+</section>
+
+
+<section style="padding:0 72px 72px;display:flex;flex-direction:column;gap:20px">
+<div style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#A3A3A3">ТОКЕНЫ ТЕМ · ТЁМНАЯ И СВЕТЛАЯ</div>
+<div style="border:1px solid #2A2A2A;border-radius:0;overflow:hidden">
+<div style="display:grid;grid-template-columns:1.3fr 1fr 1fr 1.6fr;padding:14px 24px;background:#141414;font-size:12px;letter-spacing:0.06em;color:#A3A3A3"><span>ТОКЕН</span><span>ТЁМНАЯ</span><span>СВЕТЛАЯ</span><span>ГДЕ</span></div>
+
+<div style="display:grid;grid-template-columns:1.3fr 1fr 1fr 1.6fr;align-items:center;padding:12px 24px;border-top:1px solid #222222;font-size:14px">
+<span style="font-family:ui-monospace,Menlo,monospace;font-size:13px">bg</span>
+<span style="display:flex;align-items:center;gap:10px"><span style="width:24px;height:24px;border-radius:0;background:#0B0B0B;border:1px solid #3A3A3A"></span>#0B0B0B</span>
+<span style="display:flex;align-items:center;gap:10px"><span style="width:24px;height:24px;border-radius:0;background:#F4F4F4;border:1px solid #3A3A3A"></span>#F4F4F4</span>
+<span style="color:#A3A3A3">Фон страницы</span>
+</div>
+
+<div style="display:grid;grid-template-columns:1.3fr 1fr 1fr 1.6fr;align-items:center;padding:12px 24px;border-top:1px solid #222222;font-size:14px">
+<span style="font-family:ui-monospace,Menlo,monospace;font-size:13px">surface</span>
+<span style="display:flex;align-items:center;gap:10px"><span style="width:24px;height:24px;border-radius:0;background:#141414;border:1px solid #3A3A3A"></span>#141414</span>
+<span style="display:flex;align-items:center;gap:10px"><span style="width:24px;height:24px;border-radius:0;background:#FFFFFF;border:1px solid #3A3A3A"></span>#FFFFFF</span>
+<span style="color:#A3A3A3">Карточки, панели</span>
+</div>
+
+<div style="display:grid;grid-template-columns:1.3fr 1fr 1fr 1.6fr;align-items:center;padding:12px 24px;border-top:1px solid #222222;font-size:14px">
+<span style="font-family:ui-monospace,Menlo,monospace;font-size:13px">surface-raised</span>
+<span style="display:flex;align-items:center;gap:10px"><span style="width:24px;height:24px;border-radius:0;background:#1F1F1F;border:1px solid #3A3A3A"></span>#1F1F1F</span>
+<span style="display:flex;align-items:center;gap:10px"><span style="width:24px;height:24px;border-radius:0;background:#F4F4F4;border:1px solid #3A3A3A"></span>#F4F4F4</span>
+<span style="color:#A3A3A3">Поля, вложенные блоки</span>
+</div>
+
+<div style="display:grid;grid-template-columns:1.3fr 1fr 1fr 1.6fr;align-items:center;padding:12px 24px;border-top:1px solid #222222;font-size:14px">
+<span style="font-family:ui-monospace,Menlo,monospace;font-size:13px">border</span>
+<span style="display:flex;align-items:center;gap:10px"><span style="width:24px;height:24px;border-radius:0;background:#2E2E2E;border:1px solid #3A3A3A"></span>#2E2E2E</span>
+<span style="display:flex;align-items:center;gap:10px"><span style="width:24px;height:24px;border-radius:0;background:#E3E3E3;border:1px solid #3A3A3A"></span>#E3E3E3</span>
+<span style="color:#A3A3A3">Разделители, обводки</span>
+</div>
+
+<div style="display:grid;grid-template-columns:1.3fr 1fr 1fr 1.6fr;align-items:center;padding:12px 24px;border-top:1px solid #222222;font-size:14px">
+<span style="font-family:ui-monospace,Menlo,monospace;font-size:13px">text</span>
+<span style="display:flex;align-items:center;gap:10px"><span style="width:24px;height:24px;border-radius:0;background:#FFFFFF;border:1px solid #3A3A3A"></span>#FFFFFF</span>
+<span style="display:flex;align-items:center;gap:10px"><span style="width:24px;height:24px;border-radius:0;background:#111111;border:1px solid #3A3A3A"></span>#111111</span>
+<span style="color:#A3A3A3">Основной текст</span>
+</div>
+
+<div style="display:grid;grid-template-columns:1.3fr 1fr 1fr 1.6fr;align-items:center;padding:12px 24px;border-top:1px solid #222222;font-size:14px">
+<span style="font-family:ui-monospace,Menlo,monospace;font-size:13px">text-muted</span>
+<span style="display:flex;align-items:center;gap:10px"><span style="width:24px;height:24px;border-radius:0;background:#A3A3A3;border:1px solid #3A3A3A"></span>#A3A3A3</span>
+<span style="display:flex;align-items:center;gap:10px"><span style="width:24px;height:24px;border-radius:0;background:#555555;border:1px solid #3A3A3A"></span>#555555</span>
+<span style="color:#A3A3A3">Подписи, пояснения</span>
+</div>
+
+<div style="display:grid;grid-template-columns:1.3fr 1fr 1fr 1.6fr;align-items:center;padding:12px 24px;border-top:1px solid #222222;font-size:14px">
+<span style="font-family:ui-monospace,Menlo,monospace;font-size:13px">action</span>
+<span style="display:flex;align-items:center;gap:10px"><span style="width:24px;height:24px;border-radius:0;background:#FFFFFF;border:1px solid #3A3A3A"></span>#FFFFFF</span>
+<span style="display:flex;align-items:center;gap:10px"><span style="width:24px;height:24px;border-radius:0;background:#111111;border:1px solid #3A3A3A"></span>#111111</span>
+<span style="color:#A3A3A3">Главная кнопка</span>
+</div>
+
+<div style="display:grid;grid-template-columns:1.3fr 1fr 1fr 1.6fr;align-items:center;padding:12px 24px;border-top:1px solid #222222;font-size:14px">
+<span style="font-family:ui-monospace,Menlo,monospace;font-size:13px">on-action</span>
+<span style="display:flex;align-items:center;gap:10px"><span style="width:24px;height:24px;border-radius:0;background:#111111;border:1px solid #3A3A3A"></span>#111111</span>
+<span style="display:flex;align-items:center;gap:10px"><span style="width:24px;height:24px;border-radius:0;background:#FFFFFF;border:1px solid #3A3A3A"></span>#FFFFFF</span>
+<span style="color:#A3A3A3">Текст на главной кнопке</span>
+</div>
+
+</div>
+</section>
+
+
+<section style="background:#F4F4F4;color:#111111;padding:88px 72px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end">
+<div style="display:flex;flex-direction:column;gap:14px"><div style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#333333">ТИПОГРАФИКА</div><h2 style="margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:44px">Три гарнитуры</h2></div>
+<div style="font-size:14px;color:#555555;max-width:460px;line-height:1.5">Заголовки — TDN Engineering Wide капсом (в макетах — Unbounded). Интерфейс — Inter. Моно — только короткие метки, артикулы и статусы. Описания и данные — Inter. Текст не мельче 12 px.</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">
+<div style="background:#111111;color:#FFFFFF;border-radius:0;padding:40px;display:flex;flex-direction:column;gap:20px">
+<div style="font-size:13px;color:#A3A3A3">Акцидентная · заголовки, цифры</div>
+<div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:120px;line-height:1">Аа</div>
+<div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:20px;line-height:1.5;color:#C7C7C7">АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЭЮЯ ӘҒҚҢӨҰҮІ 0123456789</div>
+</div>
+<div style="background:#FFFFFF;border:1px solid #E3E3E3;border-radius:0;padding:40px;display:flex;flex-direction:column;gap:20px">
+<div style="font-size:13px;color:#555555">Текстовая · интерфейс, таблицы</div>
+<div style="font-size:120px;line-height:1;font-weight:400;letter-spacing:-0.02em">Аа</div>
+<div style="font-size:20px;line-height:1.5;color:#555555">АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЭЮЯ ӘҒҚҢӨҰҮІ 0123456789</div>
+</div>
+</div>
+<div style="background:#FFFFFF;border:1px solid #E3E3E3;border-radius:0;overflow:hidden">
+
+<div style="display:grid;grid-template-columns:220px minmax(0,1fr);align-items:baseline;gap:24px;padding:18px 32px;border-top:1px solid #EEEEEE">
+<div style="display:flex;flex-direction:column;gap:2px;font-size:13px"><span style="font-weight:600">Display</span><span style="color:#555555">76 / 1.05 · Regular · CAPS</span></div>
+<div style="font-family:Unbounded,sans-serif;font-weight:400;font-size:76px;line-height:1.05;letter-spacing:-0.01em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Создаём основу</div>
+</div>
+
+<div style="display:grid;grid-template-columns:220px minmax(0,1fr);align-items:baseline;gap:24px;padding:18px 32px;border-top:1px solid #EEEEEE">
+<div style="display:flex;flex-direction:column;gap:2px;font-size:13px"><span style="font-weight:600">H1</span><span style="color:#555555">56 / 1.1 · Regular · CAPS</span></div>
+<div style="font-family:Unbounded,sans-serif;font-weight:400;font-size:56px;line-height:1.1;letter-spacing:0;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Оборудование GPON</div>
+</div>
+
+<div style="display:grid;grid-template-columns:220px minmax(0,1fr);align-items:baseline;gap:24px;padding:18px 32px;border-top:1px solid #EEEEEE">
+<div style="display:flex;flex-direction:column;gap:2px;font-size:13px"><span style="font-weight:600">H2</span><span style="color:#555555">44 / 1.1 · Regular · CAPS</span></div>
+<div style="font-family:Unbounded,sans-serif;font-weight:400;font-size:44px;line-height:1.1;letter-spacing:0;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Технологические коллекции</div>
+</div>
+
+<div style="display:grid;grid-template-columns:220px minmax(0,1fr);align-items:baseline;gap:24px;padding:18px 32px;border-top:1px solid #EEEEEE">
+<div style="display:flex;flex-direction:column;gap:2px;font-size:13px"><span style="font-weight:600">H3</span><span style="color:#555555">32 / 1.15 · Regular · CAPS</span></div>
+<div style="font-family:Unbounded,sans-serif;font-weight:400;font-size:32px;line-height:1.15;letter-spacing:0;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Калькулятор FTTH / GPON</div>
+</div>
+
+<div style="display:grid;grid-template-columns:220px minmax(0,1fr);align-items:baseline;gap:24px;padding:18px 32px;border-top:1px solid #EEEEEE">
+<div style="display:flex;flex-direction:column;gap:2px;font-size:13px"><span style="font-weight:600">H4</span><span style="color:#555555">24 / 1.2 · Regular · CAPS</span></div>
+<div style="font-family:Unbounded,sans-serif;font-weight:400;font-size:24px;line-height:1.2;letter-spacing:0;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Расчёт проекта</div>
+</div>
+
+<div style="display:grid;grid-template-columns:220px minmax(0,1fr);align-items:baseline;gap:24px;padding:18px 32px;border-top:1px solid #EEEEEE">
+<div style="display:flex;flex-direction:column;gap:2px;font-size:13px"><span style="font-weight:600">Metric</span><span style="color:#555555">36 / 1 · Light</span></div>
+<div style="font-family:Unbounded,sans-serif;font-weight:300;font-size:36px;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">192 · 212 · 2 626 200 ₸</div>
+</div>
+
+<div style="display:grid;grid-template-columns:220px minmax(0,1fr);align-items:baseline;gap:24px;padding:18px 32px;border-top:1px solid #EEEEEE">
+<div style="display:flex;flex-direction:column;gap:2px;font-size:13px"><span style="font-weight:600">Body L</span><span style="color:#555555">18 / 1.6 · Regular</span></div>
+<div style="font-family:Inter,sans-serif;font-weight:400;font-size:18px;line-height:1.6;letter-spacing:0;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Оборудование и готовые решения FTTH/GPON с проверкой совместимости.</div>
+</div>
+
+<div style="display:grid;grid-template-columns:220px minmax(0,1fr);align-items:baseline;gap:24px;padding:18px 32px;border-top:1px solid #EEEEEE">
+<div style="display:flex;flex-direction:column;gap:2px;font-size:13px"><span style="font-weight:600">Body</span><span style="color:#555555">16 / 1.6 · Regular</span></div>
+<div style="font-family:Inter,sans-serif;font-weight:400;font-size:16px;line-height:1.6;letter-spacing:0;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Цены и остатки обновляются из ERP не реже раза в 5 минут.</div>
+</div>
+
+<div style="display:grid;grid-template-columns:220px minmax(0,1fr);align-items:baseline;gap:24px;padding:18px 32px;border-top:1px solid #EEEEEE">
+<div style="display:flex;flex-direction:column;gap:2px;font-size:13px"><span style="font-weight:600">Label</span><span style="color:#555555">14 / 1.4 · Medium</span></div>
+<div style="font-family:Inter,sans-serif;font-weight:500;font-size:14px;line-height:1.4;letter-spacing:0;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">В корзину · Отправить на согласование</div>
+</div>
+
+<div style="display:grid;grid-template-columns:220px minmax(0,1fr);align-items:baseline;gap:24px;padding:18px 32px;border-top:1px solid #EEEEEE">
+<div style="display:flex;flex-direction:column;gap:2px;font-size:13px"><span style="font-weight:600">Caption</span><span style="color:#555555">13 / 1.45 · Regular</span></div>
+<div style="font-family:Inter,sans-serif;font-weight:400;font-size:13px;line-height:1.45;letter-spacing:0;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Арт. TDN-SFP-B+ · кратность 1 · обновлено 2 мин назад</div>
+</div>
+
+<div style="display:grid;grid-template-columns:220px minmax(0,1fr);align-items:baseline;gap:24px;padding:18px 32px;border-top:1px solid #EEEEEE">
+<div style="display:flex;flex-direction:column;gap:2px;font-size:13px"><span style="font-weight:600">Mono label</span><span style="color:#555555">Mono 12 · 0.06em · до 3 слов</span></div>
+<div style="font-family:'JetBrains Mono',monospace;font-weight:500;font-size:12px;line-height:1.4;letter-spacing:0.06em;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">В НАЛИЧИИ · ХИТ · АРТ. TDN-SFP-B+</div>
+</div>
+
+</div>
+</section>
+
+
+<section style="padding:88px 72px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px">
+<div style="display:flex;flex-direction:column;gap:18px">
+<div style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#A3A3A3">ОТСТУПЫ · ШАГ 4</div>
+
+<div style="display:flex;align-items:center;gap:14px;font-size:13px"><span style="width:36px;color:#8A8A8A">4</span><span style="height:12px;width:10.4px;background:#FFFFFF;border-radius:2px"></span></div>
+
+<div style="display:flex;align-items:center;gap:14px;font-size:13px"><span style="width:36px;color:#8A8A8A">8</span><span style="height:12px;width:20.8px;background:#FFFFFF;border-radius:2px"></span></div>
+
+<div style="display:flex;align-items:center;gap:14px;font-size:13px"><span style="width:36px;color:#8A8A8A">12</span><span style="height:12px;width:31.200000000000003px;background:#FFFFFF;border-radius:2px"></span></div>
+
+<div style="display:flex;align-items:center;gap:14px;font-size:13px"><span style="width:36px;color:#8A8A8A">16</span><span style="height:12px;width:41.6px;background:#FFFFFF;border-radius:2px"></span></div>
+
+<div style="display:flex;align-items:center;gap:14px;font-size:13px"><span style="width:36px;color:#8A8A8A">20</span><span style="height:12px;width:52px;background:#FFFFFF;border-radius:2px"></span></div>
+
+<div style="display:flex;align-items:center;gap:14px;font-size:13px"><span style="width:36px;color:#8A8A8A">24</span><span style="height:12px;width:62.400000000000006px;background:#FFFFFF;border-radius:2px"></span></div>
+
+<div style="display:flex;align-items:center;gap:14px;font-size:13px"><span style="width:36px;color:#8A8A8A">32</span><span style="height:12px;width:83.2px;background:#FFFFFF;border-radius:2px"></span></div>
+
+<div style="display:flex;align-items:center;gap:14px;font-size:13px"><span style="width:36px;color:#8A8A8A">40</span><span style="height:12px;width:104px;background:#FFFFFF;border-radius:2px"></span></div>
+
+<div style="display:flex;align-items:center;gap:14px;font-size:13px"><span style="width:36px;color:#8A8A8A">56</span><span style="height:12px;width:145.6px;background:#FFFFFF;border-radius:2px"></span></div>
+
+<div style="display:flex;align-items:center;gap:14px;font-size:13px"><span style="width:36px;color:#8A8A8A">72</span><span style="height:12px;width:187.20000000000002px;background:#FFFFFF;border-radius:2px"></span></div>
+
+<div style="display:flex;align-items:center;gap:14px;font-size:13px"><span style="width:36px;color:#8A8A8A">96</span><span style="height:12px;width:249.60000000000002px;background:#FFFFFF;border-radius:2px"></span></div>
+
+</div>
+<div style="display:flex;flex-direction:column;gap:18px">
+<div style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#A3A3A3">УГЛЫ · ПРЯМЫЕ</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+
+<div style="display:flex;flex-direction:column;gap:8px"><div style="height:84px;border:1.5px solid #FFFFFF;border-radius:0"></div><span style="font-size:13px">0</span><span style="font-size:12px;color:#A3A3A3">карточки, кнопки, поля, бейджи</span></div>
+
+<div style="display:flex;flex-direction:column;gap:8px"><div style="height:84px;border:1.5px solid #FFFFFF;border-radius:0"></div><span style="font-size:13px">0</span><span style="font-size:12px;color:#A3A3A3">панели, баннеры, таб-бар</span></div>
+
+<div style="display:flex;flex-direction:column;gap:8px"><div style="height:84px;border:1.5px solid #FFFFFF;border-radius:0"></div><span style="font-size:13px">0</span><span style="font-size:12px;color:#A3A3A3">фото и превью</span></div>
+
+<div style="display:flex;flex-direction:column;gap:8px"><div style="height:84px;border:1.5px solid #FFFFFF;border-radius:38px"></div><span style="font-size:13px">38</span><span style="font-size:12px;color:#A3A3A3">только рамка телефона</span></div>
+
+<div style="display:flex;flex-direction:column;gap:8px"><div style="height:84px;border:1.5px solid #FFFFFF;border-radius:999px"></div><span style="font-size:13px">●</span><span style="font-size:12px;color:#A3A3A3">точки статуса, аватары</span></div>
+
+<div style="display:flex;flex-direction:column;gap:8px"><div style="height:84px;border:1.5px solid #FFFFFF;border-radius:999px"></div><span style="font-size:13px">◎</span><span style="font-size:12px;color:#A3A3A3">знак TDN</span></div>
+
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:18px">
+<div style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#A3A3A3">СЕТКА И ГЛУБИНА</div>
+<div style="height:120px;border-radius:0;border:1px solid #2A2A2A;padding:10px 16px;box-sizing:border-box;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px"><div style="background:#E5322D;opacity:0.35;border-radius:2px"></div><div style="background:#E5322D;opacity:0.35;border-radius:2px"></div><div style="background:#E5322D;opacity:0.35;border-radius:2px"></div><div style="background:#E5322D;opacity:0.35;border-radius:2px"></div><div style="background:#E5322D;opacity:0.35;border-radius:2px"></div><div style="background:#E5322D;opacity:0.35;border-radius:2px"></div><div style="background:#E5322D;opacity:0.35;border-radius:2px"></div><div style="background:#E5322D;opacity:0.35;border-radius:2px"></div><div style="background:#E5322D;opacity:0.35;border-radius:2px"></div><div style="background:#E5322D;opacity:0.35;border-radius:2px"></div><div style="background:#E5322D;opacity:0.35;border-radius:2px"></div><div style="background:#E5322D;opacity:0.35;border-radius:2px"></div></div>
+<div style="font-size:14px;color:#C7C7C7;line-height:1.6">Web: 12 колонок, контейнер 1320, поля 40, gutter 24. App: 4 колонки, поля 20, gutter 10. Брейкпоинты 360 · 768 · 1280.</div>
+<div style="font-size:14px;color:#C7C7C7;line-height:1.6">Без теней. Глубину дают тонкие линии 1 px и ступени поверхности. Фокус — кольцо 2 px контрастного цвета с отступом 2 px.</div>
+</div>
+</section>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TDN — выбор концепции сайта</title>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0b0b0c;--line:#232326;--mute:#8a8a90;--fg:#f4f4f4;--acc:#e8ff3a;--bar:52px}
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%;background:var(--bg);color:var(--fg);font:14px/1.3 Inter,system-ui,sans-serif;overflow:hidden}
+  button,select,a{font:inherit;color:inherit}
+  button{background:none;border:0;cursor:pointer}
+  :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+  .bar{position:fixed;inset:0 0 auto;height:var(--bar);display:flex;align-items:center;gap:14px;padding:0 12px;
+       background:rgba(11,11,12,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:10;
+       transition:transform .45s cubic-bezier(.7,0,.2,1)}
+  body.full .bar{transform:translateY(-100%)}
+  .logo{font:500 13px/1 "JetBrains Mono",monospace;letter-spacing:.14em;white-space:nowrap;display:flex;align-items:center;gap:8px}
+  .logo i{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+  .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+  .tabs::-webkit-scrollbar{display:none}
+  .grp{font:500 10px/1 "JetBrains Mono",monospace;color:var(--mute);letter-spacing:.12em;text-transform:uppercase;
+       align-self:center;padding:0 6px 0 10px;white-space:nowrap}
+  .tab{position:relative;display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:8px;white-space:nowrap;
+       color:var(--mute);transition:color .2s,background .2s}
+  .tab:hover{color:var(--fg);background:#17171a}
+  .tab b{font:500 11px/1 "JetBrains Mono",monospace;opacity:.7}
+  .tab[aria-selected=true]{color:#0b0b0c;background:var(--fg)}
+  .tab.ours[aria-selected=true]{background:var(--acc)}
+  .tab .new{font:600 9px/1 "JetBrains Mono",monospace;padding:3px 5px;border-radius:4px;background:var(--acc);color:#0b0b0c}
+  .tab[aria-selected=true] .new{background:#0b0b0c;color:var(--acc)}
+  .sep{width:1px;height:24px;background:var(--line);flex:none;align-self:center;margin:0 4px}
+  .tools{display:flex;align-items:center;gap:6px;flex:none}
+  select{height:36px;max-width:260px;padding:0 30px 0 12px;border-radius:8px;border:1px solid var(--line);background:#141416;
+         appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);
+         background-position:calc(100% - 16px) 16px,calc(100% - 11px) 16px;background-size:5px 5px;background-repeat:no-repeat}
+  select[hidden]{display:none}
+  .ic{width:36px;height:36px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line);color:var(--mute);transition:.2s}
+  .ic:hover{color:var(--fg);border-color:#444}
+  .ic svg{width:16px;height:16px}
+
+  .stage{position:fixed;inset:var(--bar) 0 0;transition:inset .45s cubic-bezier(.7,0,.2,1)}
+  body.full .stage{inset:0}
+  iframe{width:100%;height:100%;border:0;background:#fff;display:block}
+  .load{position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);pointer-events:none;opacity:0;transition:opacity .3s}
+  .load.on{opacity:1}
+  .load div{text-align:center;font:500 12px/1.6 "JetBrains Mono",monospace;color:var(--mute);letter-spacing:.1em}
+  .load span{display:block;width:160px;height:2px;margin:14px auto 0;background:var(--line);overflow:hidden;position:relative}
+  .load span:after{content:"";position:absolute;inset:0;width:40%;background:var(--acc);animation:ld 1s infinite cubic-bezier(.6,0,.4,1)}
+  @keyframes ld{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+
+  .show{position:fixed;top:10px;right:10px;z-index:11;height:32px;padding:0 12px;border-radius:16px;background:rgba(11,11,12,.85);
+        border:1px solid var(--line);font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;color:var(--fg);
+        opacity:0;pointer-events:none;transition:opacity .3s}
+  body.full .show{opacity:1;pointer-events:auto}
+  .hint{font:400 11px/1 "JetBrains Mono",monospace;color:var(--mute);white-space:nowrap}
+  @media (max-width:900px){.hint,.logo span,.grp{display:none}.tab{padding:0 10px}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="logo"><i></i><span>TDN · КОНЦЕПЦИИ</span></div>
+  <nav class="tabs" role="tablist" aria-label="Варианты сайта" id="tabs"></nav>
+  <div class="tools">
+    <select id="file" aria-label="Экран варианта" hidden></select>
+    <button class="ic" id="prev" title="Предыдущий вариант (←)" aria-label="Предыдущий вариант"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3 5 8l5 5"/></svg></button>
+    <button class="ic" id="next" title="Следующий вариант (→)" aria-label="Следующий вариант"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 3 5 5-5 5"/></svg></button>
+    <a class="ic" id="open" target="_blank" rel="noopener" title="Открыть в новой вкладке" aria-label="Открыть в новой вкладке"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 2h5v5M14 2 7 9M12 10v4H2V4h4"/></svg></a>
+    <button class="ic" id="full" title="Во весь экран (F)" aria-label="Во весь экран"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>
+  </div>
+</header>
+<button class="show" id="show">ПАНЕЛЬ ▾</button>
+<main class="stage">
+  <iframe id="view" title="Просмотр варианта" allow="fullscreen; clipboard-write"></iframe>
+  <div class="load" id="load"><div id="loadTxt">ЗАГРУЗКА</div></div>
+</main>
+<script>
+// Все 7 вариантов. files: экраны внутри варианта; heavy — показать предупреждение о размере.
+const V = [
+  {id:'amir',  n:'A', name:'Amir',   group:'Команда', files:[
+    ['Экраны Web и App','samples/amir/TDN_—_UX_UI_мокап_Web_и_App_Экраны_Web_и_App.html']], heavy:'~37 МБ, первая загрузка дольше'},
+  {id:'amir2', n:'B', name:'Amir 2', group:'Команда', files:[['Оглавление всех экранов','samples/amir2/index.html']]},
+  {id:'anwar', n:'C', name:'Anwar',  group:'Команда', files:[
+    ['01 · Главная и UI-kit','samples/anwar/TDN_Web_—_прототип_01_·_Главная_и_UI_kit.html'],
+    ['02 · Каталог и закупка','samples/anwar/TDN_Web_—_прототип_02_·_Каталог_и_закупка.html'],
+    ['03 · Калькулятор FTTH/GPON','samples/anwar/TDN_Web_—_прототип_03_·_Калькулятор_FTTH_GPON.html'],
+    ['04 · Кабинет, вход, сервис','samples/anwar/TDN_Web_—_прототип_04_·_Кабинет,_вход,_сервис,_состояния.html'],
+    ['05 · Админка','samples/anwar/TDN Web — прототип - 05 · Админка TDN.html'],
+    ['06 · КП, оплата, заказы','samples/anwar/TDN_Web_—_прототип_06_·_КП,_оплата,_заказы,_профиль.html'],
+    ['07 · Контент и навигация','samples/anwar/TDN_Web_—_прототип_07_·_Контент_и_навигация_2.html'],
+    ['08 · Печатные формы','samples/anwar/TDN_Web_—_прототип_08_·_Печатные_формы.html']]},
+  {id:'gulnur',n:'D', name:'Gulnur', group:'Команда', files:[
+    ['Интерактивный мокап','samples/gulnur/TDN_Interactive_Mockup.html'],
+    ['Интерактивный мокап v2','samples/gulnur/TDN_Interactive_Mockup1.html'],
+    ['Прототип 01 · Главная и UI-kit','samples/gulnur/TDN_Web_—_прототип_01_·_Главная_и_UI_kit.html']]},
+  {id:'svet',  n:'01', name:'Свет',  group:'Новые', ours:1, files:[['Главная','ours/01-svet/index.html']]},
+  {id:'beton', n:'02', name:'Бетон', group:'Новые', ours:1, files:[['Главная','ours/02-beton/index.html']]},
+  {id:'cup',   n:'03', name:'ЦУП',   group:'Новые', ours:1, files:[['Главная','ours/03-cup/index.html']]},
+];
+const $ = s => document.querySelector(s);
+const tabs = $('#tabs'), sel = $('#file'), frame = $('#view'), load = $('#load');
+let cur = 0, curFile = 0;
+
+let lastGroup;
+V.forEach((v, i) => {
+  if (v.group !== lastGroup) {
+    if (lastGroup) tabs.insertAdjacentHTML('beforeend', '<i class="sep"></i>');
+    tabs.insertAdjacentHTML('beforeend', `<span class="grp">${v.group}</span>`);
+    lastGroup = v.group;
+  }
+  const b = document.createElement('button');
+  b.className = 'tab' + (v.ours ? ' ours' : '');
+  b.setAttribute('role', 'tab');
+  b.title = `${v.name} (клавиша ${i + 1})`;
+  b.innerHTML = `<b>${v.n}</b>${v.name}${v.ours ? '<span class="new">NEW</span>' : ''}`;
+  b.onclick = () => go(i, 0);
+  tabs.append(b);
+  v.el = b;
+});
+
+function go(i, f) {
+  cur = (i + V.length) % V.length;
+  const v = V[cur];
+  curFile = Math.min(Math.max(f || 0, 0), v.files.length - 1);
+  V.forEach(x => x.el.setAttribute('aria-selected', x === v));
+  v.el.scrollIntoView({block: 'nearest', inline: 'nearest'});
+  sel.hidden = v.files.length < 2;
+  sel.innerHTML = v.files.map((x, k) => `<option value="${k}">${x[0]}</option>`).join('');
+  sel.value = curFile;
+  const url = encodeURI(v.files[curFile][1]);
+  $('#loadTxt').innerHTML = `ЗАГРУЗКА · ${v.name.toUpperCase()}${v.heavy ? '<br>' + v.heavy : ''}<span></span>`;
+  load.classList.add('on');
+  frame.src = url;
+  $('#open').href = url;
+  history.replaceState(null, '', '#' + v.id + (curFile ? '/' + (curFile + 1) : ''));
+  document.title = `TDN — ${v.n} · ${v.name}`;
+}
+frame.addEventListener('load', () => load.classList.remove('on'));
+sel.onchange = () => go(cur, +sel.value);
+$('#prev').onclick = () => go(cur - 1);
+$('#next').onclick = () => go(cur + 1);
+const toggleFull = () => document.body.classList.toggle('full');
+$('#full').onclick = toggleFull;
+$('#show').onclick = toggleFull;
+addEventListener('keydown', e => {
+  if (e.target.closest('select') || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowRight') go(cur + 1);
+  else if (e.key === 'ArrowLeft') go(cur - 1);
+  else if (e.key === 'f' || e.key === 'F' || e.key === 'а' || e.key === 'А') toggleFull();
+  else if (e.key >= '1' && e.key <= String(V.length)) go(+e.key - 1);
+});
+
+// Старт: из ссылки вида #anwar/3, иначе первый вариант.
+const [hid, hf] = location.hash.slice(1).split('/');
+const start = V.findIndex(v => v.id === hid);
+go(start < 0 ? 0 : start, (+hf || 1) - 1);
+</script>
+</body>
+</html>

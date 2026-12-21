@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web · Вход для частных клиентов — TDN</title>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/tokens.css">
+<!-- Макет: 1440×900 px. Стили экрана — как в макете. -->
+<style>
+body{margin:0;background:#F4F4F4}
+a{color:#111111}a:hover{color:#555555}
+input,button{font:inherit}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #111111;outline-offset:2px}
+.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion: reduce){.rise{animation:none}}
+h1,h2{text-transform:uppercase;font-weight:400!important;letter-spacing:-0.015em}button,.btn{text-transform:uppercase;letter-spacing:.06em}.card,.tile{transition:transform .3s ease,border-color .3s ease}.card:hover,.tile:hover{transform:translateY(-4px);border-color:#5A5A5A}.card:active,.tile:active{transform:scale(.97)}.card img,.tile img{transition:transform .6s ease}.card:hover img,.tile:hover img{transform:scale(1.06)}
+</style>
+<style>/* рамка просмотра: не часть дизайна */
+body{margin:0;background:#050505}#screen{width:1440px;margin:0 auto}
+</style>
+</head>
+<body>
+<div id="screen">
+
+<div style="min-height:900px;background:#F4F4F4;color:#111111;font-family:Inter,system-ui,sans-serif;display:flex;flex-wrap:wrap">
+
+
+<div style="flex:1 1 520px;display:flex;flex-direction:column;padding:40px 56px;box-sizing:border-box;background:#FFFFFF">
+<a href="web-home.html" aria-label="TDN, на главную" style="display:flex;align-items:center;gap:12px">
+<svg width="30" height="30" viewBox="0 0 64 64" fill="none" stroke="#111111" aria-hidden="true"><defs><linearGradient id="lp1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C6A2F"></stop><stop offset="0.5" stop-color="#D9B871"></stop><stop offset="1" stop-color="#8A6420"></stop></linearGradient></defs><circle cx="32" cy="32" r="28" stroke-width="3"></circle><circle cx="32" cy="32" r="16" stroke-width="4.4"></circle><circle cx="32" cy="32" r="6" fill="url(#lp1)" stroke="none"></circle></svg>
+<svg width="72" height="21" viewBox="-2 -4 164 48" fill="none" stroke="#111111" stroke-width="4.4" aria-hidden="true"><path d="M0 0H44M22 0V41.6"></path><path d="M58 0H82A20 20 0 0 1 82 40H58Z"></path><path d="M118 -1.6V41.6M158 -1.6V41.6M118 0L158 40"></path></svg>
+</a>
+<div style="flex:1;display:flex;align-items:center;justify-content:center;padding:40px 0">
+<div class="rise" style="width:100%;max-width:420px;display:flex;flex-direction:column;gap:22px">
+<div style="align-self:flex-start;padding:7px 14px;border-radius:0;background:#111111;color:#FFFFFF;font-size:13px;font-weight:600">Для дома</div>
+<div style="display:flex;flex-direction:column;gap:8px"><h1 style="margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:36px;line-height:1.15">Вход для покупателей</h1><p style="margin:0;font-size:15px;color:#555555;line-height:1.5">Без пароля — по коду из SMS. Новый аккаунт создастся автоматически.</p></div>
+
+
+<div style="display:flex;flex-direction:column;gap:16px">
+<label style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#555555">Номер телефона<input type="tel" value="+7 701 000 00 00" style="height:56px;padding:0 18px;border-radius:0;border:1px solid #DADADA;background:#F4F4F4;color:#111111;font-size:18px;letter-spacing:0.02em"></label>
+<button style="height:56px;border-radius:0;border:0;background:#111111;color:#FFFFFF;font-size:15px;font-weight:600;cursor:pointer">Получить код</button>
+<button style="height:50px;border-radius:0;border:1px solid #DADADA;background:#FFFFFF;color:#111111;font-size:14px;cursor:pointer">Войти по email</button>
+</div>
+
+
+
+
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#555555;line-height:1.45"><input type="checkbox" checked="" style="width:18px;height:18px;accent-color:#111111;margin:1px 0 0"><span>Продолжая, принимаю оферту и политику обработки персональных данных</span></label>
+<div style="height:1px;background:#E3E3E3"></div>
+<a href="web-login-business.html" style="font-size:14px">Вы представитель компании? Вход для бизнеса →</a>
+</div>
+</div>
+</div>
+
+
+<div style="flex:1 1 520px;position:relative;overflow:hidden;min-height:900px;background:#111111;display:flex;flex-direction:column;justify-content:flex-end;padding:56px;box-sizing:border-box;color:#FFFFFF">
+<img src="../img/ont2.jpg" alt="Абонентский терминал ONT с Wi-Fi" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%">
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,0) 40%,rgba(17,17,17,0.95) 88%)"></div>
+<div style="position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;max-width:520px">
+<div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:16px;font-weight:600">Розничные цены</div><div style="font-size:14px;color:#C7C7C7">С НДС, без договора</div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:16px;font-weight:600">Оплата картой</div><div style="font-size:14px;color:#C7C7C7">Онлайн при оформлении</div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:16px;font-weight:600">Доставка и самовывоз</div><div style="font-size:14px;color:#C7C7C7">По Казахстану</div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:16px;font-weight:600">Помощь с подбором</div><div style="font-size:14px;color:#C7C7C7">Инженер ответит в чате</div></div>
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- ============================================================
+  Демо-логика экрана. Разметка выше уже отрисована; ниже — тот же
+  экран как шаблон + класс с состоянием, чтобы работали клики,
+  слайдер, калькулятор. Переносите логику в свой фреймворк.
+============================================================= -->
+<template id="tpl-LoginPersonal">
+<div style="min-height:900px;background:#F4F4F4;color:#111111;font-family:Inter,system-ui,sans-serif;display:flex;flex-wrap:wrap">
+
+<!-- Form side -->
+<div style="flex:1 1 520px;display:flex;flex-direction:column;padding:40px 56px;box-sizing:border-box;background:#FFFFFF">
+<a href="web-home.html" aria-label="TDN, на главную" style="display:flex;align-items:center;gap:12px">
+<svg width="30" height="30" viewBox="0 0 64 64" fill="none" stroke="#111111" aria-hidden="true"><defs><linearGradient id="lp1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C6A2F"></stop><stop offset="0.5" stop-color="#D9B871"></stop><stop offset="1" stop-color="#8A6420"></stop></linearGradient></defs><circle cx="32" cy="32" r="28" stroke-width="3"></circle><circle cx="32" cy="32" r="16" stroke-width="4.4"></circle><circle cx="32" cy="32" r="6" fill="url(#lp1)" stroke="none"></circle></svg>
+<svg width="72" height="21" viewBox="-2 -4 164 48" fill="none" stroke="#111111" stroke-width="4.4" aria-hidden="true"><path d="M0 0H44M22 0V41.6"></path><path d="M58 0H82A20 20 0 0 1 82 40H58Z"></path><path d="M118 -1.6V41.6M158 -1.6V41.6M118 0L158 40"></path></svg>
+</a>
+<div style="flex:1;display:flex;align-items:center;justify-content:center;padding:40px 0">
+<div class="rise" style="width:100%;max-width:420px;display:flex;flex-direction:column;gap:22px">
+<div style="align-self:flex-start;padding:7px 14px;border-radius:0;background:#111111;color:#FFFFFF;font-size:13px;font-weight:600">Для дома</div>
+<div style="display:flex;flex-direction:column;gap:8px"><h1 style="margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:36px;line-height:1.15">Вход для покупателей</h1><p style="margin:0;font-size:15px;color:#555555;line-height:1.5">Без пароля — по коду из SMS. Новый аккаунт создастся автоматически.</p></div>
+
+<sc-if value="{{isPhone}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:16px">
+<label style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#555555">Номер телефона<input type="tel" value="+7 701 000 00 00" style="height:56px;padding:0 18px;border-radius:0;border:1px solid #DADADA;background:#F4F4F4;color:#111111;font-size:18px;letter-spacing:0.02em"></label>
+<button onClick="{{sendCode}}" style="height:56px;border-radius:0;border:0;background:#111111;color:#FFFFFF;font-size:15px;font-weight:600;cursor:pointer">Получить код</button>
+<button style="height:50px;border-radius:0;border:1px solid #DADADA;background:#FFFFFF;color:#111111;font-size:14px;cursor:pointer">Войти по email</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isCode}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="font-size:14px;color:#555555">Код отправлен на +7 701 000 00 00 · <button onClick="{{back}}" style="border:0;background:none;padding:0;color:#111111;text-decoration:underline;cursor:pointer;font-size:14px">изменить</button></div>
+<div role="group" aria-label="Код из SMS" style="display:flex;gap:10px">
+<input aria-label="Цифра 1" value="4" maxlength="1" style="width:64px;height:72px;text-align:center;border-radius:0;border:1.5px solid #111111;background:#FFFFFF;color:#111111;font-size:28px;font-family:Unbounded,sans-serif">
+<input aria-label="Цифра 2" value="8" maxlength="1" style="width:64px;height:72px;text-align:center;border-radius:0;border:1.5px solid #111111;background:#FFFFFF;color:#111111;font-size:28px;font-family:Unbounded,sans-serif">
+<input aria-label="Цифра 3" value="" maxlength="1" style="width:64px;height:72px;text-align:center;border-radius:0;border:1.5px solid #DADADA;background:#F4F4F4;color:#111111;font-size:28px;font-family:Unbounded,sans-serif">
+<input aria-label="Цифра 4" value="" maxlength="1" style="width:64px;height:72px;text-align:center;border-radius:0;border:1.5px solid #DADADA;background:#F4F4F4;color:#111111;font-size:28px;font-family:Unbounded,sans-serif">
+</div>
+<div style="font-size:13px;color:#555555">Отправить ещё раз через 0:42</div>
+<a class="btn" href="web-home.html" style="height:56px;border-radius:0;background:#111111;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600">Войти</a>
+</div>
+</sc-if>
+
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#555555;line-height:1.45"><input type="checkbox" checked="" style="width:18px;height:18px;accent-color:#111111;margin:1px 0 0"><span>Продолжая, принимаю оферту и политику обработки персональных данных</span></label>
+<div style="height:1px;background:#E3E3E3"></div>
+<a href="web-login-business.html" style="font-size:14px">Вы представитель компании? Вход для бизнеса →</a>
+</div>
+</div>
+</div>
+
+<!-- Visual side -->
+<div style="flex:1 1 520px;position:relative;overflow:hidden;min-height:900px;background:#111111;display:flex;flex-direction:column;justify-content:flex-end;padding:56px;box-sizing:border-box;color:#FFFFFF">
+<img src="../img/ont2.jpg" alt="Абонентский терминал ONT с Wi-Fi" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%">
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,0) 40%,rgba(17,17,17,0.95) 88%)"></div>
+<div style="position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;max-width:520px">
+<div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:16px;font-weight:600">Розничные цены</div><div style="font-size:14px;color:#C7C7C7">С НДС, без договора</div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:16px;font-weight:600">Оплата картой</div><div style="font-size:14px;color:#C7C7C7">Онлайн при оформлении</div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:16px;font-weight:600">Доставка и самовывоз</div><div style="font-size:14px;color:#C7C7C7">По Казахстану</div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:16px;font-weight:600">Помощь с подбором</div><div style="font-size:14px;color:#C7C7C7">Инженер ответит в чате</div></div>
+</div>
+</div>
+</div>
+</template>
+<script src="../js/tdn-runtime.js"></script>
+<script>
+TDN.define('LoginPersonal', (function () {
+  var DCLogic = TDN.Component;
+  class Component extends DCLogic {
+  renderVals() {
+    var code = !!(this.state && this.state.code);
+    return {
+      isPhone: !code, isCode: code,
+      sendCode: () => this.setState({ code: true }),
+      back: () => this.setState({ code: false })
+    };
+  }
+}
+  return Component;
+})());
+TDN.mount('#screen', 'LoginPersonal', {});
+</script>
+</body>
+</html>

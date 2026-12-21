@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TDN — 02 · БЕТОН</title>
+<meta name="theme-color" content="#F4F4F4">
+<meta name="description" content="TDN — единая B2B-платформа комплектации телеком-сетей. Демо-концепт 02 · БЕТОН.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')</script>
+<style>
+:root{--bg:#F4F4F4;--ink:#111;--g:#555;--w:#fff;--red:#E1251B;--yel:#FFC400;--blue:#2E8FE6;--pad:clamp(16px,3.2vw,48px);--hh:60px;--b:2px solid var(--ink);--mono:'IBM Plex Mono',ui-monospace,monospace;--disp:Oswald,'Arial Narrow',Impact,sans-serif;--ease:cubic-bezier(.7,0,.2,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:var(--hh)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;border-radius:0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+::selection{background:var(--ink);color:var(--yel)}
+.mono{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.g{color:var(--g)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:8px;top:-80px;z-index:200;background:var(--ink);color:var(--bg);padding:10px 14px}
+.skip:focus{top:8px}
+
+/* зерно бетона + сетка + перекрестие */
+body::after{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1.2s steps(4) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+.gridov{position:fixed;inset:0 var(--pad);z-index:40;display:grid;grid-template-columns:repeat(12,1fr);gap:16px;pointer-events:none;transition:opacity .3s}
+.gridov i{border-inline:1px solid rgba(17,17,17,.055)}
+body.grid-on .gridov i{border-color:rgba(225,37,27,.35);background:rgba(225,37,27,.03)}
+.xh{position:fixed;left:0;top:0;z-index:90;pointer-events:none;opacity:0;transition:opacity .3s}
+.xh.on{opacity:1}
+.xh::before,.xh::after{content:"";position:absolute;background:var(--ink);opacity:.13}
+.xh::before{left:-100vw;width:200vw;top:0;height:1px}
+.xh::after{top:-100vh;height:200vh;left:0;width:1px}
+.xh span{position:absolute;left:10px;top:8px;font:500 10px var(--mono);letter-spacing:.06em;white-space:nowrap;background:var(--ink);color:var(--bg);padding:2px 5px}
+
+/* кнопки */
+.btn{position:relative;display:inline-flex;align-items:center;gap:.6em;font:600 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.07em;padding:17px 22px;border:var(--b);background:var(--bg);color:var(--ink);box-shadow:6px 6px 0 var(--ink);transition:transform .1s,box-shadow .1s,background .15s,color .15s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--ink)}
+.btn--ink{background:var(--ink);color:var(--bg)}
+.btn--ink:hover{background:var(--yel);color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:16px}
+
+/* шапка */
+.hdr{position:sticky;top:0;z-index:60;height:var(--hh);display:grid;grid-template-columns:auto 1fr auto;background:var(--bg);border-bottom:var(--b)}
+.logo{display:flex;align-items:center;gap:12px;padding:0 var(--pad);border-right:var(--b);font:700 30px/1 var(--disp);letter-spacing:.02em}
+.logo small{font:500 9px/1.15 var(--mono);letter-spacing:.1em;color:var(--g)}
+.nav{display:flex;align-items:stretch}
+.nav a{display:flex;align-items:center;padding:0 clamp(10px,1.2vw,18px);font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.07em;transition:background .12s,color .12s}
+.nav a:hover{background:var(--ink);color:var(--bg)}
+.hdr-r{display:flex}
+.cell{display:flex;align-items:center;gap:8px;padding:0 18px;border-left:var(--b);font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.07em;white-space:nowrap}
+.cell b{font-weight:600}
+.hbtn{transition:background .12s,color .12s}
+.hbtn:hover{background:var(--ink);color:var(--bg)}
+.flip{display:inline-flex;gap:2px}
+.fd{display:inline-block;width:1.15em;height:1.6em;overflow:hidden;background:var(--ink);color:var(--bg);text-align:center;font:600 13px/1.6em var(--mono)}
+.hbtn:hover .fd{background:var(--yel);color:var(--ink)}
+.fd-col{display:block;transition:transform .55s cubic-bezier(.68,-.55,.27,1.55)}
+.fd-col span{display:block;height:1.6em}
+.cart.bump{animation:bump .5s steps(2) 2}
+@keyframes bump{0%{background:var(--yel);color:var(--ink)}100%{background:var(--bg)}}
+.burger{display:none}
+@media (max-width:1180px){.nav{display:none}.burger{display:flex}}
+@media (max-width:700px){.clock-cell,.login,.logo small{display:none}.cell{padding:0 12px}.cart>span:first-child{display:none}}
+
+/* hero */
+.hero{position:relative;padding:16px var(--pad) 0;min-height:calc(100svh - var(--hh));display:flex;flex-direction:column;border-bottom:var(--b)}
+.meta{display:flex;flex-wrap:wrap;row-gap:6px;padding-bottom:12px;border-bottom:var(--b)}
+.meta>span{padding-right:16px;margin-right:16px;border-right:1px solid var(--ink)}
+.meta>span:last-child{border:0}
+.hero-word{position:relative;font:700 100px/1 var(--disp);text-transform:uppercase;white-space:nowrap;letter-spacing:-.02em;user-select:none;margin:clamp(14px,2vw,28px) 0}
+.hw-in{position:relative;display:block;transform-origin:0 0}
+.hw-base{display:inline-block;visibility:hidden}
+.strip{position:absolute;left:0;top:0;will-change:transform}
+html.js .strip{opacity:0}
+.hero-bottom{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;border-top:var(--b);padding-top:20px}
+.hb-l{grid-column:1/7}
+.hb-r{grid-column:8/13;display:flex;flex-direction:column;gap:22px}
+.slogan{font:600 clamp(34px,4.6vw,76px)/.9 var(--disp);text-transform:uppercase;margin-bottom:12px}
+.lead{font-size:clamp(16px,1.3vw,19px);line-height:1.45;max-width:46ch}
+.cmd{position:relative;display:flex;align-items:stretch;margin-top:28px;border:var(--b);background:var(--w);box-shadow:8px 8px 0 var(--ink)}
+.cmd label{display:flex;align-items:center;padding:0 16px;background:var(--ink);color:var(--bg);white-space:nowrap}
+.cmd-f{position:relative;flex:1;display:flex;align-items:center;padding:0 16px;min-width:0}
+.cmd input,.caret{font:500 clamp(16px,1.6vw,22px)/1 var(--mono)}
+.cmd input{width:100%;height:64px;border:0;background:none;outline:none;caret-color:transparent;text-transform:none}
+.cmd input::placeholder{color:#8a8a8a}
+.caret{position:absolute;top:50%;left:calc(16px + var(--len,0) * 1ch);width:.62em;height:1.15em;background:var(--ink);transform:translateY(-50%);pointer-events:none;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cmd>button{padding:0 22px;border-left:var(--b);background:var(--yel);transition:background .12s,color .12s}
+.cmd>button:hover{background:var(--ink);color:var(--bg)}
+.sug{position:absolute;left:-2px;right:-2px;top:100%;z-index:20;list-style:none;background:var(--w);border:var(--b);border-top:0}
+.sug button{display:block;width:100%;text-align:left;padding:12px 16px;font:500 15px var(--mono);border-top:1px solid #ddd}
+.sug button:hover,.sug button:focus-visible{background:var(--ink);color:var(--bg)}
+.sug .none{padding:12px 16px;font:500 13px var(--mono);color:var(--g)}
+.cmd-hint{margin:12px 0 clamp(28px,4vw,56px);font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:auto calc(var(--pad)*-1) 0;border-top:var(--b)}
+.stats>div{padding:18px var(--pad);border-right:var(--b);display:flex;flex-direction:column;gap:6px}
+.stats>div:last-child{border-right:0}
+.stats b{font:700 clamp(30px,3.4vw,54px)/.9 var(--disp)}
+.stats .mono{font-size:11px}
+@media (max-width:900px){.hb-l,.hb-r{grid-column:1/-1}.stats{grid-template-columns:1fr 1fr}.stats>div:nth-child(2){border-right:0}.stats>div:nth-child(-n+2){border-bottom:var(--b)}.cmd label{display:none}}
+
+/* бегущие строки */
+.tapes{position:relative;height:clamp(170px,19vw,280px);overflow:hidden;border-bottom:var(--b)}
+.tape{position:absolute;left:-6%;width:112%;overflow:hidden;white-space:nowrap;border-block:var(--b)}
+.tape--a{top:18%;background:var(--ink);color:var(--bg);transform:rotate(-3deg)}
+.tape--b{top:50%;background:var(--yel);transform:rotate(2deg);z-index:1}
+.tape-track{display:inline-flex;will-change:transform}
+.ti{display:inline-flex;align-items:center;gap:14px;padding:14px 0 14px 30px;font:600 clamp(20px,2.5vw,36px)/1 var(--disp);text-transform:uppercase}
+.ti::after{content:"■";font-size:.45em;margin-left:16px}
+.ti .mono{font-size:12px}
+.ti em{font-style:normal;font-family:var(--mono);font-size:.55em}
+
+/* секции */
+.sec{position:relative;padding:clamp(80px,10vw,160px) var(--pad);border-bottom:var(--b);overflow:hidden}
+.sec-num{position:absolute;right:-.03em;top:-.1em;z-index:0;font:700 clamp(220px,34vw,580px)/.8 var(--disp);color:transparent;-webkit-text-stroke:2px var(--ink);opacity:.85;pointer-events:none;user-select:none}
+.sec-h{position:relative;z-index:1;display:grid;grid-template-columns:repeat(12,1fr);gap:16px;row-gap:22px}
+.sec-m{grid-column:1/-1}
+.h2{grid-column:1/11;font:700 clamp(52px,8.6vw,150px)/.86 var(--disp);text-transform:uppercase;letter-spacing:-.01em}
+.sec-l{grid-column:8/13}
+.rule{position:relative;z-index:1;border:0;height:2px;background:var(--ink);margin:clamp(36px,5vw,64px) 0 0;transform-origin:left}
+@media (max-width:900px){.h2{grid-column:1/-1}.sec-l{grid-column:1/-1}}
+
+/* коллекции */
+.colls{position:relative;z-index:1;margin:0 calc(var(--pad)*-1)}
+.coll{position:relative;isolation:isolate;display:grid;grid-template-columns:90px 1fr minmax(220px,360px) 150px;align-items:center;gap:16px;padding:clamp(18px,2.2vw,34px) var(--pad);border-bottom:var(--b);overflow:hidden;transition:padding .5s var(--ease)}
+.coll::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease)}
+.coll:hover,.coll:focus-visible{padding-block:clamp(40px,6vw,96px)}
+.coll:hover::before,.coll:focus-visible::before{transform:scaleY(1)}
+.c-i{display:flex;align-items:center;gap:10px}
+.sw{display:inline-block;width:16px;height:16px;background:var(--c);border:1px solid var(--ink)}
+.c-name{font:700 clamp(56px,10.5vw,190px)/.8 var(--disp);text-transform:uppercase}
+.c-d{display:flex;flex-direction:column;gap:6px}
+.c-d span{font-size:14px;color:var(--g)}
+.coll:hover .c-d span{color:var(--ink)}
+.c-n{justify-self:end}
+.c-mob{display:none}
+.c-float{position:fixed;left:0;top:0;z-index:45;width:clamp(220px,22vw,340px);aspect-ratio:1;border:var(--b);background:#111;pointer-events:none;opacity:0;visibility:hidden;box-shadow:10px 10px 0 var(--ink)}
+.c-float img{width:100%;height:100%;object-fit:cover}
+@media (max-width:900px),(hover:none){.coll{grid-template-columns:1fr 96px;grid-template-areas:"i img" "n img" "d d"}.c-i{grid-area:i}.c-name{grid-area:n}.c-d{grid-area:d}.c-n{display:none}.c-mob{display:block;grid-area:img;width:96px;height:96px;object-fit:cover;border:var(--b)}}
+
+/* каталог */
+.cat-bar{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:28px 0 18px}
+.chips{display:flex;flex-wrap:wrap}
+.chip{padding:11px 16px;border:var(--b);margin-right:-2px;font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.07em;background:var(--bg);transition:background .12s,color .12s}
+.chip sup{font-size:9px;margin-left:5px}
+.chip:hover{background:var(--yel)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.cat-q b{background:var(--yel);padding:0 4px}
+.cat-q button{margin-left:8px;text-decoration:underline;font:inherit}
+#catCount{margin-left:auto}
+.tbl{position:relative;z-index:1;border-top:var(--b)}
+.tr{display:grid;grid-template-columns:170px minmax(240px,2.4fr) 1fr 130px 150px 70px 150px 150px;align-items:center;min-height:76px;border-bottom:1px solid var(--ink);background:var(--bg);transition:background .12s,color .12s}
+.tr>*{padding:10px 12px}
+.th{min-height:44px;border-bottom:var(--b);color:var(--g)}
+.th>*{font:500 11px var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.tr[data-sku]:hover{background:var(--ink);color:var(--bg)}
+.tr[data-sku]:hover .c-st small,.tr[data-sku]:hover .c-pr small{color:#aaa}
+.c-sku{font:500 12px var(--mono);letter-spacing:.03em}
+.c-nm{display:flex;align-items:center;gap:14px;font-weight:500;line-height:1.25}
+.c-nm img{width:50px;height:50px;object-fit:cover;flex:none;border:1px solid currentColor}
+.c-std{font:500 12px var(--mono);color:var(--g)}
+.tr:hover .c-std{color:#bbb}
+.c-pr{font:600 22px/1 var(--disp);text-align:right}
+.c-pr small{display:block;font:500 10px var(--mono);color:var(--g);margin-top:4px}
+.c-st{font:500 12px var(--mono)}
+.c-st small{display:block;color:var(--g);margin-top:3px}
+.dot{display:inline-block;width:8px;height:8px;background:currentColor;margin-right:7px;vertical-align:1px}
+.dot--o{background:none;border:1.5px solid currentColor}
+.c-pk{font:600 13px var(--mono)}
+.stp{display:inline-flex;align-items:center;border:var(--b);border-color:currentColor}
+.stp button{width:34px;height:36px;font:600 18px/1 var(--mono)}
+.stp button:hover{background:var(--yel);color:var(--ink)}
+.stp output{min-width:58px;text-align:center;font:600 14px var(--mono);border-inline:1px solid currentColor;line-height:36px}
+.add{width:100%;padding:12px 10px;border:var(--b);background:var(--bg);color:var(--ink);font:600 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;transition:background .12s}
+.add:hover{background:var(--yel)}
+.tr.flash{animation:flash .32s steps(1) 4}
+@keyframes flash{0%{background:var(--yel);color:var(--ink)}50%{background:var(--ink);color:var(--bg)}}
+.cat-empty{position:relative;z-index:1;padding:28px 0;font:500 14px var(--mono)}
+.cat-empty button{margin-left:8px;padding:4px 10px;border:var(--b);font:inherit}
+.note{position:relative;z-index:1;margin-top:18px;font-size:11px;text-transform:none;letter-spacing:.02em}
+@media (max-width:1240px){.c-std{display:none}.tr{grid-template-columns:160px minmax(220px,2.4fr) 120px 140px 64px 150px 140px}}
+@media (max-width:900px){
+ .th{display:none}
+ .tr{grid-template-columns:1fr auto;grid-template-areas:"sku pk" "nm nm" "pr st" "q add";padding:8px 0}
+ .c-sku{grid-area:sku}.c-nm{grid-area:nm}.c-pr{grid-area:pr;text-align:left}.c-st{grid-area:st;text-align:right}.c-pk{grid-area:pk}.c-q{grid-area:q}.c-add{grid-area:add}
+ .c-pk::before{content:"КРАТН. "}
+}
+
+/* калькулятор / BOM */
+.sheet{position:relative;z-index:1;margin-top:56px;background:var(--w);border:var(--b);box-shadow:14px 14px 0 var(--ink)}
+.sh-cut{padding:7px 16px;border-bottom:2px dashed var(--ink);font-size:10px}
+.sh-head{display:grid;grid-template-columns:2fr 1.5fr 1fr 1.5fr 1fr;border-bottom:var(--b)}
+.sh-head>div{display:flex;flex-direction:column;gap:3px;padding:12px 16px;border-right:1px solid var(--ink);font-size:10px}
+.sh-head>div:last-child{border-right:0}
+.sh-head b{font-size:13px;color:var(--ink)}
+.sh-body{display:grid;grid-template-columns:minmax(300px,4fr) 8fr}
+.calc-in{border-right:var(--b)}
+.sh-t{padding:13px 16px;border-bottom:1px solid var(--ink)}
+.fld{display:grid;grid-template-columns:56px 1fr;border-bottom:1px solid var(--ink);transition:background .15s}
+.fld:focus-within{background:#FFF3C4}
+.fld.bad{background:#FFE4E1}
+.code{display:grid;place-items:center;background:var(--ink);color:var(--bg);font:700 26px var(--disp)}
+.fl{display:flex;flex-direction:column;gap:2px;padding:10px 14px;min-width:0}
+.fl .mono{font-size:10px}
+.fl input{width:100%;padding:0;border:0;background:none;outline:none;font:600 30px/1.15 var(--disp);-moz-appearance:textfield;appearance:textfield}
+.fl input::-webkit-outer-spin-button,.fl input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.err{color:var(--red);font-size:10px;min-height:0}
+.seg{display:flex;width:max-content;max-width:100%;margin-top:6px;border:var(--b)}
+.seg button{padding:8px 14px;border-right:var(--b);font:600 13px var(--mono);text-transform:uppercase;transition:background .12s,color .12s}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--yel)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.board{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:var(--b)}
+.board>div{display:flex;flex-direction:column;gap:8px;padding:16px;border-right:1px solid var(--ink);min-width:0}
+.board>div:last-child{border-right:0}
+.board .mono{font-size:10px}
+.board output{display:block;font:700 clamp(34px,4.2vw,72px)/.9 var(--disp);font-variant-numeric:tabular-nums;white-space:nowrap}
+.board i{font:400 11px var(--mono);font-style:normal;color:var(--g)}
+.flap{animation:flap .7s steps(5)}
+@keyframes flap{0%{transform:scaleY(.55);opacity:.5}100%{transform:none;opacity:1}}
+.bom-w{overflow-x:auto}
+.bom{width:100%;min-width:660px;border-collapse:collapse;font-size:14px}
+.bom th{padding:10px 12px;border-bottom:1px solid var(--ink);text-align:left;font:500 10px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--g)}
+.bom td{padding:10px 12px;border-bottom:1px solid #d6d6d6;vertical-align:top}
+.bom td:nth-child(n+4),.bom th:nth-child(n+4){text-align:right;font-family:var(--mono);white-space:nowrap}
+.bom td:first-child{font-family:var(--mono);color:var(--g)}
+.bom td small{display:block;font:500 10px var(--mono);color:var(--g);margin-top:2px}
+.bom tfoot td{padding:14px 12px;border-top:var(--b);border-bottom:0;font:700 18px var(--disp);text-transform:uppercase}
+.bom tfoot td:last-child{font-size:26px}
+.warn{padding:12px 16px 18px;text-transform:none;letter-spacing:.01em;color:var(--g)}
+.sheet.invalid .board,.sheet.invalid .bom-w{opacity:.35}
+.calc-out .btns{padding:0 16px 26px}
+.stamp{position:absolute;right:clamp(16px,4vw,70px);bottom:clamp(96px,9vw,130px);z-index:3;padding:12px 18px;border:5px double var(--red);color:var(--red);text-align:center;font:700 clamp(20px,2.2vw,32px)/1 var(--disp);text-transform:uppercase;letter-spacing:.04em;transform:rotate(-12deg);opacity:.88;mix-blend-mode:multiply;pointer-events:none}
+.stamp small{display:block;margin-top:6px;font:600 10px var(--mono);letter-spacing:.12em}
+@media (max-width:1000px){.sh-body{grid-template-columns:1fr}.calc-in{border-right:0;border-bottom:var(--b)}.sh-head{grid-template-columns:1fr 1fr}.sh-head>div{border-bottom:1px solid var(--ink)}.board{grid-template-columns:repeat(3,1fr)}.board>div{border-bottom:1px solid var(--ink)}.stamp{bottom:auto;top:46%}}
+@media (max-width:560px){.board{grid-template-columns:1fr 1fr}.sheet{box-shadow:6px 6px 0 var(--ink)}}
+
+/* процесс закупки */
+.tl{position:relative;z-index:1;margin-top:clamp(40px,6vw,84px);padding-top:40px;--p:1}
+.tl-base{position:absolute;left:0;right:0;top:81px;border-top:2px dashed #9a9a9a}
+.tl-line{position:absolute;left:0;right:0;top:79px;height:4px;background:var(--ink);transform-origin:left center;transform:scaleX(var(--p))}
+.tl-nodes{position:relative;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.tl-t{display:block;height:14px;margin-bottom:12px;font-size:11px}
+.sq{position:relative;z-index:1;display:block;width:30px;height:30px;border:var(--b);background:var(--bg);transition:background .2s}
+.tl-node.on .sq{background:var(--ink)}
+.tl-node.cur .sq{background:var(--yel)}
+.tl-node .mono.g{display:block;margin-top:16px}
+.tl-node h3{margin:6px 0 8px;font:600 clamp(22px,2.2vw,34px)/1 var(--disp);text-transform:uppercase;transition:opacity .25s}
+.tl-node p{max-width:26ch;font-size:14px;color:var(--g);transition:opacity .25s}
+.tl-node:not(.on) h3,.tl-node:not(.on) p{opacity:.28}
+@media (max-width:899px){
+ .tl{padding-top:0}
+ .tl-nodes{grid-template-columns:1fr;gap:34px;padding-left:56px}
+ .tl-base{top:0;bottom:0;left:14px;right:auto;border-top:0;border-left:2px dashed #9a9a9a}
+ .tl-line{top:0;bottom:0;left:13px;right:auto;width:4px;height:auto;transform-origin:top center;transform:scaleY(var(--p))}
+ .tl-node{position:relative}.sq{position:absolute;left:-56px;top:0}.tl-t{margin-bottom:0}
+}
+.feat{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(56px,7vw,100px);border-top:var(--b)}
+.feat>div{padding:26px 24px 30px 0;border-right:1px solid var(--ink)}
+.feat>div+div{padding-left:24px}
+.feat>div:last-child{border-right:0}
+.feat h3{margin:12px 0 10px;font:600 clamp(24px,2.4vw,36px)/1 var(--disp);text-transform:uppercase}
+.feat p{color:var(--g);font-size:15px}
+.roles{position:relative;z-index:1;display:flex;flex-wrap:wrap;border:var(--b);margin-top:24px}
+.roles span{padding:12px 16px;border-right:1px solid var(--ink)}
+.roles span:first-child{background:var(--ink);color:var(--bg)}
+@media (max-width:900px){.feat{grid-template-columns:1fr}.feat>div,.feat>div+div{padding:22px 0;border-right:0;border-bottom:1px solid var(--ink)}}
+
+/* инженер */
+.eng{position:relative;z-index:1;display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:clamp(40px,5vw,72px)}
+.eng-f{grid-column:1/7;display:flex;flex-direction:column;gap:14px}
+.eng-f .seg{margin:0}
+.ef{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:var(--b);background:var(--bg);transition:background .15s}
+.ef:focus-within{background:var(--w)}
+.ef input,.ef textarea{border:0;background:none;outline:none;font-size:16px;resize:vertical}
+.ef--file{flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;cursor:pointer;border-style:dashed}
+.ef--file:hover{background:var(--yel)}
+.chat{grid-column:8/13;align-self:start;background:var(--w);border:var(--b);box-shadow:12px 12px 0 var(--ink)}
+.chat-h{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--ink);color:var(--bg);font-size:11px}
+.msg{padding:16px;border-bottom:1px solid #ddd}
+.msg p{margin-top:6px;font-size:15px}
+.msg--me{background:var(--bg)}
+.msg--sys{font-size:11px;color:var(--g);text-transform:none}
+.typing p{display:flex;gap:5px;padding-top:4px}
+.typing i{width:8px;height:8px;background:var(--ink);animation:dots 1s steps(1) infinite}
+.typing i:nth-child(2){animation-delay:.33s}.typing i:nth-child(3){animation-delay:.66s}
+@keyframes dots{0%,66%{opacity:.15}33%{opacity:1}}
+@media (max-width:900px){.eng-f,.chat{grid-column:1/-1}}
+
+/* приложение */
+.app{position:relative;z-index:1;display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-items:center;margin-top:clamp(40px,5vw,72px)}
+.app-svg{grid-column:1/6}
+#phone{width:100%;max-width:460px;height:auto;overflow:visible}
+#phone [pathLength]{stroke-dasharray:1;stroke-dashoffset:0}
+#phone text{fill:var(--ink);stroke:none;font:500 11px var(--mono);letter-spacing:.06em}
+#phone .svl{font:700 34px var(--disp)}
+#phone .svs{font-size:8.5px}
+.app-r{grid-column:7/13}
+.app-l{list-style:none;border-top:var(--b)}
+.app-l li{display:grid;grid-template-columns:56px 1fr;padding:18px 0;border-bottom:1px solid var(--ink)}
+.app-l h3{font:600 clamp(22px,2vw,30px)/1 var(--disp);text-transform:uppercase;margin-bottom:6px}
+.app-l p{color:var(--g);font-size:15px}
+.app-r .btns{margin-top:28px}
+@media (max-width:900px){.app-svg,.app-r{grid-column:1/-1}.app-svg{max-width:380px}}
+
+/* футер */
+.ft{position:relative;background:var(--ink);color:var(--bg);padding:clamp(60px,8vw,120px) var(--pad) 24px;overflow:hidden}
+.ft-giant{font:700 clamp(80px,21vw,400px)/.8 var(--disp);text-transform:uppercase;letter-spacing:-.02em}
+.ft-giant>span{display:block;overflow:hidden;padding-bottom:.02em}
+.ft-giant .o{color:transparent;-webkit-text-stroke:2px var(--bg)}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1.3fr;gap:24px;margin-top:clamp(48px,6vw,90px);padding-top:28px;border-top:2px solid var(--bg)}
+.ft-grid h4{margin-bottom:14px;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#888}
+.ft-grid a{display:block;padding:4px 0;font-size:15px}
+.ft-grid a:hover{color:var(--yel)}
+.ft-man{font:600 clamp(24px,2.4vw,38px)/1 var(--disp);text-transform:uppercase}
+.ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid #444;font-size:11px;color:#999}
+.ft-bot button{font:inherit;color:var(--bg);text-decoration:underline}
+@media (max-width:900px){.ft-grid{grid-template-columns:1fr 1fr}.ft-grid>div:first-child{grid-column:1/-1}}
+
+/* оверлеи */
+.menu{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:var(--pad);background:var(--ink);color:var(--bg);transform:translateY(-100%);transition:transform .5s var(--ease)}
+.menu.on{transform:none}
+.menu a{font:700 clamp(44px,11vw,110px)/.95 var(--disp);text-transform:uppercase}
+.menu a:hover{color:var(--yel)}
+.menu .x{position:absolute;top:16px;right:var(--pad);padding:10px 14px;border:2px solid var(--bg);font:600 12px var(--mono);color:var(--bg)}
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(17,17,17,.45);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.scrim.on{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:75;width:min(460px,100%);display:flex;flex-direction:column;background:var(--bg);border-left:var(--b);transform:translateX(105%);transition:transform .45s var(--ease)}
+.drawer.on{transform:none}
+.dr-h{display:flex;align-items:center;justify-content:space-between;gap:12px;height:var(--hh);padding:0 18px;border-bottom:var(--b)}
+.dr-h b{font:700 26px var(--disp)}
+.dr-h button{padding:8px 12px;border:var(--b);font:600 11px var(--mono)}
+.dr-list{flex:1;overflow:auto}
+.dr-i{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--ink)}
+.dr-i b{display:block;font-weight:500;line-height:1.25;margin:2px 0}
+.dr-i .mono{font-size:10px;color:var(--g)}
+.dr-s{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font:600 16px var(--mono);white-space:nowrap}
+.dr-s button{padding:2px 8px;border:1px solid var(--ink);font-size:12px}
+.dr-s button:hover{background:var(--red);color:var(--w)}
+.dr-empty{padding:24px 18px;color:var(--g)}
+.dr-f{padding:18px;border-top:var(--b);display:flex;flex-direction:column;gap:14px}
+.dr-tot{display:flex;justify-content:space-between;align-items:baseline;font:700 30px var(--disp);text-transform:uppercase}
+.dr-f .mono{font-size:10px;color:var(--g);text-transform:none;letter-spacing:.02em}
+.dr-f .btn{justify-content:center}
+.toast{position:fixed;left:var(--pad);bottom:20px;z-index:95;max-width:min(520px,calc(100% - 2 * var(--pad)));padding:14px 18px;background:var(--ink);color:var(--bg);border:2px solid var(--bg);box-shadow:6px 6px 0 var(--yel);font:500 13px/1.4 var(--mono);transform:translateY(160%);transition:transform .35s var(--ease)}
+.toast.on{transform:none}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#s03">Перейти к каталогу</a>
+<div class="gridov" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="xh" id="xh" aria-hidden="true"><span id="xhl"></span></div>
+
+<header class="hdr">
+  <a class="logo" href="#s01" aria-label="TDN — наверх">TDN<small>ИНЖЕНЕРНОЕ<br>СОВЕРШЕНСТВО</small></a>
+  <nav class="nav" aria-label="Основная навигация">
+    <a href="#s02"><span data-scramble>Коллекции</span></a>
+    <a href="#s03"><span data-scramble>Каталог</span></a>
+    <a href="#s04"><span data-scramble>Калькулятор</span></a>
+    <a href="#s05"><span data-scramble>Закупка</span></a>
+    <a href="#s06"><span data-scramble>Инженер</span></a>
+    <a href="#s07"><span data-scramble>Приложение</span></a>
+  </nav>
+  <div class="hdr-r">
+    <span class="cell clock-cell">Алматы <b class="clock">--:--:--</b></span>
+    <button class="cell hbtn login" type="button" data-toast="login"><span data-scramble>Войти</span></button>
+    <button class="cell hbtn cart" id="cartBtn" type="button" aria-label="Корзина, позиций: 0"><span data-scramble>Корзина</span><span class="flip" id="flip" aria-hidden="true"></span></button>
+    <button class="cell hbtn burger" id="burger" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+  </div>
+</header>
+
+<main>
+<!-- 01 · HERO -->
+<section class="hero" id="s01">
+  <div class="meta mono">
+    <span data-scramble>[01]</span><span data-scramble>N° 0001</span><span data-scramble>KZ/2026</span><span data-scramble>43.2380°N 76.8829°E</span><span>Алматы <b class="clock">--:--:--</b></span><span class="g">B2B · FTTH · GPON</span>
+  </div>
+  <h1 class="hero-word" aria-label="TDN — инженерное совершенство"><span class="hw-in" aria-hidden="true"><span class="hw-base">TDN</span></span></h1>
+  <div class="hero-bottom">
+    <div class="hb-l">
+      <p class="slogan">Инженерное<br>совершенство</p>
+      <p class="mono g">/ Build what connects — создаём основу для связи</p>
+    </div>
+    <div class="hb-r">
+      <p class="lead">Единая B2B-платформа комплектации, проектирования и строительства телеком-сетей. Цены, остатки, совместимость и спецификация проекта — в одном месте.</p>
+      <div class="btns">
+        <a class="btn btn--ink" href="#s03"><span data-scramble>В каталог</span> →</a>
+        <a class="btn" href="#s04"><span data-scramble>Рассчитать проект</span></a>
+      </div>
+    </div>
+  </div>
+  <form class="cmd" id="cmd" role="search" autocomplete="off">
+    <label for="q" class="mono">TDN://поиск&gt;</label>
+    <div class="cmd-f"><input id="q" name="q" type="text" spellcheck="false" aria-describedby="cmdHint" aria-controls="sug"><span class="caret" aria-hidden="true"></span></div>
+    <button type="submit" class="mono">Enter ↵</button>
+    <ul class="sug" id="sug" hidden></ul>
+  </form>
+  <p class="mono g cmd-hint" id="cmdHint">Артикул, модель, стандарт · нажмите «/» для поиска · «G» — показать сетку</p>
+  <div class="stats">
+    <div><b>3 200+</b><span class="mono g">SKU в каталоге</span></div>
+    <div><b>≤ 5 мин</b><span class="mono g">Обновление цен и остатков из ERP</span></div>
+    <div><b>3</b><span class="mono g">Склада: Алматы · Астана · Шымкент</span></div>
+    <div><b>1:32</b><span class="mono g">GPON-расчёт за 2 секунды</span></div>
+  </div>
+</section>
+
+<div class="tapes" aria-label="Цены и остатки, пример">
+  <div class="tape tape--a"><div class="tape-track" aria-hidden="true"></div></div>
+  <div class="tape tape--b"><div class="tape-track" aria-hidden="true"></div></div>
+</div>
+
+<!-- 02 · КОЛЛЕКЦИИ -->
+<section class="sec" id="s02">
+  <span class="sec-num" aria-hidden="true">02</span>
+  <div class="sec-h">
+    <p class="mono sec-m"><span data-scramble>[02] Технологические коллекции</span></p>
+    <h2 class="h2">Четыре цвета —<br>четыре назначения</h2>
+    <p class="lead sec-l">Коллекция раскрывает назначение продукта, цвет подчёркивает предмет. Цвет — визуальный акцент, а не технический классификатор: SKU не дублируются.</p>
+  </div>
+  <hr class="rule">
+  <div class="colls">
+    <a class="coll" href="#s03" data-cat="ont" data-img="ont" style="--c:#FFFFFF">
+      <span class="c-i mono">01 <i class="sw"></i></span>
+      <span class="c-name" data-scramble>Белый</span>
+      <span class="c-d"><b class="mono">Абонентские ONT</b><span>Терминалы GPON / XPON, Wi-Fi 6, CATV</span></span>
+      <span class="c-n mono">Смотреть →</span>
+      <img class="c-mob" src="../../samples/amir2/img/ont.jpg" alt="Абонентский ONT" loading="lazy">
+    </a>
+    <a class="coll" href="#s03" data-cat="muf" data-img="closure" style="--c:#E1251B">
+      <span class="c-i mono">02 <i class="sw"></i></span>
+      <span class="c-name" data-scramble>Красный</span>
+      <span class="c-d"><b class="mono">Оптические муфты</b><span>Тупиковые и проходные, IP68, до 96 волокон</span></span>
+      <span class="c-n mono">Смотреть →</span>
+      <img class="c-mob" src="../../samples/amir2/img/closure.jpg" alt="Оптическая муфта" loading="lazy">
+    </a>
+    <a class="coll" href="#s03" data-cat="cbl" data-img="cable" style="--c:#FFC400">
+      <span class="c-i mono">03 <i class="sw"></i></span>
+      <span class="c-name" data-scramble>Жёлтый</span>
+      <span class="c-d"><b class="mono">Кабель и патч-корды</b><span>ОКЛ, drop FTTH, патч-корды SC/APC</span></span>
+      <span class="c-n mono">Смотреть →</span>
+      <img class="c-mob" src="../../samples/amir2/img/cable.jpg" alt="Кабель и патч-корды" loading="lazy">
+    </a>
+    <a class="coll" href="#s03" data-cat="mod" data-img="sfp" style="--c:#2E8FE6">
+      <span class="c-i mono">04 <i class="sw"></i></span>
+      <span class="c-name" data-scramble>Голубой</span>
+      <span class="c-d"><b class="mono">Оптические модули</b><span>SFP / SFP+ / GPON Class C+, DDM</span></span>
+      <span class="c-n mono">Смотреть →</span>
+      <img class="c-mob" src="../../samples/amir2/img/sfp.jpg" alt="Оптические модули" loading="lazy">
+    </a>
+  </div>
+</section>
+<div class="c-float" id="cfloat" aria-hidden="true"><img alt=""></div>
+
+<!-- 03 · КАТАЛОГ -->
+<section class="sec" id="s03">
+  <span class="sec-num" aria-hidden="true">03</span>
+  <div class="sec-h">
+    <p class="mono sec-m"><span data-scramble>[03] Каталог · B2B-цены</span></p>
+    <h2 class="h2">Каталог —<br>как техпаспорт</h2>
+    <p class="lead sec-l">Артикул, стандарт, цена, остаток по складу и кратность упаковки — в одной строке. Количество меняется шагом упаковки, меньше одной кратности поставить нельзя.</p>
+  </div>
+  <hr class="rule">
+  <div class="cat-bar">
+    <div class="chips" id="chips" role="group" aria-label="Фильтр по коллекции">
+      <button class="chip" type="button" data-cat="all" aria-pressed="true">Все<sup></sup></button>
+      <button class="chip" type="button" data-cat="ont" aria-pressed="false">ONT<sup></sup></button>
+      <button class="chip" type="button" data-cat="muf" aria-pressed="false">Муфты<sup></sup></button>
+      <button class="chip" type="button" data-cat="cbl" aria-pressed="false">Кабель<sup></sup></button>
+      <button class="chip" type="button" data-cat="mod" aria-pressed="false">Модули<sup></sup></button>
+    </div>
+    <span class="mono cat-q" id="catQ" hidden>Запрос: «<b></b>»<button type="button" id="catQx">✕ сбросить</button></span>
+    <span class="mono g" id="catCount" aria-live="polite"></span>
+  </div>
+  <div class="tbl" id="tbl" role="table" aria-label="Каталог оборудования">
+    <div class="tr th" role="row">
+      <span class="c-sku" role="columnheader">Артикул</span><span class="c-nm" role="columnheader">Наименование</span><span class="c-std" role="columnheader">Стандарт</span><span class="c-pr" role="columnheader">Цена ₸</span><span class="c-st" role="columnheader">Остаток / склад</span><span class="c-pk" role="columnheader">Кратн.</span><span class="c-q" role="columnheader">Кол-во</span><span class="c-add" role="columnheader"></span>
+    </div>
+  </div>
+  <p class="cat-empty" id="catEmpty" hidden>Совпадений нет. Проверьте артикул или попробуйте: <button type="button" data-q="SFP">SFP</button><button type="button" data-q="ONT">ONT</button><button type="button" data-q="муфта">муфта</button></p>
+  <p class="mono g note">Цены и остатки — пример. В продакшене приходят из ERP, обновление ≤ 5 мин · обновлено 2 мин назад · KZT, с НДС.</p>
+</section>
+
+<!-- 04 · КАЛЬКУЛЯТОР -->
+<section class="sec" id="s04">
+  <span class="sec-num" aria-hidden="true">04</span>
+  <div class="sec-h">
+    <p class="mono sec-m"><span data-scramble>[04] Калькулятор FTTH / GPON</span></p>
+    <h2 class="h2">Рассчитайте сеть<br>до закупки</h2>
+    <p class="lead sec-l">Предварительная ведомость материалов и бюджет. Правила версионируются и утверждаются главным инженером TDN; расчёт не заменяет проектную документацию.</p>
+  </div>
+  <div class="sheet" id="sheet">
+    <div class="sh-cut mono g" aria-hidden="true">✂ — — — — — — — — линия отреза — — — — — — — —</div>
+    <div class="sh-head mono">
+      <div><span class="g">Документ</span><b>Ведомость материалов · BOM</b></div>
+      <div><span class="g">№</span><b>TDN-PRJ-2026-0142</b></div>
+      <div><span class="g">Дата</span><b id="today">—</b></div>
+      <div><span class="g">Правила</span><b>GPON v1.1 · 1 уровень</b></div>
+      <div><span class="g">Статус</span><b>Черновик</b></div>
+    </div>
+    <div class="sh-body">
+      <form class="calc-in" id="calc" novalidate>
+        <p class="mono sh-t">Входные параметры</p>
+        <label class="fld"><span class="code">N</span><span class="fl"><span class="mono g">Домохозяйства, шт</span><input name="N" type="number" inputmode="numeric" value="320" min="1" max="100000" step="1"><small class="err mono"></small></span></label>
+        <label class="fld"><span class="code">p</span><span class="fl"><span class="mono g">Доля подключений, %</span><input name="p" type="number" inputmode="numeric" value="60" min="0" max="100" step="1"><small class="err mono"></small></span></label>
+        <label class="fld"><span class="code">r</span><span class="fl"><span class="mono g">Резерв ёмкости, %</span><input name="r" type="number" inputmode="numeric" value="10" min="0" max="50" step="1"><small class="err mono"></small></span></label>
+        <div class="fld"><span class="code">S</span><span class="fl"><span class="mono g">Коэффициент деления</span><span class="seg" role="group" aria-label="Коэффициент деления"><button type="button" data-seg="S" data-v="16" aria-pressed="false">1:16</button><button type="button" data-seg="S" data-v="32" aria-pressed="true">1:32</button><button type="button" data-seg="S" data-v="64" aria-pressed="false">1:64</button></span></span></div>
+        <div class="fld"><span class="code">P</span><span class="fl"><span class="mono g">Портов на OLT</span><span class="seg" role="group" aria-label="Портов на OLT"><button type="button" data-seg="P" data-v="4" aria-pressed="false">4</button><button type="button" data-seg="P" data-v="8" aria-pressed="true">8</button><button type="button" data-seg="P" data-v="16" aria-pressed="false">16</button></span></span></div>
+        <label class="fld"><span class="code">L</span><span class="fl"><span class="mono g">Длина участка, м</span><input name="L" type="number" inputmode="numeric" value="1800" min="0" max="100000" step="1"><small class="err mono"></small></span></label>
+        <label class="fld"><span class="code">k</span><span class="fl"><span class="mono g">Запас кабеля, %</span><input name="k" type="number" inputmode="numeric" value="10" min="0" max="50" step="1"><small class="err mono"></small></span></label>
+      </form>
+      <div class="calc-out">
+        <div class="board">
+          <div><span class="mono g">Подключения A</span><output id="oA">0</output><i>⌈N·p/100⌉</i></div>
+          <div><span class="mono g">Ёмкость · ONT C</span><output id="oC">0</output><i>⌈A·(1+r/100)⌉</i></div>
+          <div><span class="mono g">PON-порты Q</span><output id="oQ">0</output><i>⌈C/S⌉</i></div>
+          <div><span class="mono g">OLT, шт</span><output id="oO">0</output><i>⌈Q/P⌉</i></div>
+          <div><span class="mono g">Кабель, м</span><output id="ocab">0</output><i>⌈L·(1+k/100)⌉</i></div>
+        </div>
+        <div class="bom-w" data-lenis-prevent>
+          <table class="bom">
+            <thead><tr><th>№</th><th>Наименование / артикул</th><th>Ед.</th><th>Треб.</th><th>Закуп.</th><th>Цена ₸</th><th>Сумма ₸</th></tr></thead>
+            <tbody id="bomBody"></tbody>
+            <tfoot><tr><td colspan="6">Итого, предварительно · с НДС</td><td id="bomTot">—</td></tr></tfoot>
+          </table>
+        </div>
+        <p class="mono warn" id="calcWarn" aria-live="polite"></p>
+        <div class="btns">
+          <button class="btn btn--ink" id="toCart" type="button">Перенести в корзину</button>
+          <button class="btn" id="xlsx" type="button">Скачать XLSX</button>
+          <button class="btn" type="button" data-toast="eng">Отправить инженеру</button>
+        </div>
+      </div>
+    </div>
+    <div class="stamp" id="stamp" aria-hidden="true">Предварительный<br>расчёт<small>Не проверено инженером TDN</small></div>
+  </div>
+</section>
+
+<!-- 05 · ЗАКУПКА -->
+<section class="sec" id="s05">
+  <span class="sec-num" aria-hidden="true">05</span>
+  <div class="tl-pin">
+    <div class="sec-h">
+      <p class="mono sec-m"><span data-scramble>[05] Корпоративная закупка</span></p>
+      <h2 class="h2">От черновика<br>до отгрузки</h2>
+      <p class="lead sec-l">Маршрут согласования, счёт и оплата — по правилам вашей организации. Повторный запрос не создаёт второй заказ, плановые даты не выдаются за гарантированные.</p>
+    </div>
+    <div class="tl" id="tl">
+      <div class="tl-base"></div><div class="tl-line"></div>
+      <ol class="tl-nodes">
+        <li class="tl-node on"><span class="mono tl-t">T+0</span><i class="sq"></i><span class="mono g">01</span><h3>Черновик</h3><p>Состав в корзине, доступен для изменения</p></li>
+        <li class="tl-node on"><span class="mono tl-t">≤ 4 ч</span><i class="sq"></i><span class="mono g">02</span><h3>Согласование</h3><p>Версия зафиксирована, назначен согласующий; возврат с комментарием</p></li>
+        <li class="tl-node on"><span class="mono tl-t">≤ 1 раб. дн</span><i class="sq"></i><span class="mono g">03</span><h3>Счёт</h3><p>ERP приняла заказ; срок действия счёта виден</p></li>
+        <li class="tl-node on"><span class="mono tl-t">По подтвержд.</span><i class="sq"></i><span class="mono g">04</span><h3>Оплачен</h3><p>Только по подтверждению провайдера или финсистемы</p></li>
+        <li class="tl-node on"><span class="mono tl-t">ETA · источник</span><i class="sq"></i><span class="mono g">05</span><h3>Отгружен</h3><p>Трек и документы по каждой партии</p></li>
+      </ol>
+    </div>
+  </div>
+  <div class="feat">
+    <div><span class="mono g">COM-03</span><h3 data-scramble>Общая корзина</h3><p>Одна корзина организации на сайте и в приложении. Цена не меняется молча — при изменении условий нужно явное подтверждение.</p></div>
+    <div><span class="mono g">COM-04</span><h3 data-scramble>Маршрут согласования</h3><p>Закупщик → техдиректор → финансист. Лимиты по ролям; изменение суммы после одобрения запускает согласование заново.</p></div>
+    <div><span class="mono g">ORD-02</span><h3 data-scramble>Повтор закупки</h3><p>Позиции прошлого заказа — в новый черновик. Цена, наличие, кратность и совместимость перепроверяются.</p></div>
+  </div>
+  <div class="roles mono"><span>Роли</span><span>Гость</span><span>Закупщик</span><span>Техдиректор</span><span>Собственник</span><span>Согласующий</span><span>Инженер TDN</span></div>
+</section>
+
+<!-- 06 · ИНЖЕНЕР -->
+<section class="sec" id="s06">
+  <span class="sec-num" aria-hidden="true">06</span>
+  <div class="sec-h">
+    <p class="mono sec-m"><span data-scramble>[06] Инженер-консультант</span></p>
+    <h2 class="h2">Инженер<br>на связи</h2>
+    <p class="lead sec-l">Заявка по SKU, проекту или заказу: файл, комментарий и контакт. Номер и статус обращения — в личном кабинете, история — в CRM.</p>
+  </div>
+  <div class="eng">
+    <form class="eng-f" id="engForm" novalidate>
+      <div class="seg" role="group" aria-label="Тема обращения"><button type="button" aria-pressed="true">По SKU</button><button type="button" aria-pressed="false">По проекту</button><button type="button" aria-pressed="false">По заказу</button></div>
+      <label class="ef"><span class="mono g">Ссылка на SKU / проект / заказ</span><input name="ref" value="TDN-SFP-GPON-C+"></label>
+      <label class="ef"><span class="mono g">Вопрос</span><textarea name="msg" rows="4">Совместим ли модуль Class C+ с OLT на 8 портов при делении 1:32 и линии 1,8 км?</textarea></label>
+      <label class="ef"><span class="mono g">Контакт *</span><input name="contact" placeholder="Телефон или email" autocomplete="email"></label>
+      <small class="err mono" id="engErr" aria-live="polite"></small>
+      <label class="ef ef--file"><input type="file" class="vh" id="engFile"><span class="mono">+ Прикрепить схему или BOM</span><span class="mono g" id="fileName">PDF, XLSX, DWG · до 20 МБ</span></label>
+      <div class="btns"><button class="btn btn--ink" type="submit">Отправить заявку →</button></div>
+    </form>
+    <div class="chat" id="chat">
+      <div class="chat-h mono"><span>Обращение SR-2026-0142</span><span>Статус: в работе</span></div>
+      <div class="msg msg--me"><span class="mono g">Закупщик · 10:42</span><p>Нужно 212 ONT и модули под OLT на 8 портов. Подойдут C+ к нашей OLT?</p></div>
+      <div class="msg"><span class="mono g">Инженер TDN · 10:47</span><p>Класс C+ даёт бюджет 32 дБ — с делением 1:32 и линией 1,8 км проходите с запасом. Разъёмы проверю по схеме.</p></div>
+      <div class="msg msg--sys mono">↳ Инженер прикрепил: спецификация_v2.pdf · 214 КБ</div>
+      <div class="msg typing"><span class="mono g">Инженер TDN печатает</span><p><i></i><i></i><i></i></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · ПРИЛОЖЕНИЕ -->
+<section class="sec" id="s07">
+  <span class="sec-num" aria-hidden="true">07</span>
+  <div class="sec-h">
+    <p class="mono sec-m"><span data-scramble>[07] TDN App · iOS / Android</span></p>
+    <h2 class="h2">Закупки<br>в кармане</h2>
+    <p class="lead sec-l">Мобильный инструмент закупщика: тот же каталог, корзина, проекты и заказы, что и на сайте. Единая учётная запись с TDN Web.</p>
+  </div>
+  <div class="app">
+    <div class="app-svg">
+      <svg id="phone" viewBox="0 0 490 880" fill="none" stroke="#111" stroke-width="1.5" role="img" aria-label="Чертёж экрана приложения TDN">
+        <line x1="40" y1="30" x2="440" y2="30" pathLength="1"/><line x1="40" y1="22" x2="40" y2="38" pathLength="1"/><line x1="440" y1="22" x2="440" y2="38" pathLength="1"/>
+        <text x="240" y="18" text-anchor="middle">390</text>
+        <line x1="14" y1="60" x2="14" y2="860" pathLength="1"/><line x1="6" y1="60" x2="22" y2="60" pathLength="1"/><line x1="6" y1="860" x2="22" y2="860" pathLength="1"/>
+        <text x="0" y="0" transform="translate(10 470) rotate(-90)" text-anchor="middle">844</text>
+        <rect x="40" y="60" width="400" height="800" rx="56" stroke-width="2.5" pathLength="1"/>
+        <rect x="52" y="72" width="376" height="776" rx="46" pathLength="1"/>
+        <rect x="190" y="86" width="100" height="26" rx="13" pathLength="1"/>
+        <text x="76" y="156" class="svl">TDN</text>
+        <rect x="76" y="172" width="328" height="44" pathLength="1"/>
+        <text x="92" y="199">ПОИСК ПО АРТИКУЛУ_</text>
+        <rect x="76" y="236" width="158" height="170" pathLength="1"/><path d="M76 236L234 336M234 236L76 336" stroke-width=".8" pathLength="1"/><line x1="76" y1="336" x2="234" y2="336" pathLength="1"/><line x1="88" y1="358" x2="200" y2="358" pathLength="1"/><line x1="88" y1="378" x2="160" y2="378" pathLength="1"/>
+        <rect x="246" y="236" width="158" height="170" pathLength="1"/><path d="M246 236L404 336M404 236L246 336" stroke-width=".8" pathLength="1"/><line x1="246" y1="336" x2="404" y2="336" pathLength="1"/><line x1="258" y1="358" x2="370" y2="358" pathLength="1"/><line x1="258" y1="378" x2="330" y2="378" pathLength="1"/>
+        <rect x="76" y="418" width="158" height="170" pathLength="1"/><path d="M76 418L234 518M234 418L76 518" stroke-width=".8" pathLength="1"/><line x1="76" y1="518" x2="234" y2="518" pathLength="1"/><line x1="88" y1="540" x2="200" y2="540" pathLength="1"/>
+        <rect x="246" y="418" width="158" height="170" pathLength="1"/><path d="M246 418L404 518M404 418L246 518" stroke-width=".8" pathLength="1"/><line x1="246" y1="518" x2="404" y2="518" pathLength="1"/><line x1="258" y1="540" x2="370" y2="540" pathLength="1"/>
+        <rect x="76" y="604" width="328" height="120" stroke-width="2.5" pathLength="1"/>
+        <text x="92" y="632">РАСЧЁТ GPON · 1:32</text><text x="92" y="684" class="svl">212 ONT</text><text x="92" y="708" class="svs">7 PON · 1 OLT · 1 980 М</text>
+        <line x1="52" y1="760" x2="428" y2="760" pathLength="1"/>
+        <rect x="80" y="774" width="22" height="22" pathLength="1"/><rect x="152" y="774" width="22" height="22" pathLength="1"/><rect x="224" y="774" width="22" height="22" pathLength="1"/><rect x="296" y="774" width="22" height="22" pathLength="1"/><rect x="368" y="774" width="22" height="22" pathLength="1"/>
+        <text x="91" y="816" text-anchor="middle" class="svs">ГЛАВНАЯ</text><text x="163" y="816" text-anchor="middle" class="svs">КАТАЛОГ</text><text x="235" y="816" text-anchor="middle" class="svs">ПРОЕКТЫ</text><text x="307" y="816" text-anchor="middle" class="svs">КОРЗИНА</text><text x="379" y="816" text-anchor="middle" class="svs">ПРОФИЛЬ</text>
+        <rect x="190" y="832" width="100" height="5" pathLength="1"/>
+        <path d="M404 194H458" pathLength="1"/><circle cx="470" cy="194" r="11" pathLength="1"/><text x="470" y="198" text-anchor="middle">1</text>
+        <path d="M404 320H458" pathLength="1"/><circle cx="470" cy="320" r="11" pathLength="1"/><text x="470" y="324" text-anchor="middle">2</text>
+        <path d="M404 664H458" pathLength="1"/><circle cx="470" cy="664" r="11" pathLength="1"/><text x="470" y="668" text-anchor="middle">3</text>
+        <path d="M428 785H458" pathLength="1"/><circle cx="470" cy="785" r="11" pathLength="1"/><text x="470" y="789" text-anchor="middle">4</text>
+      </svg>
+    </div>
+    <div class="app-r">
+      <ol class="app-l">
+        <li><span class="mono">01</span><div><h3 data-scramble>Быстрый поиск</h3><p>По названию, артикулу и параметрам — без перехода на сайт.</p></div></li>
+        <li><span class="mono">02</span><div><h3 data-scramble>Каталог и количество</h3><p>Цены и остатки, кратность упаковки, повтор закупки.</p></div></li>
+        <li><span class="mono">03</span><div><h3 data-scramble>Расчёт проекта</h3><p>Калькулятор FTTH/GPON и перенос спецификации в корзину.</p></div></li>
+        <li><span class="mono">04</span><div><h3 data-scramble>Пять вкладок</h3><p>Главная · Каталог · Проекты · Корзина · Профиль.</p></div></li>
+        <li><span class="mono">05</span><div><h3 data-scramble>Push-уведомления</h3><p>Согласование, счёт, оплата, отгрузка и ответ инженера.</p></div></li>
+      </ol>
+      <div class="btns"><button class="btn btn--ink" type="button" data-toast="store">App Store</button><button class="btn" type="button" data-toast="store">Google Play</button></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="ft-giant" aria-label="Build what connects"><span>Build</span><span class="o">What</span><span>Connects</span></div>
+  <div class="ft-grid">
+    <div><p class="ft-man">Создаём основу<br>для связи</p><p class="mono" style="color:#999;margin-top:14px;text-transform:none;letter-spacing:.02em">Всё необходимое для вашей сети — в одном месте.</p></div>
+    <div><h4>Каталог</h4><a href="#s03">Абонентские ONT</a><a href="#s03">Оптические муфты</a><a href="#s03">Кабель и патч-корды</a><a href="#s03">Оптические модули</a></div>
+    <div><h4>Решения</h4><a href="#s04">FTTH / GPON</a><a href="#s04">Калькулятор</a><a href="#s05">B2B-закупка</a></div>
+    <div><h4>Сервис</h4><a href="#s06">Инженер-консультант</a><a href="#s05">Документы и счета</a><a href="#s07">Приложение</a></div>
+    <div><h4>Контакты</h4><a href="#s06">Алматы · Астана · Шымкент</a><a href="#s06">Доставка по Казахстану</a><a href="#s06">Консультация</a></div>
+  </div>
+  <div class="ft-bot mono"><span>© 2026 TDN · Инженерное совершенство</span><span>Демо-концепт 02 · БЕТОН — цены, остатки и номера условные</span><span><button type="button" id="gridBtn">[G] Сетка</button> · <a href="#s01">↑ Наверх</a></span></div>
+</footer>
+
+<nav class="menu" id="menu" aria-label="Меню" aria-hidden="true">
+  <button class="x" type="button" id="menuX">Закрыть ✕</button>
+  <a href="#s02">Коллекции</a><a href="#s03">Каталог</a><a href="#s04">Калькулятор</a><a href="#s05">Закупка</a><a href="#s06">Инженер</a><a href="#s07">Приложение</a>
+</nav>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Корзина">
+  <div class="dr-h"><b>Корзина</b><span class="mono g" id="drCount">0 поз.</span><button type="button" id="drClose">Закрыть ✕</button></div>
+  <div class="dr-list" id="drList" data-lenis-prevent></div>
+  <div class="dr-f">
+    <div class="dr-tot"><span>Итого</span><b id="drTot">0 ₸</b></div>
+    <p class="mono">Цена и налоги рассчитываются сервером. Если цена или наличие изменятся — попросим подтвердить.</p>
+    <button class="btn btn--ink" type="button" data-toast="kp">Запросить КП</button>
+    <button class="btn" type="button" data-toast="appr">Отправить на согласование</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+(() => {
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE = matchMedia('(pointer: fine)').matches;
+const G = (!RM && window.gsap) ? window.gsap : null;
+const ST = G && window.ScrollTrigger;
+if (G) G.registerPlugin(...[window.ScrollTrigger, window.Flip, window.SplitText].filter(Boolean));
+else document.documentElement.classList.remove('js');
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const fmt = n => Math.round(n).toLocaleString('ru-RU');
+const IMG = n => '../../samples/amir2/img/' + n + '.jpg';
+const norm = s => String(s).toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
+const match = (hay, q) => norm(q).split(' ').filter(Boolean).every(t => norm(hay).includes(t));
+
+/* ---------- данные (пример; в продакшене — ERP) ---------- */
+const PRODUCTS = [
+  {sku:'TDN-ONT-1GE', name:'Терминал ONT GPON 1×GE', cat:'ont', std:'ITU-T G.984', price:8900, stock:2340, wh:'Алматы', pack:10, unit:'шт', img:'onu_gp1702', tick:'ONT GPON 1×GE'},
+  {sku:'TDN-ONT-4GE-AX', name:'ONT GPON 4×GE + Wi-Fi 6', cat:'ont', std:'G.984 · 802.11ax', price:21400, stock:780, wh:'Астана', pack:5, unit:'шт', img:'scene_router', tick:'ONT 4×GE WI-FI 6'},
+  {sku:'TDN-ONT-1GE-RF', name:'ONT GPON 1×GE + CATV', cat:'ont', std:'G.984 · RF', price:12600, stock:0, eta:'срок 14 дн', pack:10, unit:'шт', img:'onu_gp1705', tick:'ONT 1×GE CATV'},
+  {sku:'TDN-MUF-96', name:'Муфта тупиковая МТОК, 96 волокон', cat:'muf', std:'IP68', price:32800, stock:64, wh:'Шымкент', pack:1, unit:'шт', img:'closure', tick:'МУФТА МТОК 96'},
+  {sku:'TDN-MUF-48H', name:'Муфта проходная горизонтальная, 48 вол.', cat:'muf', std:'IP68', price:18700, stock:152, wh:'Алматы', pack:1, unit:'шт', img:'scene_closure', tick:'МУФТА 48 ВОЛ.'},
+  {sku:'TDN-MUF-KR16', name:'Муфта-кросс абонентская, 16 портов SC/APC', cat:'muf', std:'IP65', price:9600, stock:410, wh:'Алматы', pack:4, unit:'шт', img:'closure2', tick:'МУФТА-КРОСС 16'},
+  {sku:'TDN-CBL-OKL-24', name:'Кабель ОКЛ 24 волокна, 6 кН', cat:'cbl', std:'G.652D', price:310, stock:48000, wh:'Алматы', pack:500, unit:'м', img:'cab_ship', tick:'КАБЕЛЬ ОКЛ 24'},
+  {sku:'TDN-CBL-DROP-1', name:'Кабель drop FTTH 1 вол., бухта 1 км', cat:'cbl', std:'G.657A2', price:46000, stock:120, wh:'Астана', pack:1, unit:'бух', img:'cable', tick:'DROP FTTH 1 КМ'},
+  {sku:'TDN-PC-SCAPC-3', name:'Патч-корд SC/APC–SC/APC SM, 3 м', cat:'cbl', std:'G.657A1', price:890, stock:5400, wh:'Алматы', pack:20, unit:'шт', img:'cable', tick:'ПАТЧ-КОРД SC/APC 3 М'},
+  {sku:'TDN-SFP-10G-LR', name:'Модуль SFP+ 10G LR 1310 нм, 10 км, DDM', cat:'mod', std:'10GBASE-LR', price:14900, stock:412, wh:'Алматы', pack:1, unit:'шт', img:'sfp_tplink', tick:'SFP+ 10G LR'},
+  {sku:'TDN-SFP-1G-BX20', name:'Модуль SFP WDM 1,25G BiDi, 20 км', cat:'mod', std:'1000BASE-BX', price:5200, stock:1260, wh:'Алматы', pack:2, unit:'шт', img:'sfp', tick:'SFP BIDI 20 КМ'},
+  {sku:'TDN-SFP-GPON-C+', name:'Модуль GPON OLT SFP Class C+', cat:'mod', std:'ITU-T G.984.2', price:38500, stock:96, wh:'Астана', pack:1, unit:'шт', img:'scene_sfp', tick:'GPON SFP C+'}
+];
+const EXTRA = [
+  {sku:'TDN-OLT-4', name:'OLT GPON 4×PON, 19″', price:890000, pack:1, unit:'шт'},
+  {sku:'TDN-OLT-8', name:'OLT GPON 8×PON, 19″', price:1450000, pack:1, unit:'шт'},
+  {sku:'TDN-OLT-16', name:'OLT GPON 16×PON, 19″', price:2380000, pack:1, unit:'шт'},
+  {sku:'TDN-SPL-1X16', name:'Сплиттер PLC 1:16 SC/APC', price:9800, pack:1, unit:'шт'},
+  {sku:'TDN-SPL-1X32', name:'Сплиттер PLC 1:32 SC/APC', price:14500, pack:1, unit:'шт'},
+  {sku:'TDN-SPL-1X64', name:'Сплиттер PLC 1:64 SC/APC', price:26000, pack:1, unit:'шт'}
+];
+const BY = Object.fromEntries([...PRODUCTS, ...EXTRA].map(p => [p.sku, p]));
+const SUG = ['SFP+ 10G LR', 'ONT GPON', 'муфта', 'патч-корд SC/APC'];
+
+/* ---------- утилиты ---------- */
+const toastEl = $('#toast'); let toastT;
+function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 3200); }
+const TOASTS = {
+  login: 'Демо: вход компании (БИН + email/пароль или код) и частного лица (телефон + SMS).',
+  store: 'Демо: приложения iOS и Android входят в MVP, единая учётная запись с TDN Web.',
+  eng: 'Ведомость отправлена инженеру. Статус «Проверено инженером» — только после явного подтверждения.',
+  kp: 'Запрос КП сформирован из корзины · № КП-2026-0318 · ответ менеджера в кабинете.',
+  appr: 'Заказ отправлен на согласование: закупщик → техдиректор → финансист.'
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-toast]'); if (b) toast(TOASTS[b.dataset.toast]); });
+
+const GLYPHS = '█▓▒░<>/\\|_-=+*#01';
+function scramble(el) {
+  if (RM) return;
+  const orig = el.dataset.txt || (el.dataset.txt = el.textContent);
+  cancelAnimationFrame(el._raf);
+  let f = 0; const total = 16;
+  const step = () => {
+    const reveal = Math.floor(f / total * orig.length);
+    el.textContent = orig.split('').map((c, i) => (i < reveal || c === ' ') ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0]).join('');
+    if (f++ < total) el._raf = requestAnimationFrame(step); else el.textContent = orig;
+  };
+  step();
+}
+$$('[data-scramble]').forEach(el => (el.closest('a,button') || el).addEventListener('mouseenter', () => scramble(el)));
+
+/* ---------- плавный скролл ---------- */
+let lenis = null;
+if (G && window.Lenis) {
+  lenis = new Lenis({ lerp: .1 });
+  if (ST) lenis.on('scroll', ScrollTrigger.update);
+  G.ticker.add(t => lenis.raf(t * 1000));
+  G.ticker.lagSmoothing(0);
+}
+const scrollToEl = el => lenis ? lenis.scrollTo(el, { offset: -60 }) : el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const t = $(a.getAttribute('href')); if (!t) return;
+  e.preventDefault(); closeMenu(); scrollToEl(t);
+});
+
+/* ---------- часы Алматы ---------- */
+const tf = new Intl.DateTimeFormat('ru-RU', { timeZone: 'Asia/Almaty', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+const tickClock = () => { const s = tf.format(new Date()); $$('.clock').forEach(c => c.textContent = s); };
+tickClock(); setInterval(tickClock, 1000);
+$('#today').textContent = new Date().toLocaleDateString('ru-RU');
+
+/* ---------- HERO: TDN во всю ширину, собирается из полос ---------- */
+const hw = $('.hero-word'), hwIn = $('.hw-in'), base = $('.hw-base');
+const NS = 9, strips = [];
+for (let i = 0; i < NS; i++) {
+  const s = document.createElement('span');
+  s.className = 'strip'; s.textContent = 'TDN';
+  const lo = 14, hi = 95; // зона заглавных букв внутри строки
+  const a = i === 0 ? 0 : lo + (hi - lo) * i / NS;
+  const b = i === NS - 1 ? 0 : 100 - (lo + (hi - lo) * (i + 1) / NS) - .6; // нахлёст убирает шов сглаживания между полосами
+  s.style.clipPath = `inset(${a}% 0 ${b}% 0)`;
+  hwIn.appendChild(s); strips.push(s);
+}
+function fit() {
+  hw.style.fontSize = '100px';
+  const w = base.getBoundingClientRect().width;
+  const fs = 100 * hw.clientWidth / w;
+  hw.style.fontSize = fs + 'px';
+  const cap = fs * .81;
+  const sy = Math.max(.32, Math.min(1, innerHeight * .44 / cap)); // растягиваем по ширине, ограничиваем высоту
+  hwIn.style.transform = `scaleY(${sy})`;
+  hwIn.style.top = (-.14 * fs * sy) + 'px';
+  hw.style.height = (.82 * fs * sy) + 'px';
+}
+fit();
+document.fonts && document.fonts.ready.then(() => { fit(); ST && ScrollTrigger.refresh(); });
+let rzT; addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { fit(); ST && ScrollTrigger.refresh(); }, 150); });
+
+if (G) {
+  const tl = G.timeline({ delay: .15 });
+  tl.fromTo(strips, { xPercent: i => (i % 2 ? 1 : -1) * (40 + Math.random() * 90), opacity: 0 },
+    { xPercent: 0, opacity: 1, duration: 1.4, ease: 'expo.out', stagger: { each: .06, from: 'random' } })
+    .from('.hero .meta > *', { y: -14, opacity: 0, stagger: .05, duration: .5 }, .3)
+    .from('.hero-bottom > *, .cmd, .cmd-hint, .stats > *', { y: 30, opacity: 0, stagger: .07, duration: .7, ease: 'power3.out' }, .6);
+  $$('.hero .meta [data-scramble]').forEach(el => setTimeout(() => scramble(el), 400));
+  if (FINE) {
+    const qs = strips.map(s => G.quickTo(s, 'x', { duration: .7, ease: 'power3' }));
+    const k = strips.map((_, i) => (i % 2 ? 1 : -1) * (10 + Math.random() * 46));
+    const hero = $('.hero');
+    hero.addEventListener('mousemove', e => { const m = e.clientX / innerWidth - .5; qs.forEach((q, i) => q(m * k[i])); });
+    hero.addEventListener('mouseleave', () => qs.forEach(q => q(0)));
+  }
+}
+
+/* ---------- командная строка поиска ---------- */
+const inp = $('#q'), cmdF = $('.cmd-f'), sug = $('#sug');
+const setLen = () => cmdF.style.setProperty('--len', (inp.value || (document.activeElement === inp ? '' : inp.placeholder)).length);
+let ti = 0, tc = 0, tdel = false;
+function typeLoop() {
+  const s = 'например: ' + SUG[ti];
+  if (!tdel) { if (++tc > s.length) { tdel = true; setTimeout(typeLoop, 1500); return; } }
+  else if (--tc <= 10) { tdel = false; ti = (ti + 1) % SUG.length; }
+  inp.placeholder = s.slice(0, tc); setLen();
+  setTimeout(typeLoop, tdel ? 30 : 80);
+}
+if (RM) inp.placeholder = 'например: ' + SUG[0]; else typeLoop();
+function showSug() {
+  const items = [...new Set([...SUG, ...PRODUCTS.map(p => p.name)])].filter(s => !inp.value || match(s, inp.value)).slice(0, 6);
+  sug.innerHTML = items.length ? items.map(s => `<li><button type="button">${s}</button></li>`).join('') : '<li class="none">Совпадений нет — попробуйте: SFP, ONT, муфта</li>';
+  sug.hidden = false;
+}
+inp.addEventListener('focus', () => { showSug(); setLen(); });
+inp.addEventListener('input', () => { showSug(); setLen(); });
+inp.addEventListener('blur', () => setTimeout(() => { sug.hidden = true; setLen(); }, 150));
+sug.addEventListener('mousedown', e => { const b = e.target.closest('button'); if (!b) return; e.preventDefault(); inp.value = b.textContent; sug.hidden = true; inp.blur(); runSearch(inp.value); });
+$('#cmd').addEventListener('submit', e => { e.preventDefault(); sug.hidden = true; inp.blur(); runSearch(inp.value || SUG[ti]); });
+addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) { if (e.key === 'Escape') e.target.blur(); return; }
+  if (e.key === '/') { e.preventDefault(); scrollToEl($('#s01')); inp.focus(); }
+  if (e.key === 'g' || e.key === 'G' || e.key === 'п' || e.key === 'П') document.body.classList.toggle('grid-on');
+  if (e.key === 'Escape') { closeDrawer(); closeMenu(); }
+});
+$('#gridBtn').addEventListener('click', () => document.body.classList.toggle('grid-on'));
+
+/* ---------- бегущие строки ---------- */
+const tickHTML = PRODUCTS.map((p, i) => {
+  const arrow = ['▲', '▼', '▲', '='][i % 4];
+  const st = p.stock ? `в наличии ${fmt(p.stock)} ${p.unit}` : 'под заказ';
+  return `<span class="ti">${p.tick} — ${fmt(p.price)} ₸${p.unit === 'м' ? '/м' : ''} <em>${arrow}</em> <span class="mono">${st}</span></span>`;
+}).join('');
+const tapes = $$('.tape-track').map((el, i) => { el.innerHTML = tickHTML + tickHTML; return { el, x: 0, w: 0, dir: i ? 1 : -1 }; });
+if (!RM) {
+  const measure = () => tapes.forEach(t => t.w = t.el.scrollWidth / 2);
+  measure(); addEventListener('resize', measure); document.fonts && document.fonts.ready.then(measure);
+  let lastY = scrollY, sdir = 1, boost = 0;
+  (function loop() {
+    const y = scrollY, d = y - lastY; lastY = y;
+    if (d) sdir = d > 0 ? 1 : -1;
+    boost += (Math.min(Math.abs(d), 80) - boost) * .12; // скорость строки = скорость скролла
+    tapes.forEach(t => {
+      t.x += (1 + boost * .6) * t.dir * sdir;
+      if (t.x <= -t.w) t.x += t.w; else if (t.x > 0) t.x -= t.w;
+      t.el.style.transform = `translate3d(${t.x}px,0,0)`;
+    });
+    requestAnimationFrame(loop);
+  })();
+}
+
+/* ---------- коллекции: фото следует за курсором ---------- */
+const cf = $('#cfloat'), cfImg = $('img', cf);
+if (G && FINE && matchMedia('(hover: hover)').matches) {
+  G.set(cf, { xPercent: -50, yPercent: -55, scale: .6 });
+  const xTo = G.quickTo(cf, 'x', { duration: .55, ease: 'power3' }), yTo = G.quickTo(cf, 'y', { duration: .55, ease: 'power3' }), rTo = G.quickTo(cf, 'rotation', { duration: .7, ease: 'power3' });
+  let lx = 0;
+  $$('.coll').forEach(c => {
+    c.addEventListener('mouseenter', e => { cfImg.src = IMG(c.dataset.img); xTo(e.clientX); yTo(e.clientY); G.to(cf, { autoAlpha: 1, scale: 1, duration: .35, ease: 'back.out(2)' }); });
+    c.addEventListener('mouseleave', () => G.to(cf, { autoAlpha: 0, scale: .6, duration: .25 }));
+    c.addEventListener('mousemove', e => { xTo(e.clientX); yTo(e.clientY); rTo(G.utils.clamp(-14, 14, (e.clientX - lx) * .7)); lx = e.clientX; });
+  });
+}
+$$('.coll').forEach(c => c.addEventListener('click', () => { state.cat = c.dataset.cat; state.q = ''; syncChips(); applyFilter(); }));
+
+/* ---------- каталог-таблица ---------- */
+const tbl = $('#tbl');
+tbl.insertAdjacentHTML('beforeend', PRODUCTS.map(p => `
+<div class="tr" role="row" data-sku="${p.sku}" data-q="${p.pack}">
+  <span class="c-sku" role="cell">${p.sku}</span>
+  <span class="c-nm" role="cell"><img src="${IMG(p.img)}" alt="" loading="lazy"><span>${p.name}</span></span>
+  <span class="c-std" role="cell">${p.std}</span>
+  <span class="c-pr" role="cell">${fmt(p.price)}<small>₸ / ${p.unit}</small></span>
+  <span class="c-st" role="cell">${p.stock ? `<i class="dot"></i>${fmt(p.stock)} ${p.unit}<small>${p.wh}</small>` : `<i class="dot dot--o"></i>Под заказ<small>${p.eta}</small>`}</span>
+  <span class="c-pk" role="cell">×${p.pack}</span>
+  <span class="c-q" role="cell"><span class="stp"><button type="button" data-d="-1" aria-label="Уменьшить на ${p.pack}">−</button><output>${fmt(p.pack)}</output><button type="button" data-d="1" aria-label="Увеличить на ${p.pack}">+</button></span></span>
+  <span class="c-add" role="cell"><button type="button" class="add">В корзину</button></span>
+</div>`).join(''));
+const rows = $$('.tr[data-sku]', tbl);
+tbl.addEventListener('click', e => {
+  const row = e.target.closest('.tr[data-sku]'); if (!row) return;
+  const p = BY[row.dataset.sku], q = +row.dataset.q;
+  const d = e.target.closest('[data-d]');
+  if (d) { const nq = Math.max(p.pack, q + d.dataset.d * p.pack); row.dataset.q = nq; $('output', row).textContent = fmt(nq); return; }
+  if (e.target.closest('.add')) {
+    addToCart(p.sku, q);
+    row.classList.remove('flash'); void row.offsetWidth; row.classList.add('flash');
+    toast(`+ ${fmt(q)} ${p.unit} · ${p.name} → корзина`);
+  }
+});
+
+const state = { cat: 'all', q: '' };
+const chips = $$('.chip');
+chips.forEach(c => $('sup', c).textContent = c.dataset.cat === 'all' ? PRODUCTS.length : PRODUCTS.filter(p => p.cat === c.dataset.cat).length);
+function syncChips() { chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.cat === state.cat))); }
+chips.forEach(c => c.addEventListener('click', () => { state.cat = c.dataset.cat; syncChips(); applyFilter(); }));
+function applyFilter() {
+  const fs = (G && window.Flip) ? Flip.getState(rows) : null;
+  let n = 0;
+  rows.forEach(r => {
+    const p = BY[r.dataset.sku];
+    const ok = (state.cat === 'all' || p.cat === state.cat) && (!state.q || match(p.sku + ' ' + p.name + ' ' + p.std, state.q));
+    r.style.display = ok ? '' : 'none'; if (ok) n++;
+  });
+  $('#catCount').textContent = `Показано ${n} / ${rows.length}`;
+  $('#catEmpty').hidden = n > 0;
+  $('#catQ').hidden = !state.q; $('#catQ b').textContent = state.q;
+  if (fs) Flip.from(fs, {
+    duration: .6, ease: 'power3.inOut', absolute: true,
+    onEnter: els => G.fromTo(els, { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: .5, stagger: .04 }),
+    onLeave: els => G.to(els, { opacity: 0, x: 80, duration: .3 }),
+    onComplete: () => ST && ScrollTrigger.refresh()
+  });
+}
+function runSearch(q) { state.q = q.trim(); state.cat = 'all'; syncChips(); applyFilter(); scrollToEl($('#s03')); }
+$('#catQx').addEventListener('click', () => { state.q = ''; inp.value = ''; applyFilter(); });
+$$('#catEmpty [data-q]').forEach(b => b.addEventListener('click', () => { state.q = b.dataset.q; inp.value = b.dataset.q; applyFilter(); }));
+applyFilter();
+
+/* ---------- корзина + флип-счётчик ---------- */
+const cart = new Map();
+const flip = $('#flip');
+flip.innerHTML = '<span class="fd"><span class="fd-col">' + [...'0123456789'].map(d => `<span>${d}</span>`).join('') + '</span></span>';
+flip.innerHTML += flip.innerHTML + flip.innerHTML;
+const fdCols = $$('.fd-col', flip);
+function setFlip(n) { const s = String(Math.min(n, 999)).padStart(3, '0'); fdCols.forEach((c, i) => c.style.transform = `translateY(${-s[i] * 1.6}em)`); }
+const cartBtn = $('#cartBtn');
+function addToCart(sku, q) { cart.set(sku, (cart.get(sku) || 0) + q); renderCart(); cartBtn.classList.remove('bump'); void cartBtn.offsetWidth; cartBtn.classList.add('bump'); }
+function renderCart() {
+  let tot = 0;
+  $('#drList').innerHTML = cart.size ? [...cart].map(([sku, q]) => {
+    const p = BY[sku], s = p.price * q; tot += s;
+    return `<div class="dr-i"><div><span class="mono">${sku}</span><b>${p.name}</b><span class="mono">${fmt(q)} ${p.unit} × ${fmt(p.price)} ₸</span></div><div class="dr-s">${fmt(s)} ₸<button type="button" data-rm="${sku}" aria-label="Удалить ${p.name}">✕</button></div></div>`;
+  }).join('') : '<p class="dr-empty">Корзина пуста. Добавьте позиции из каталога или перенесите ведомость из калькулятора.</p>';
+  $('#drTot').textContent = fmt(tot) + ' ₸';
+  $('#drCount').textContent = cart.size + ' поз.';
+  cartBtn.setAttribute('aria-label', 'Корзина, позиций: ' + cart.size);
+  setFlip(cart.size);
+}
+$('#drList').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) { cart.delete(b.dataset.rm); renderCart(); } });
+const drawer = $('#drawer'), scrim = $('#scrim');
+function openDrawer() { drawer.classList.add('on'); scrim.classList.add('on'); drawer.setAttribute('aria-hidden', 'false'); lenis && lenis.stop(); $('#drClose').focus(); }
+function closeDrawer() { if (!drawer.classList.contains('on')) return; drawer.classList.remove('on'); scrim.classList.remove('on'); drawer.setAttribute('aria-hidden', 'true'); lenis && lenis.start(); cartBtn.focus(); }
+cartBtn.addEventListener('click', openDrawer);
+$('#drClose').addEventListener('click', closeDrawer);
+scrim.addEventListener('click', closeDrawer);
+renderCart();
+
+/* ---------- меню ---------- */
+const menu = $('#menu'), burger = $('#burger');
+function closeMenu() { if (!menu.classList.contains('on')) return; menu.classList.remove('on'); menu.setAttribute('aria-hidden', 'true'); burger.setAttribute('aria-expanded', 'false'); lenis && lenis.start(); }
+burger.addEventListener('click', () => { menu.classList.add('on'); menu.setAttribute('aria-hidden', 'false'); burger.setAttribute('aria-expanded', 'true'); lenis && lenis.stop(); $('#menuX').focus(); });
+$('#menuX').addEventListener('click', closeMenu);
+
+/* ---------- калькулятор FTTH/GPON ---------- */
+function calc({ N, p, r, S, P, L, k }) {
+  // целочисленный числитель: избегаем 1800*1.1 = 1980.0000000000002 → 1981
+  const A = Math.ceil(N * p / 100);
+  const C = Math.ceil(A * (100 + r) / 100);
+  const Q = Math.ceil(C / S);
+  const O = Math.ceil(Q / P);
+  const cab = Math.ceil(L * (100 + k) / 100);
+  return { A, C, Q, O, cab };
+}
+console.assert(JSON.stringify(calc({ N: 320, p: 60, r: 10, S: 32, P: 8, L: 1800, k: 10 })) === JSON.stringify({ A: 192, C: 212, Q: 7, O: 1, cab: 1980 }), 'TDN: контрольный пример ТЗ §7');
+
+const form = $('#calc'), sheet = $('#sheet');
+const LIM = { N: [1, 100000], p: [0, 100], r: [0, 50], L: [0, 100000], k: [0, 50] };
+const seg = { S: 32, P: 8 };
+let lastBom = [];
+function readInputs() {
+  const v = { ...seg }; let ok = true;
+  for (const key in LIM) {
+    const el = form.elements[key], n = Number(el.value), [a, b] = LIM[key];
+    const good = el.value.trim() !== '' && Number.isInteger(n) && n >= a && n <= b;
+    const fld = el.closest('.fld');
+    fld.classList.toggle('bad', !good);
+    $('.err', fld).textContent = good ? '' : `Целое число ${a}–${fmt(b)}`;
+    if (!good) ok = false; v[key] = n;
+  }
+  return ok ? v : null;
+}
+function setBoard(R) {
+  for (const key of ['A', 'C', 'Q', 'O', 'cab']) {
+    const el = $('#o' + key), to = R[key];
+    if (!G) { el.textContent = fmt(to); continue; }
+    const o = el._o || (el._o = { v: 0 });
+    if (o.v === to) continue;
+    G.killTweensOf(o);
+    G.to(o, { v: to, duration: .7, ease: 'steps(12)', onUpdate: () => el.textContent = fmt(o.v), onComplete: () => el.textContent = fmt(to) });
+    el.classList.remove('flap'); void el.offsetWidth; el.classList.add('flap');
+  }
+}
+function renderBom(v, R) {
+  const lines = [['TDN-OLT-' + v.P, R.O], ['TDN-SFP-GPON-C+', R.Q], ['TDN-SPL-1X' + v.S, R.Q], ['TDN-ONT-1GE', R.C], ['TDN-PC-SCAPC-3', R.C], ['TDN-CBL-OKL-24', R.cab]]
+    .map(([sku, req]) => { const p = BY[sku]; const buy = Math.ceil(req / p.pack) * p.pack; return { sku, p, req, buy, sum: buy * p.price }; });
+  $('#bomBody').innerHTML = lines.map((l, i) => `<tr><td>${String(i + 1).padStart(2, '0')}</td><td><b>${l.p.name}</b><small>${l.sku}</small></td><td>${l.p.unit}</td><td>${fmt(l.req)}</td><td>${fmt(l.buy)}${l.p.pack > 1 ? `<small>кратн. ×${l.p.pack}</small>` : ''}</td><td>${fmt(l.p.price)}</td><td>${fmt(l.sum)}</td></tr>`).join('');
+  $('#bomTot').textContent = fmt(lines.reduce((s, l) => s + l.sum, 0)) + ' ₸';
+  lastBom = lines.filter(l => l.buy > 0);
+  if (G) G.fromTo($$('#bomBody tr'), { backgroundColor: '#111111', color: '#F4F4F4' }, { backgroundColor: 'rgba(255,255,255,0)', color: '#111111', duration: .45, stagger: .08, ease: 'steps(3)', clearProps: 'backgroundColor,color' });
+}
+function stampHit() {
+  if (!G) return;
+  G.fromTo('#stamp', { scale: 2.8, opacity: 0, rotation: -32 }, { scale: 1, opacity: .88, rotation: -12, duration: .28, ease: 'power4.in', overwrite: true,
+    onComplete: () => G.fromTo(sheet, { x: -9, y: 4 }, { x: 0, y: 0, duration: .6, ease: 'elastic.out(1.2,.3)' }) });
+}
+function recalc(stamp) {
+  const v = readInputs();
+  sheet.classList.toggle('invalid', !v);
+  if (!v) { $('#calcWarn').textContent = 'Исправьте значения в отмеченных полях — расчёт не выполняется.'; return; }
+  const R = calc(v);
+  setBoard(R); renderBom(v, R);
+  $('#calcWarn').textContent = v.p === 0
+    ? 'Доля подключений 0% — результат нулевой. Проверьте входные данные.'
+    : 'Предварительный расчёт: одноуровневое деление. Оптический бюджет, дальность и топология проверяются инженером отдельно. Округление до упаковок — по SKU.';
+  if (stamp) stampHit();
+}
+let calcT;
+form.addEventListener('input', () => { clearTimeout(calcT); calcT = setTimeout(() => recalc(true), 280); });
+form.addEventListener('submit', e => e.preventDefault());
+$$('[data-seg]').forEach(b => b.addEventListener('click', () => {
+  $$(`[data-seg="${b.dataset.seg}"]`).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  seg[b.dataset.seg] = +b.dataset.v; recalc(true);
+}));
+$('#toCart').addEventListener('click', () => {
+  if (!lastBom.length) { toast('Нет позиций для переноса — проверьте входные данные.'); return; }
+  const dup = lastBom.filter(l => cart.has(l.sku)).length;
+  lastBom.forEach(l => addToCart(l.sku, l.buy));
+  toast(dup ? `Перенесено ${lastBom.length} поз. · ${dup} объединено с текущей корзиной, ничего не перезаписано.` : `Перенесено ${lastBom.length} позиций в корзину с учётом кратности упаковки.`);
+});
+$('#xlsx').addEventListener('click', () => toast('Демо: XLSX/PDF формируется сервером — дата, версия правил, входы, суммы и пометка «Предварительный расчёт».'));
+if (ST) ScrollTrigger.create({ trigger: sheet, start: 'top 70%', once: true, onEnter: () => recalc(true) });
+else recalc(false);
+
+/* ---------- процесс закупки ---------- */
+const tlEl = $('#tl'), nodes = $$('.tl-node');
+function setTl(p) {
+  tlEl.style.setProperty('--p', p.toFixed(4));
+  nodes.forEach((n, i) => { const on = p >= i / 4 - .001; n.classList.toggle('on', on); n.classList.toggle('cur', on && (i === 4 ? p > .999 : p < (i + 1) / 4 - .001)); });
+}
+if (ST) {
+  setTl(0);
+  G.matchMedia().add({ d: '(min-width: 900px)', m: '(max-width: 899px)' }, ctx => {
+    const d = ctx.conditions.d;
+    ScrollTrigger.create({ trigger: d ? '#s05 .tl-pin' : tlEl, start: d ? 'top 64px' : 'top 70%', end: d ? '+=130%' : 'bottom 50%', pin: d, scrub: true, onUpdate: s => setTl(s.progress) });
+  });
+}
+
+/* ---------- инженер ---------- */
+$$('.eng-f .seg button').forEach(b => b.addEventListener('click', () => $$('.eng-f .seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)))));
+$('#engFile').addEventListener('change', e => { const f = e.target.files[0]; if (f) $('#fileName').textContent = f.name; });
+$('#engForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const c = e.target.elements.contact.value.trim();
+  if (!c) { $('#engErr').textContent = 'Укажите телефон или email — инженер ответит по нему.'; e.target.elements.contact.focus(); return; }
+  $('#engErr').textContent = '';
+  toast('Заявка SR-2026-0143 создана · статус «Новая» · передана в CRM, ответ появится в кабинете.');
+});
+
+/* ---------- скролл-анимации ---------- */
+if (ST) {
+  $$('.sec-num').forEach(n => G.fromTo(n, { yPercent: 25 }, { yPercent: -35, ease: 'none', scrollTrigger: { trigger: n.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
+  $$('.rule').forEach(r => G.fromTo(r, { scaleX: 0 }, { scaleX: 1, duration: 1.3, ease: 'expo.inOut', scrollTrigger: { trigger: r, start: 'top 92%' } }));
+  if (window.SplitText) {
+    $$('.h2').forEach(h => {
+      const s = new SplitText(h, { type: 'lines', mask: 'lines' });
+      G.from(s.lines, { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: .09, scrollTrigger: { trigger: h, start: 'top 86%' } });
+    });
+    const fg = new SplitText('.ft-giant > span', { type: 'chars' });
+    G.from(fg.chars, { yPercent: 105, duration: .9, ease: 'expo.out', stagger: .025, scrollTrigger: { trigger: '.ft', start: 'top 75%' } });
+  }
+  $$('.sec-l, .sec-m').forEach(el => G.from(el, { y: 26, opacity: 0, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
+  G.from('.coll', { xPercent: -6, opacity: 0, duration: .9, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.colls', start: 'top 82%' } });
+  G.from(rows, { y: 22, opacity: 0, duration: .5, stagger: .035, ease: 'power2.out', scrollTrigger: { trigger: tbl, start: 'top 82%', once: true } });
+  G.from('.feat > div, .roles span', { y: 30, opacity: 0, duration: .6, stagger: .06, scrollTrigger: { trigger: '.feat', start: 'top 85%' } });
+  G.fromTo('#phone [pathLength]', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut', stagger: .025, scrollTrigger: { trigger: '#phone', start: 'top 75%' } });
+  G.from('#phone text', { opacity: 0, duration: .4, stagger: .03, delay: .8, scrollTrigger: { trigger: '#phone', start: 'top 75%' } });
+  G.from('.app-l li', { x: 40, opacity: 0, duration: .6, stagger: .08, scrollTrigger: { trigger: '.app-l', start: 'top 80%' } });
+  G.from('#chat .msg', { y: 24, opacity: 0, duration: .5, stagger: .5, scrollTrigger: { trigger: '#chat', start: 'top 75%' } });
+}
+
+/* ---------- перекрестие-чертёж ---------- */
+if (FINE && !RM) {
+  const xh = $('#xh'), xl = $('#xhl');
+  addEventListener('mousemove', e => {
+    xh.classList.add('on');
+    xh.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`;
+    xl.textContent = `X ${String(e.clientX).padStart(4, '0')} · Y ${String(Math.round(e.clientY + scrollY)).padStart(5, '0')}`;
+  }, { passive: true });
+  document.addEventListener('mouseleave', () => xh.classList.remove('on'));
+}
+})();
+</script>
+</body>
+</html>

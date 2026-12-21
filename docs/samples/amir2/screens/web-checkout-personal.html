@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web · Оформление заказа — частный клиент — TDN</title>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/tokens.css">
+<!-- Макет: 1440×950 px. Стили экрана — как в макете. -->
+<style>
+body{margin:0;background:#F4F4F4}
+a{color:#111111}a:hover{color:#555555}
+input,button{font:inherit}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #111111;outline-offset:2px}
+h1,h2{text-transform:uppercase;font-weight:400!important;letter-spacing:-0.015em}button,.btn{text-transform:uppercase;letter-spacing:.06em}
+.m{font-family:'JetBrains Mono',ui-monospace,monospace}
+.opt{transition:border-color .2s ease}.opt:hover{border-color:#8A8A8A}
+.bob{animation:bob 5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion: reduce){.bob{animation:none}}
+body{margin:0}
+.hl{text-decoration:none}.hl:hover{opacity:.75}
+.ping{animation:ping 1.8s ease-out infinite}@keyframes ping{0%{box-shadow:0 0 0 0 rgba(95,208,139,.6)}100%{box-shadow:0 0 0 10px rgba(95,208,139,0)}}
+@media (prefers-reduced-motion: reduce){.ping{animation:none}}
+</style>
+<style>/* рамка просмотра: не часть дизайна */
+body{margin:0;background:#050505}#screen{width:1440px;margin:0 auto}
+</style>
+</head>
+<body>
+<div id="screen">
+
+<div style="background:#F4F4F4;color:#111111;font-family:Inter,system-ui,sans-serif;min-width:0">
+
+<header style="background:#FFFFFF;color:#111111;border-bottom:1px solid #E3E3E3;font-family:Inter,system-ui,sans-serif">
+<div style="max-width:1360px;margin:0 auto;padding:16px 40px;display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+<a href="web-home.html" class="hl" aria-label="TDN, на главную" style="display:flex;align-items:center;gap:12px;color:#111111">
+<svg width="28" height="28" viewBox="0 0 64 64" fill="none" stroke="#111111" aria-hidden="true"><circle cx="32" cy="32" r="28" stroke-width="3"></circle><circle cx="32" cy="32" r="16" stroke-width="4.4"></circle><circle cx="32" cy="32" r="6" fill="#8A6420" stroke="none"></circle></svg>
+<svg width="70" height="21" viewBox="-2 -4 164 48" fill="none" stroke="#111111" stroke-width="4.4" aria-hidden="true"><path d="M0 0H44M22 0V41.6"></path><path d="M58 0H82A20 20 0 0 1 82 40H58Z"></path><path d="M118 -1.6V41.6M158 -1.6V41.6M118 0L158 40"></path></svg>
+</a>
+<nav aria-label="Основная навигация" style="display:flex;gap:24px;font-size:14px;padding-left:12px">
+<a href="web-catalog.html" class="hl" style="color:#111111">Каталог</a><a href="#" class="hl" style="color:#111111">Решения</a><a href="app-calc.html" class="hl" style="color:#111111">Калькулятор</a><a href="web-support.html" class="hl" style="color:#111111">Сервис</a>
+</nav>
+<label style="flex:1 1 260px;position:relative;display:flex">
+<span style="position:absolute;left:-9999px">Поиск по каталогу</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#555555" stroke-width="1.8" aria-hidden="true" style="position:absolute;left:14px;top:14px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input type="search" placeholder="Артикул, модель, параметр" style="flex:1;height:44px;padding:0 14px 0 40px;border:1px solid #DADADA;background:#F4F4F4;color:#111111;font-size:14px;font-family:inherit">
+</label>
+<a href="web-support.html" class="hl" style="height:44px;padding:0 14px;border:1px solid #C9A45C;background:#F7EFDD;color:#6B4E18;display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:0.05em;font-family:'JetBrains Mono',ui-monospace,monospace"><span class="ping" aria-hidden="true" style="width:8px;height:8px;border-radius:999px;background:#2E9E5B"></span>ИНЖЕНЕР</a>
+
+
+<a href="#" class="hl" style="height:44px;padding:0 14px;border:1px solid #DADADA;display:flex;align-items:center;gap:8px;font-size:13px;color:#111111"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Мои заказы</a>
+
+<a href="web-checkout-business.html" class="hl" aria-label="Корзина, 3 позиции" style="height:44px;padding:0 16px;background:#111111;color:#FFFFFF;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"></path><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle></svg>3</a>
+</div>
+</header>
+
+
+<div style="max-width:1360px;margin:0 auto;padding:36px 40px 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+<h1 style="margin:0;font-family:Unbounded,sans-serif;font-size:44px">Оформление</h1>
+<span class="m" style="padding:7px 12px;background:#111111;color:#FFFFFF;font-size:12px;letter-spacing:0.06em">ЧАСТНЫЙ КЛИЕНТ · РОЗНИЧНЫЕ ЦЕНЫ С НДС</span>
+</div>
+
+<div style="max-width:1360px;margin:0 auto;padding:28px 40px 80px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+<main style="flex:999 1 620px;min-width:0;display:flex;flex-direction:column;gap:20px">
+
+<section style="background:#FFFFFF;border:1px solid #E3E3E3;padding:24px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:baseline;gap:14px"><span class="m" style="font-size:12px;color:#555555">01</span><h2 style="margin:0;font-family:Unbounded,sans-serif;font-size:18px">Получатель</h2></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+<label style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:#555555">Имя<input value="Ваше имя" style="height:50px;padding:0 14px;border:1px solid #DADADA;background:#F4F4F4;color:#111111;font-size:15px;min-width:0"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:#555555">Телефон<input value="+7 701 000 00 00" style="height:50px;padding:0 14px;border:1px solid #DADADA;background:#F4F4F4;color:#111111;font-size:15px;min-width:0"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:#555555">Email для чека<input value="name@mail.kz" style="height:50px;padding:0 14px;border:1px solid #DADADA;background:#F4F4F4;color:#111111;font-size:15px;min-width:0"></label>
+</div>
+</section>
+
+<section style="background:#FFFFFF;border:1px solid #E3E3E3;padding:24px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:baseline;gap:14px"><span class="m" style="font-size:12px;color:#555555">02</span><h2 style="margin:0;font-family:Unbounded,sans-serif;font-size:18px">Получение</h2></div>
+<div role="radiogroup" aria-label="Способ получения" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+
+<button role="radio" aria-checked="true" class="opt" style="text-transform:none;letter-spacing:0;text-align:left;padding:16px;border:1.5px solid #111111;background:#F4F4F4;color:#111111;cursor:pointer;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:14px;font-weight:600">Курьер по Алматы</span>
+<span style="font-size:13px;color:#555555">Завтра, интервал на выбор</span>
+<span class="m" style="font-size:12px;letter-spacing:0.05em;color:#111111">1 500 ₸</span>
+</button>
+
+<button role="radio" aria-checked="false" class="opt" style="text-transform:none;letter-spacing:0;text-align:left;padding:16px;border:1.5px solid #E3E3E3;background:#FFFFFF;color:#111111;cursor:pointer;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:14px;font-weight:600">Самовывоз</span>
+<span style="font-size:13px;color:#555555">Склад TDN, Алматы</span>
+<span class="m" style="font-size:12px;letter-spacing:0.05em;color:#111111">БЕСПЛАТНО</span>
+</button>
+
+<button role="radio" aria-checked="false" class="opt" style="text-transform:none;letter-spacing:0;text-align:left;padding:16px;border:1.5px solid #E3E3E3;background:#FFFFFF;color:#111111;cursor:pointer;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:14px;font-weight:600">По Казахстану</span>
+<span style="font-size:13px;color:#555555">Служба доставки, 2–5 дней</span>
+<span class="m" style="font-size:12px;letter-spacing:0.05em;color:#111111">ПО ТАРИФУ</span>
+</button>
+
+</div>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:#555555">Адрес<input value="Алматы, [улица], [дом], кв. [№]" style="height:50px;padding:0 14px;border:1px solid #DADADA;background:#F4F4F4;color:#111111;font-size:15px"></label>
+</section>
+
+<section style="background:#FFFFFF;border:1px solid #E3E3E3;padding:24px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:baseline;gap:14px"><span class="m" style="font-size:12px;color:#555555">03</span><h2 style="margin:0;font-family:Unbounded,sans-serif;font-size:18px">Оплата</h2></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<div style="padding:18px;border:1.5px solid #111111;display:flex;gap:14px;align-items:center">
+<svg width="34" height="24" viewBox="0 0 34 24" fill="none" stroke="#111111" stroke-width="1.6" aria-hidden="true"><rect x="1" y="1" width="32" height="22"></rect><path d="M1 7h32M5 17h8"></path></svg>
+<span style="display:flex;flex-direction:column;gap:3px"><span style="font-size:14px;font-weight:600">Картой онлайн</span><span style="font-size:13px;color:#555555">Статус — по подтверждению банка</span></span>
+</div>
+<div style="padding:18px;border:1.5px solid #E3E3E3;display:flex;gap:14px;align-items:center">
+<svg width="34" height="24" viewBox="0 0 34 24" fill="none" stroke="#555555" stroke-width="1.6" aria-hidden="true"><rect x="1" y="1" width="32" height="22"></rect><path d="M9 12h16M17 6v12"></path></svg>
+<span style="display:flex;flex-direction:column;gap:3px"><span style="font-size:14px;font-weight:600">При самовывозе</span><span style="font-size:13px;color:#555555">Картой или наличными на складе</span></span>
+</div>
+</div>
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#555555;line-height:1.45"><input type="checkbox" checked="" style="width:18px;height:18px;accent-color:#111111;margin:1px 0 0"><span>Принимаю <a href="#">публичную оферту</a> и <a href="#">условия возврата</a></span></label>
+</section>
+</main>
+
+<aside style="flex:1 1 340px;max-width:420px;display:flex;flex-direction:column;gap:16px">
+<div style="background:#FFFFFF;border:1px solid #111111;padding:24px;display:flex;flex-direction:column;gap:16px">
+<div class="m" style="font-size:12px;letter-spacing:0.06em;color:#555555">ВАШ ЗАКАЗ</div>
+
+<div style="display:flex;gap:12px;align-items:center">
+<img src="../img/ont2.jpg" alt="" style="width:56px;height:56px;object-fit:cover;display:block">
+<span style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font-size:14px;font-weight:500">ONT GPON 4GE + Wi-Fi</span><span class="m" style="font-size:12px;color:#555555">1 шт.</span></span>
+<span class="m" style="font-size:13px">18 900 ₸</span>
+</div>
+
+<div style="display:flex;gap:12px;align-items:center">
+<img src="../img/cable.jpg" alt="" style="width:56px;height:56px;object-fit:cover;display:block">
+<span style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font-size:14px;font-weight:500">Патч-корд SC/UPC, 3 м</span><span class="m" style="font-size:12px;color:#555555">2 шт.</span></span>
+<span class="m" style="font-size:13px">3 200 ₸</span>
+</div>
+
+<div style="display:flex;gap:8px"><label style="flex:1;display:flex"><span style="position:absolute;left:-9999px">Промокод</span><input placeholder="Промокод" style="flex:1;height:44px;padding:0 12px;border:1px solid #DADADA;background:#F4F4F4;font-size:14px;min-width:0"></label><button style="height:44px;padding:0 14px;border:1px solid #111111;background:#FFFFFF;color:#111111;font-size:12px;cursor:pointer">Применить</button></div>
+<div style="height:1px;background:#E3E3E3"></div>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:14px">
+<div style="display:flex;justify-content:space-between"><span style="color:#555555">Товары</span><span class="m">22 100 ₸</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#555555">Курьер</span><span class="m">1&nbsp;500 ₸</span></div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="m" style="font-size:12px;letter-spacing:0.06em;color:#555555">К ОПЛАТЕ · С НДС</span><span style="font-family:Unbounded,sans-serif;font-size:28px">23&nbsp;600 ₸</span></div>
+<button style="height:58px;border:0;background:#111111;color:#FFFFFF;font-size:14px;font-weight:700;cursor:pointer">Оплатить 23&nbsp;600 ₸</button>
+<div style="font-size:12px;color:#555555;line-height:1.5">Чек придёт на email. Заказ появится в «Моих заказах» сразу после оплаты.</div>
+</div>
+<div style="display:flex;gap:14px;align-items:center;padding:16px;background:#111111;color:#FFFFFF;border:1px solid #5C4A22">
+<svg class="bob" width="52" height="58" viewBox="0 0 190 210" aria-hidden="true"><defs><linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C6A2F"></stop><stop offset="0.45" stop-color="#F0DCA6"></stop><stop offset="1" stop-color="#B8893E"></stop></linearGradient></defs><rect x="28" y="92" width="134" height="106" fill="#F4F4F4"></rect><rect x="20" y="72" width="150" height="30" fill="#F4F4F4"></rect><rect x="84" y="72" width="22" height="126" fill="url(#cg1)"></rect><path d="M95 72C78 44 50 40 50 58c0 12 24 14 45 14zM95 72c17-28 45-32 45-14 0 12-24 14-45 14z" fill="none" stroke="url(#cg1)" stroke-width="10"></path></svg>
+<span style="display:flex;flex-direction:column;gap:3px"><span style="font-size:14px;font-weight:600;color:#F0DCA6">Подарок к первому заказу</span><span style="font-size:12px;color:#C7C7C7">Пример акции · условия уточняются</span></span>
+</div>
+</aside>
+</div>
+</div>
+
+</div>
+
+<!-- ============================================================
+  Демо-логика экрана. Разметка выше уже отрисована; ниже — тот же
+  экран как шаблон + класс с состоянием, чтобы работали клики,
+  слайдер, калькулятор. Переносите логику в свой фреймворк.
+============================================================= -->
+<template id="tpl-WebHeader">
+<header style="background:{{bg}};color:{{tx}};border-bottom:1px solid {{bd}};font-family:Inter,system-ui,sans-serif">
+<div style="max-width:1360px;margin:0 auto;padding:16px 40px;display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+<a href="web-home.html" class="hl" aria-label="TDN, на главную" style="display:flex;align-items:center;gap:12px;color:{{tx}}">
+<svg width="28" height="28" viewBox="0 0 64 64" fill="none" stroke="{{tx}}" aria-hidden="true"><circle cx="32" cy="32" r="28" stroke-width="3"></circle><circle cx="32" cy="32" r="16" stroke-width="4.4"></circle><circle cx="32" cy="32" r="6" fill="{{gold}}" stroke="none"></circle></svg>
+<svg width="70" height="21" viewBox="-2 -4 164 48" fill="none" stroke="{{tx}}" stroke-width="4.4" aria-hidden="true"><path d="M0 0H44M22 0V41.6"></path><path d="M58 0H82A20 20 0 0 1 82 40H58Z"></path><path d="M118 -1.6V41.6M158 -1.6V41.6M118 0L158 40"></path></svg>
+</a>
+<nav aria-label="Основная навигация" style="display:flex;gap:24px;font-size:14px;padding-left:12px">
+<a href="web-catalog.html" class="hl" style="color:{{tx}}">Каталог</a><a href="#" class="hl" style="color:{{tx}}">Решения</a><a href="app-calc.html" class="hl" style="color:{{tx}}">Калькулятор</a><a href="web-support.html" class="hl" style="color:{{tx}}">Сервис</a>
+</nav>
+<label style="flex:1 1 260px;position:relative;display:flex">
+<span style="position:absolute;left:-9999px">Поиск по каталогу</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{mu}}" stroke-width="1.8" aria-hidden="true" style="position:absolute;left:14px;top:14px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input type="search" placeholder="Артикул, модель, параметр" style="flex:1;height:44px;padding:0 14px 0 40px;border:1px solid {{ib}};background:{{inBg}};color:{{tx}};font-size:14px;font-family:inherit">
+</label>
+<a href="web-support.html" class="hl" style="height:44px;padding:0 14px;border:1px solid {{goldBd}};background:{{goldBg}};color:{{goldTx}};display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:0.05em;font-family:'JetBrains Mono',ui-monospace,monospace"><span class="ping" aria-hidden="true" style="width:8px;height:8px;border-radius:999px;background:#2E9E5B"></span>ИНЖЕНЕР</a>
+<sc-if value="{{isB2b}}" hint-placeholder-val="{{ true }}">
+<a href="web-cabinet-orders.html" class="hl" style="height:44px;padding:0 14px 0 6px;border:1px solid {{ib}};display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.2;color:{{tx}}"><span aria-hidden="true" style="width:32px;height:32px;background:{{tx}};color:{{bg}};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">ВК</span><span style="display:flex;flex-direction:column"><span style="font-weight:600">ТОО «Ваша компания»</span><span style="color:{{mu}};font-size:12px">Закупщик</span></span></a>
+</sc-if>
+<sc-if value="{{isB2c}}" hint-placeholder-val="{{ false }}">
+<a href="#" class="hl" style="height:44px;padding:0 14px;border:1px solid {{ib}};display:flex;align-items:center;gap:8px;font-size:13px;color:{{tx}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Мои заказы</a>
+</sc-if>
+<a href="web-checkout-business.html" class="hl" aria-label="Корзина, 3 позиции" style="height:44px;padding:0 16px;background:{{tx}};color:{{bg}};display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"></path><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle></svg>3</a>
+</div>
+</header>
+</template>
+<template id="tpl-CheckoutB2C">
+<div style="background:#F4F4F4;color:#111111;font-family:Inter,system-ui,sans-serif;min-width:0">
+<dc-import name="WebHeader" theme="light" account="b2c" hint-size="100%,77px"></dc-import>
+
+<div style="max-width:1360px;margin:0 auto;padding:36px 40px 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+<h1 style="margin:0;font-family:Unbounded,sans-serif;font-size:44px">Оформление</h1>
+<span class="m" style="padding:7px 12px;background:#111111;color:#FFFFFF;font-size:12px;letter-spacing:0.06em">ЧАСТНЫЙ КЛИЕНТ · РОЗНИЧНЫЕ ЦЕНЫ С НДС</span>
+</div>
+
+<div style="max-width:1360px;margin:0 auto;padding:28px 40px 80px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+<main style="flex:999 1 620px;min-width:0;display:flex;flex-direction:column;gap:20px">
+
+<section style="background:#FFFFFF;border:1px solid #E3E3E3;padding:24px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:baseline;gap:14px"><span class="m" style="font-size:12px;color:#555555">01</span><h2 style="margin:0;font-family:Unbounded,sans-serif;font-size:18px">Получатель</h2></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+<label style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:#555555">Имя<input value="Ваше имя" style="height:50px;padding:0 14px;border:1px solid #DADADA;background:#F4F4F4;color:#111111;font-size:15px;min-width:0"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:#555555">Телефон<input value="+7 701 000 00 00" style="height:50px;padding:0 14px;border:1px solid #DADADA;background:#F4F4F4;color:#111111;font-size:15px;min-width:0"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:#555555">Email для чека<input value="name@mail.kz" style="height:50px;padding:0 14px;border:1px solid #DADADA;background:#F4F4F4;color:#111111;font-size:15px;min-width:0"></label>
+</div>
+</section>
+
+<section style="background:#FFFFFF;border:1px solid #E3E3E3;padding:24px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:baseline;gap:14px"><span class="m" style="font-size:12px;color:#555555">02</span><h2 style="margin:0;font-family:Unbounded,sans-serif;font-size:18px">Получение</h2></div>
+<div role="radiogroup" aria-label="Способ получения" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+<sc-for list="{{ship}}" as="s" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{s.on}}" onClick="{{s.pick}}" class="opt" style="text-transform:none;letter-spacing:0;text-align:left;padding:16px;border:1.5px solid {{s.bd}};background:{{s.bg}};color:#111111;cursor:pointer;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:14px;font-weight:600">{{s.title}}</span>
+<span style="font-size:13px;color:#555555">{{s.text}}</span>
+<span class="m" style="font-size:12px;letter-spacing:0.05em;color:#111111">{{s.price}}</span>
+</button>
+</sc-for>
+</div>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:#555555">Адрес<input value="Алматы, [улица], [дом], кв. [№]" style="height:50px;padding:0 14px;border:1px solid #DADADA;background:#F4F4F4;color:#111111;font-size:15px"></label>
+</section>
+
+<section style="background:#FFFFFF;border:1px solid #E3E3E3;padding:24px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:baseline;gap:14px"><span class="m" style="font-size:12px;color:#555555">03</span><h2 style="margin:0;font-family:Unbounded,sans-serif;font-size:18px">Оплата</h2></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<div style="padding:18px;border:1.5px solid #111111;display:flex;gap:14px;align-items:center">
+<svg width="34" height="24" viewBox="0 0 34 24" fill="none" stroke="#111111" stroke-width="1.6" aria-hidden="true"><rect x="1" y="1" width="32" height="22"></rect><path d="M1 7h32M5 17h8"></path></svg>
+<span style="display:flex;flex-direction:column;gap:3px"><span style="font-size:14px;font-weight:600">Картой онлайн</span><span style="font-size:13px;color:#555555">Статус — по подтверждению банка</span></span>
+</div>
+<div style="padding:18px;border:1.5px solid #E3E3E3;display:flex;gap:14px;align-items:center">
+<svg width="34" height="24" viewBox="0 0 34 24" fill="none" stroke="#555555" stroke-width="1.6" aria-hidden="true"><rect x="1" y="1" width="32" height="22"></rect><path d="M9 12h16M17 6v12"></path></svg>
+<span style="display:flex;flex-direction:column;gap:3px"><span style="font-size:14px;font-weight:600">При самовывозе</span><span style="font-size:13px;color:#555555">Картой или наличными на складе</span></span>
+</div>
+</div>
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#555555;line-height:1.45"><input type="checkbox" checked="" style="width:18px;height:18px;accent-color:#111111;margin:1px 0 0"><span>Принимаю <a href="#">публичную оферту</a> и <a href="#">условия возврата</a></span></label>
+</section>
+</main>
+
+<aside style="flex:1 1 340px;max-width:420px;display:flex;flex-direction:column;gap:16px">
+<div style="background:#FFFFFF;border:1px solid #111111;padding:24px;display:flex;flex-direction:column;gap:16px">
+<div class="m" style="font-size:12px;letter-spacing:0.06em;color:#555555">ВАШ ЗАКАЗ</div>
+<sc-for list="{{items}}" as="it" hint-placeholder-count="2">
+<div style="display:flex;gap:12px;align-items:center">
+<img src="{{it.img}}" alt="" style="width:56px;height:56px;object-fit:cover;display:block">
+<span style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font-size:14px;font-weight:500">{{it.name}}</span><span class="m" style="font-size:12px;color:#555555">{{it.qty}}</span></span>
+<span class="m" style="font-size:13px">{{it.sum}}</span>
+</div>
+</sc-for>
+<div style="display:flex;gap:8px"><label style="flex:1;display:flex"><span style="position:absolute;left:-9999px">Промокод</span><input placeholder="Промокод" style="flex:1;height:44px;padding:0 12px;border:1px solid #DADADA;background:#F4F4F4;font-size:14px;min-width:0"></label><button style="height:44px;padding:0 14px;border:1px solid #111111;background:#FFFFFF;color:#111111;font-size:12px;cursor:pointer">Применить</button></div>
+<div style="height:1px;background:#E3E3E3"></div>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:14px">
+<div style="display:flex;justify-content:space-between"><span style="color:#555555">Товары</span><span class="m">22 100 ₸</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#555555">{{shipLabel}}</span><span class="m">{{shipPrice}}</span></div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="m" style="font-size:12px;letter-spacing:0.06em;color:#555555">К ОПЛАТЕ · С НДС</span><span style="font-family:Unbounded,sans-serif;font-size:28px">{{total}}</span></div>
+<button style="height:58px;border:0;background:#111111;color:#FFFFFF;font-size:14px;font-weight:700;cursor:pointer">Оплатить {{total}}</button>
+<div style="font-size:12px;color:#555555;line-height:1.5">Чек придёт на email. Заказ появится в «Моих заказах» сразу после оплаты.</div>
+</div>
+<div style="display:flex;gap:14px;align-items:center;padding:16px;background:#111111;color:#FFFFFF;border:1px solid #5C4A22">
+<svg class="bob" width="52" height="58" viewBox="0 0 190 210" aria-hidden="true"><defs><linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C6A2F"></stop><stop offset="0.45" stop-color="#F0DCA6"></stop><stop offset="1" stop-color="#B8893E"></stop></linearGradient></defs><rect x="28" y="92" width="134" height="106" fill="#F4F4F4"></rect><rect x="20" y="72" width="150" height="30" fill="#F4F4F4"></rect><rect x="84" y="72" width="22" height="126" fill="url(#cg1)"></rect><path d="M95 72C78 44 50 40 50 58c0 12 24 14 45 14zM95 72c17-28 45-32 45-14 0 12-24 14-45 14z" fill="none" stroke="url(#cg1)" stroke-width="10"></path></svg>
+<span style="display:flex;flex-direction:column;gap:3px"><span style="font-size:14px;font-weight:600;color:#F0DCA6">Подарок к первому заказу</span><span style="font-size:12px;color:#C7C7C7">Пример акции · условия уточняются</span></span>
+</div>
+</aside>
+</div>
+</div>
+</template>
+<script src="../js/tdn-runtime.js"></script>
+<script>
+TDN.define('WebHeader', (function () {
+  var DCLogic = TDN.Component;
+  class Component extends DCLogic {
+  renderVals() {
+    var light = (this.props.theme ?? 'dark') === 'light';
+    var acc = this.props.account ?? 'b2b';
+    var T = light
+      ? { bg: '#FFFFFF', tx: '#111111', mu: '#555555', bd: '#E3E3E3', ib: '#DADADA', inBg: '#F4F4F4', gold: '#8A6420', goldBd: '#C9A45C', goldBg: '#F7EFDD', goldTx: '#6B4E18' }
+      : { bg: '#050505', tx: '#FFFFFF', mu: '#A3A3A3', bd: '#1C1C1C', ib: '#2E2E2E', inBg: '#0E0E0E', gold: '#D4AF6A', goldBd: '#5C4A22', goldBg: '#16120A', goldTx: '#F0DCA6' };
+    return Object.assign({}, T, { isB2b: acc === 'b2b', isB2c: acc === 'b2c' });
+  }
+}
+  return Component;
+})());
+TDN.define('CheckoutB2C', (function () {
+  var DCLogic = TDN.Component;
+  class Component extends DCLogic {
+  renderVals() {
+    var sel = (this.state && this.state.ship) ?? 0;
+    var opts = [
+      { title: 'Курьер по Алматы', text: 'Завтра, интервал на выбор', price: '1 500 ₸', cost: 1500, label: 'Курьер' },
+      { title: 'Самовывоз', text: 'Склад TDN, Алматы', price: 'БЕСПЛАТНО', cost: 0, label: 'Самовывоз' },
+      { title: 'По Казахстану', text: 'Служба доставки, 2–5 дней', price: 'ПО ТАРИФУ', cost: null, label: 'Доставка' }
+    ];
+    var ship = opts.map((o, i) => Object.assign({}, o, {
+      on: i === sel, pick: () => this.setState({ ship: i }),
+      bd: i === sel ? '#111111' : '#E3E3E3', bg: i === sel ? '#F4F4F4' : '#FFFFFF'
+    }));
+    var o = opts[sel];
+    var f = (x) => x.toLocaleString('ru-RU') + ' ₸';
+    var total = o.cost === null ? f(22100) + ' + доставка' : f(22100 + o.cost);
+    return {
+      ship: ship, shipLabel: o.label, shipPrice: o.cost === null ? 'по тарифу' : (o.cost ? f(o.cost) : '0 ₸'), total: total,
+      items: [
+        { img: '../img/ont2.jpg', name: 'ONT GPON 4GE + Wi-Fi', qty: '1 шт.', sum: '18 900 ₸' },
+        { img: '../img/cable.jpg', name: 'Патч-корд SC/UPC, 3 м', qty: '2 шт.', sum: '3 200 ₸' }
+      ]
+    };
+  }
+}
+  return Component;
+})());
+TDN.mount('#screen', 'CheckoutB2C', {});
+</script>
+</body>
+</html>

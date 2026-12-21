@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A0C0F">
+<title>TDN · ЦУП — инженерный пульт закупки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Tektur:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0C0F;--panel:rgba(12,16,22,.8);--panel2:#0C1117;
+  --line:rgba(130,200,255,.13);--line2:rgba(130,200,255,.26);--corner:rgba(170,228,255,.75);
+  --cyan:#4FD8FF;--cyan-d:rgba(79,216,255,.13);--yellow:#FFC940;--red:#FF4D4D;--green:#3BE38A;
+  --white:#E9EEF3;--muted:#7D8A98;--dim:#3A4552;
+  --c-white:#F2F4F6;--c-red:#FF3B30;--c-yellow:#FFC400;--c-blue:#2F9BFF;--c-active:#9AA6B2;
+  --f-head:"Tektur",system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,monospace;--f-text:"Inter",system-ui,sans-serif;
+  --pad:clamp(16px,3vw,40px);
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;color:var(--white);font:15px/1.5 var(--f-text);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background:
+    radial-gradient(circle at 1px 1px,rgba(130,200,255,.085) 1px,transparent 1.4px) 0 0/22px 22px,
+    radial-gradient(ellipse 70% 50% at 75% -5%,rgba(79,216,255,.09),transparent 60%),
+    var(--bg)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:120;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
+@media (pointer:fine){body{cursor:crosshair}}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:1px solid var(--cyan);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-head);font-weight:600;text-transform:uppercase;letter-spacing:.01em;margin:0;line-height:.98}
+h1{font-size:clamp(34px,3.9vw,60px)}
+h1 span{display:block}
+h2{font-size:clamp(28px,3.6vw,54px)}
+h3{font-size:18px;letter-spacing:.03em}
+.mono{font-family:var(--f-mono)}
+.tag{font:500 11px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tag b{color:var(--cyan);font-weight:500}
+.cyan{color:var(--cyan)}.yel{color:var(--yellow)}.red{color:var(--red)}.grn{color:var(--green)}
+.led{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);flex:none;animation:blink 2.4s infinite}
+.led.y{background:var(--yellow);box-shadow:0 0 8px var(--yellow)}
+.led.r{background:var(--red);box-shadow:0 0 8px var(--red)}
+@keyframes blink{50%{opacity:.35}}
+.cm{display:inline-block;width:8px;height:8px;background:var(--c);box-shadow:0 0 8px var(--c);flex:none}
+
+/* panels with corner brackets */
+.panel{position:relative;background:var(--panel);border:1px solid var(--line)}
+.panel::before{content:"";position:absolute;inset:-1px;pointer-events:none;z-index:2;
+  background:
+    linear-gradient(var(--corner),var(--corner)) top left/12px 1px,linear-gradient(var(--corner),var(--corner)) top left/1px 12px,
+    linear-gradient(var(--corner),var(--corner)) top right/12px 1px,linear-gradient(var(--corner),var(--corner)) top right/1px 12px,
+    linear-gradient(var(--corner),var(--corner)) bottom left/12px 1px,linear-gradient(var(--corner),var(--corner)) bottom left/1px 12px,
+    linear-gradient(var(--corner),var(--corner)) bottom right/12px 1px,linear-gradient(var(--corner),var(--corner)) bottom right/1px 12px;
+  background-repeat:no-repeat}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);
+  font:500 11px/1.3 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ph b{color:var(--white);font-weight:500}
+.ph .r{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.flick{animation:flick .7s steps(1) both}
+@keyframes flick{0%{opacity:0}12%{opacity:1}22%{opacity:.15}34%{opacity:1}48%{opacity:.4}60%,100%{opacity:1}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 18px;border:1px solid var(--line2);background:transparent;
+  font:500 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;transition:background .2s,border-color .2s,color .2s}
+.btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn.pri{background:var(--cyan);border-color:var(--cyan);color:#041016;box-shadow:0 0 24px rgba(79,216,255,.35)}
+.btn.pri:hover{background:#8BE6FF;color:#041016}
+kbd{font:500 10px var(--f-mono);padding:2px 5px;border:1px solid var(--line2);color:var(--muted)}
+
+/* boot */
+#boot{position:fixed;inset:0;z-index:200;background:#06080A;display:flex;align-items:center;justify-content:center;
+  font:13px/1.8 var(--f-mono);color:var(--muted);transition:opacity .45s;animation:bootfail 0s 7s forwards}
+#boot.gone{opacity:0;pointer-events:none}
+@keyframes bootfail{to{opacity:0;visibility:hidden}}
+#boot .term{width:min(620px,88vw)}
+#boot .logo-b{font:800 44px var(--f-head);color:var(--white);letter-spacing:.06em;margin-bottom:18px}
+#boot .logo-b small{font:500 11px var(--f-mono);color:var(--cyan);letter-spacing:.2em;margin-left:12px;vertical-align:middle}
+#boot .ln{white-space:pre;overflow:hidden;text-overflow:ellipsis}
+#boot .ln .ok{color:var(--green)}
+#boot .ln.ready{color:var(--cyan)}
+#boot .bar{height:2px;background:var(--dim);margin:18px 0 10px}
+#boot .bar i{display:block;height:100%;width:0;background:var(--cyan);box-shadow:0 0 12px var(--cyan);transition:width .25s}
+#boot .skip{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+html.booting{overflow:hidden}
+
+/* crosshair */
+.xh{position:fixed;pointer-events:none;z-index:110;background:rgba(79,216,255,.16);display:none}
+#xh-x{left:0;right:0;height:1px;top:0}
+#xh-y{top:0;bottom:0;width:1px;left:0}
+#coords{position:fixed;left:14px;bottom:12px;z-index:111;font:500 10px var(--f-mono);letter-spacing:.12em;color:var(--muted);pointer-events:none;display:none}
+.has-xh .xh,.has-xh #coords{display:block}
+
+/* header */
+.bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:22px;height:56px;padding:0 var(--pad);
+  background:rgba(9,11,14,.84);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:9px;color:var(--white)}
+.logo b{font:800 22px var(--f-head);letter-spacing:.06em}
+.logo small{font:500 10px var(--f-mono);letter-spacing:.2em;color:var(--cyan);border:1px solid rgba(79,216,255,.4);padding:1px 5px}
+.nav{display:flex;gap:4px}
+.nav a{font:500 11.5px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:6px 10px;transition:color .2s}
+.nav a:hover{color:var(--white)}
+.nav a.on{color:var(--cyan)}
+.sys{margin-left:auto;display:flex;align-items:center;gap:14px}
+.pill{display:flex;align-items:center;gap:8px;font:500 11px var(--f-mono);color:var(--muted);letter-spacing:.04em;white-space:nowrap}
+.clock{font-size:12px;color:var(--white);letter-spacing:.08em;min-width:64px}
+.btn-k{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;background:transparent;border:1px solid var(--line2);
+  font:500 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.btn-k:hover{border-color:var(--cyan);color:var(--white)}
+.cart-w{position:relative}
+.cart{position:relative;display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;background:var(--cyan-d);border:1px solid rgba(79,216,255,.45);
+  font:500 12px var(--f-mono);color:var(--white)}
+.cart b{color:var(--cyan)}
+.cart .ring{position:absolute;inset:-1px;border:1px solid var(--cyan);opacity:0;pointer-events:none}
+.cart.ping .ring{animation:ping .8s ease-out}
+@keyframes ping{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.35,1.8)}}
+.cart-dd{position:absolute;right:0;top:44px;width:340px;max-width:92vw;padding:0;z-index:70}
+.cart-dd ul{list-style:none;margin:0;padding:6px 0;max-height:300px;overflow:auto}
+.cart-dd li{display:flex;justify-content:space-between;gap:10px;padding:8px 14px;font-size:13px;border-bottom:1px dashed var(--line)}
+.cart-dd li span:last-child{font-family:var(--f-mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.cart-dd .tot{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;font-family:var(--f-mono)}
+.cart-dd .empty{padding:18px 14px;color:var(--muted);font:12px var(--f-mono)}
+
+/* sections */
+.sec{padding:clamp(70px,9vw,130px) var(--pad) 0;max-width:1520px;margin:0 auto}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:26px;flex-wrap:wrap}
+.sec-h p{max-width:460px;color:var(--muted);margin:0}
+.sec-h .tag{margin-bottom:14px}
+
+/* hero calculator */
+#calc{padding-top:24px}
+.calc-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.calc-grid{display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:16px;align-items:stretch}
+.calc-grid>*,.two>*,.app>*,.bento>*{min-width:0}
+.lead{color:#B5C0CB;margin:16px 0 20px;max-width:400px}
+.ctrl .field{padding:11px 14px;border-bottom:1px solid var(--line)}
+.ctrl .field:last-of-type{border-bottom:0}
+.lbl{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lbl .n{font:500 12px var(--f-mono);letter-spacing:.06em}
+.lbl .n i{font-style:normal;color:var(--cyan);margin-right:6px}
+.lbl .h{display:block;font:400 10.5px var(--f-mono);color:var(--dim);letter-spacing:.04em;margin-top:2px}
+.lbl input[type=number]{width:96px;background:rgba(0,0,0,.3);border:1px solid var(--line2);color:var(--white);font:500 15px var(--f-mono);padding:4px 8px;text-align:right}
+.lbl input[type=number]:focus{border-color:var(--cyan);outline:none;box-shadow:0 0 0 3px var(--cyan-d)}
+.err{display:none;color:var(--red);font:500 10.5px var(--f-mono);margin-top:6px}
+.field.bad .err{display:block}
+.field.bad input[type=number]{border-color:var(--red)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:18px;background:transparent;margin:8px 0 0;--v:50%}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--cyan) var(--v),var(--dim) var(--v))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;margin-top:-5px;background:var(--bg);border:2px solid var(--cyan);transform:rotate(45deg);box-shadow:0 0 10px var(--cyan)}
+input[type=range]::-moz-range-track{height:2px;background:var(--dim)}
+input[type=range]::-moz-range-progress{height:2px;background:var(--cyan)}
+input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:0;background:var(--bg);border:2px solid var(--cyan);transform:rotate(45deg)}
+.seg{display:flex;border:1px solid var(--line2);margin-top:8px}
+.seg button{flex:1;background:none;border:0;border-right:1px solid var(--line);color:var(--muted);font:500 12px var(--f-mono);padding:7px 0;transition:background .2s,color .2s}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--cyan-d);color:var(--cyan);box-shadow:inset 0 -2px var(--cyan)}
+.ctrl-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
+.ctrl-foot button{background:none;border:0;color:var(--muted);font:500 10.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;padding:0}
+.ctrl-foot button:hover{color:var(--cyan)}
+.warn{display:none;border:1px solid rgba(255,201,64,.4);background:rgba(255,201,64,.07);color:var(--yellow);font:500 11.5px var(--f-mono);padding:9px 12px;margin:10px 14px}
+.warn.on{display:block}
+.topo{display:flex;flex-direction:column;min-height:560px}
+.legend{display:flex;gap:14px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:6px;letter-spacing:.06em}
+.legend i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c)}
+.legend i.o{background:transparent;border:1px solid var(--dim);box-shadow:none}
+.topo-wrap{position:relative;flex:1;min-height:340px}
+.topo-wrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#topo-info{position:absolute;left:14px;bottom:10px;font:500 10.5px var(--f-mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+#topo-empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font:500 13px var(--f-mono);color:var(--yellow);letter-spacing:.12em}
+#topo-empty.on{display:flex}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr) 1.7fr;border-top:1px solid var(--line)}
+.kpi{padding:14px 14px 12px;border-right:1px solid var(--line);min-width:0}
+.kpi:last-child{border-right:0}
+.kpi .l{font:500 10px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.kpi .v{font:600 clamp(24px,2.5vw,38px)/1.15 var(--f-head);margin:4px 0 2px;white-space:nowrap}
+.kpi .v small{font-size:.45em;color:var(--muted);margin-left:3px}
+.kpi .f{font:400 10px var(--f-mono);color:var(--dim)}
+.kpi.hl .v{color:var(--cyan);text-shadow:0 0 18px rgba(79,216,255,.45)}
+
+/* BOM */
+.bom{margin-top:16px}
+.tbl-w{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:780px}
+th{font:500 10px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}
+td{padding:11px 14px;border-bottom:1px dashed var(--line);vertical-align:middle}
+td.num,th.num{text-align:right;font-family:var(--f-mono);white-space:nowrap}
+td .sku{font:500 11.5px var(--f-mono);color:var(--muted)}
+td .t{display:inline-flex;align-items:center;gap:7px;font:500 10.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+tr.total td{border-bottom:0;font:600 15px var(--f-mono)}
+tr.total td.num{font:600 22px var(--f-head);color:var(--cyan)}
+.bom-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:14px}
+.bom-foot .note{font:500 11px var(--f-mono);color:var(--yellow);letter-spacing:.06em;display:flex;gap:8px;align-items:center}
+.bom-foot .acts{display:flex;gap:10px;flex-wrap:wrap}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(180px,auto);gap:12px}
+.bento>.panel{display:flex;flex-direction:column;min-width:0}
+.b-map{grid-column:span 2;grid-row:span 2}
+.b-stock,.b-log{grid-row:span 2}
+.b-pipe{grid-column:span 4}
+.b-chart{grid-column:span 3}
+.map-wrap{position:relative;flex:1;min-height:330px}
+.map-wrap canvas{position:absolute;inset:0;width:100%;height:100%}
+.stock{list-style:none;margin:0;padding:8px 14px 14px;display:flex;flex-direction:column;gap:12px;flex:1;justify-content:space-around}
+.stock .row{display:flex;justify-content:space-between;font:500 11.5px var(--f-mono);margin-bottom:5px}
+.stock .row span:last-child{color:var(--muted)}
+.stock .trk{height:6px;background:repeating-linear-gradient(90deg,rgba(130,200,255,.08) 0 3px,transparent 3px 5px)}
+.stock .fill{height:100%;background:repeating-linear-gradient(90deg,var(--c,var(--cyan)) 0 3px,transparent 3px 5px);transition:width 1.2s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 10px var(--c,var(--cyan))}
+.log{flex:1;overflow:hidden;padding:8px 14px 12px;font:400 11.5px/1.75 var(--f-mono);color:#9FB0C0;display:flex;flex-direction:column;justify-content:flex-start}
+.log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:logIn .4s ease-out}
+.log time{color:var(--dim);margin-right:8px}
+.log b{display:inline-block;min-width:44px;font-weight:500}
+@keyframes logIn{from{opacity:0;transform:translateX(-8px);background:rgba(79,216,255,.12)}to{opacity:1;transform:none}}
+.pipe-w{padding:18px 14px 22px}
+.order{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline;font:500 12px var(--f-mono);margin-bottom:22px;color:var(--muted)}
+.order b{color:var(--white);font:600 18px var(--f-head);letter-spacing:.04em}
+.pipe{position:relative;display:grid;grid-template-columns:repeat(6,1fr)}
+.pipe .ln{position:absolute;top:8px;left:calc(100%/12);right:calc(100%/12);height:1px;background:var(--dim)}
+.pipe .ln i{position:absolute;left:0;top:-1px;height:3px;width:0;background:var(--cyan);box-shadow:0 0 12px var(--cyan);transition:width .9s cubic-bezier(.6,0,.2,1)}
+.st{position:relative;text-align:center;font:500 11px var(--f-mono);color:var(--dim);letter-spacing:.04em;padding:0 4px;transition:color .4s}
+.st b{display:block;width:17px;height:17px;margin:0 auto 10px;border:1px solid var(--dim);background:var(--bg);transform:rotate(45deg);transition:all .4s}
+.st.done{color:var(--muted)}
+.st.done b{border-color:var(--cyan);background:rgba(79,216,255,.35)}
+.st.act{color:var(--white)}
+.st.act b{border-color:var(--cyan);background:var(--cyan);box-shadow:0 0 16px var(--cyan)}
+.chart-w{position:relative;flex:1;padding:8px 14px 12px;min-height:200px}
+.chart-w svg{width:100%;height:100%;min-height:190px;display:block}
+.chart-w .lnp{fill:none;stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2s cubic-bezier(.3,0,.2,1)}
+.chart-w.on .lnp{stroke-dashoffset:0}
+.kpi-list{display:flex;flex-direction:column;justify-content:space-around;flex:1;padding:6px 14px 14px}
+.kpi-list div{border-bottom:1px dashed var(--line);padding:8px 0}
+.kpi-list div:last-child{border-bottom:0}
+.kpi-list span{display:block;font:500 10px var(--f-mono);color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.kpi-list b{font:600 28px var(--f-head)}
+.kpi-list b small{font-size:13px;color:var(--muted);margin-left:4px}
+
+/* catalog */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{display:flex;align-items:center;gap:8px;height:36px;padding:0 14px;background:transparent;border:1px solid var(--line);
+  font:500 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);transition:all .2s}
+.tabs button:hover{color:var(--white);border-color:var(--line2)}
+.tabs button.on{color:var(--white);border-color:var(--cyan);background:var(--cyan-d)}
+.tabs button em{font-style:normal;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{position:relative;overflow:hidden;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);transition:border-color .25s}
+.card.in{animation:cardIn .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px)}}
+.card:hover{border-color:var(--line2)}
+.card.hit{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan),0 0 30px rgba(79,216,255,.25)}
+.card::after{content:"";position:absolute;left:0;right:0;top:-50px;height:50px;pointer-events:none;opacity:0;z-index:3;
+  background:linear-gradient(180deg,transparent,rgba(79,216,255,.16));border-bottom:1px solid rgba(79,216,255,.7)}
+.card:hover::after{opacity:1;animation:scan 1.3s linear infinite}
+@keyframes scan{from{top:-50px}to{top:100%}}
+.card .img{position:relative;aspect-ratio:5/4;overflow:hidden;background:#000}
+.card .img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1);filter:saturate(1.05) contrast(1.05)}
+.card:hover .img img{transform:scale(1.06)}
+.card .img .ix{position:absolute;left:10px;top:9px;font:500 10px var(--f-mono);color:rgba(233,238,243,.55);letter-spacing:.1em}
+.card .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .mk{display:flex;justify-content:space-between;align-items:center;gap:8px;font:500 10px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.card .mk span{display:flex;align-items:center;gap:7px}
+.card .nm{font-weight:600;font-size:15px;line-height:1.3}
+.card .sp{font:400 11px var(--f-mono);color:var(--muted)}
+.card .ft{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:auto;padding-top:8px}
+.card .pr{font:600 21px var(--f-head)}
+.card .pr small{font:500 10px var(--f-mono);color:var(--muted);margin-left:4px}
+.card .av{display:flex;align-items:center;gap:7px;font:500 10.5px var(--f-mono);color:var(--muted);margin-top:3px}
+.add{width:42px;height:42px;flex:none;display:grid;place-items:center;background:transparent;border:1px solid var(--cyan);color:var(--cyan);font:400 22px/1 var(--f-mono);transition:all .2s}
+.add:hover{background:var(--cyan);color:#041016}
+.add.ok{border-color:var(--green);color:var(--green);font-size:17px}
+.qty{position:absolute;left:0;right:0;bottom:0;z-index:4;background:var(--panel2);border-top:1px solid var(--cyan);padding:12px 14px 14px;
+  transform:translateY(102%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.card.open .qty{transform:none}
+.qty .q-top{display:flex;justify-content:space-between;font:500 10px var(--f-mono);color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.stepper{display:flex;align-items:center;border:1px solid var(--line2)}
+.stepper button{width:40px;height:38px;background:none;border:0;font:500 18px var(--f-mono);color:var(--white)}
+.stepper button:disabled{color:var(--dim);cursor:not-allowed}
+.stepper output{flex:1;text-align:center;font:600 16px var(--f-mono)}
+.qty .sum{display:flex;justify-content:space-between;align-items:center;margin:10px 0;font:500 12px var(--f-mono);color:var(--muted)}
+.qty .sum b{font:600 18px var(--f-head);color:var(--white)}
+.qty .q-acts{display:flex;gap:8px}
+.qty .q-acts .btn{flex:1;justify-content:center;height:36px;padding:0 8px;font-size:11px}
+
+/* engineer */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:stretch}
+.feat{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--line)}
+.feat li{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);color:#B5C0CB}
+.feat li b{font:500 11px var(--f-mono);color:var(--cyan);letter-spacing:.1em;min-width:72px;padding-top:2px}
+.chat{display:flex;flex-direction:column;min-height:470px}
+.msgs{flex:1;display:flex;flex-direction:column;gap:12px;padding:16px 14px;overflow:auto;max-height:520px}
+.msg{max-width:86%;padding:10px 13px;border:1px solid var(--line);background:rgba(255,255,255,.02);font-size:14px;animation:logIn .4s ease-out}
+.msg .who{display:block;font:500 10px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.msg.me{margin-left:auto;border-color:rgba(79,216,255,.35);background:var(--cyan-d)}
+.msg.eng .who{color:var(--cyan)}
+.typing{display:inline-flex;gap:4px}
+.typing i{width:5px;height:5px;background:var(--cyan);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+.chat form{display:flex;border-top:1px solid var(--line)}
+.chat input{flex:1;min-width:0;background:transparent;border:0;padding:14px;color:var(--white);font-size:14px}
+.chat input:focus{outline:none;background:rgba(79,216,255,.04)}
+.chat form button{border:0;border-left:1px solid var(--line);background:transparent;color:var(--cyan);padding:0 18px;font:500 11px var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
+
+/* app */
+.app{display:grid;grid-template-columns:auto 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.phone{width:300px;height:620px;border:1px solid var(--line2);border-radius:44px;padding:12px;background:#07090C;position:relative;
+  box-shadow:0 0 0 6px #0D1116,0 40px 80px rgba(0,0,0,.6),0 0 60px rgba(79,216,255,.08)}
+.phone .scr{height:100%;border-radius:34px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;border:1px solid var(--line);
+  background-image:radial-gradient(circle at 1px 1px,rgba(130,200,255,.08) 1px,transparent 1.4px);background-size:16px 16px}
+.phone .notch{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:90px;height:24px;background:#000;border-radius:14px;z-index:2}
+.scr .top{padding:48px 16px 10px;display:flex;justify-content:space-between;align-items:center}
+.scr .top b{font:800 18px var(--f-head);letter-spacing:.06em}
+.scr .srch{margin:0 16px;border:1px solid var(--line2);padding:9px 10px;font:500 11px var(--f-mono);color:var(--muted)}
+.scr .prj{margin:14px 16px 0;border:1px solid rgba(79,216,255,.35);background:var(--cyan-d);padding:12px}
+.scr .prj .t1{font:500 9.5px var(--f-mono);letter-spacing:.12em;color:var(--cyan);text-transform:uppercase}
+.scr .prj .t2{font:600 16px var(--f-head);margin:4px 0 8px;text-transform:uppercase}
+.scr .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.scr .mini div{border:1px solid var(--line);padding:6px;font:500 8.5px var(--f-mono);color:var(--muted);text-transform:uppercase}
+.scr .mini b{display:block;font:600 15px var(--f-head);color:var(--white)}
+.scr .trk{margin:12px 16px 0;padding:10px 12px;border:1px solid var(--line)}
+.scr .trk .row{display:flex;justify-content:space-between;font:500 10px var(--f-mono);color:var(--muted);margin-bottom:8px}
+.scr .bar2{height:3px;background:var(--dim)}
+.scr .bar2 i{display:block;height:100%;width:66%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:grow 3s ease-in-out infinite alternate}
+@keyframes grow{from{width:40%}to{width:83%}}
+.scr .ntf{margin:12px 16px 0;padding:10px 12px;border-left:2px solid var(--yellow);background:rgba(255,201,64,.06);font-size:11.5px;color:#C9D2DB}
+.scr .ntf b{display:block;font:500 9px var(--f-mono);color:var(--yellow);letter-spacing:.12em;text-transform:uppercase}
+.scr .tb{margin-top:auto;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);padding:10px 4px 22px}
+.scr .tb span{text-align:center;font:500 8.5px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.scr .tb span.on{color:var(--cyan)}
+.scr .tb span::before{content:"";display:block;width:16px;height:16px;margin:0 auto 4px;border:1px solid currentColor;transform:rotate(45deg) scale(.7)}
+.stores{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+
+/* footer */
+footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);padding:40px var(--pad) 26px;position:relative;overflow:hidden}
+.big{font:800 clamp(30px,7.4vw,150px)/.9 var(--f-head);letter-spacing:.01em;color:transparent;-webkit-text-stroke:1px rgba(130,200,255,.35);white-space:nowrap;margin:0 0 30px}
+.big span{color:var(--white);-webkit-text-stroke:0}
+.f-grid{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:24px;font-size:13.5px;color:var(--muted)}
+.f-grid h4{font:500 10.5px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--white);margin:0 0 10px}
+.f-grid a{display:block;padding:3px 0}
+.f-grid a:hover{color:var(--cyan)}
+.sysinfo{font:400 11.5px/1.9 var(--f-mono)}
+.f-bot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font:500 10.5px var(--f-mono);letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+
+/* palette */
+#pal{position:fixed;inset:0;z-index:150;display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px;background:rgba(4,6,8,.72);backdrop-filter:blur(5px)}
+#pal.open{display:flex}
+.pal-box{width:min(700px,100%);background:var(--panel2);animation:palIn .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes palIn{from{opacity:0;transform:translateY(-12px) scale(.98)}}
+.pal-in{display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--line)}
+.pal-in span{color:var(--cyan);font:600 16px var(--f-mono)}
+.pal-in input{flex:1;min-width:0;height:58px;background:transparent;border:0;color:var(--white);font:500 17px var(--f-mono)}
+.pal-in input:focus{outline:none}
+.pal-res{list-style:none;margin:0;padding:6px 0;max-height:min(420px,56vh);overflow:auto}
+.pal-res li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 16px;cursor:pointer}
+.pal-res li.sel{background:var(--cyan-d);box-shadow:inset 2px 0 var(--cyan)}
+.pal-res .nm{font-size:14px}
+.pal-res .sub{font:400 11px var(--f-mono);color:var(--muted)}
+.pal-res .pr{font:500 12px var(--f-mono);text-align:right;white-space:nowrap}
+.pal-res .pr small{display:block;color:var(--muted);font-size:10.5px}
+.pal-res .grp{display:block;padding:8px 16px 4px;font:500 10px var(--f-mono);color:var(--dim);letter-spacing:.14em;text-transform:uppercase;cursor:default}
+.pal-empty{padding:26px 16px;font:500 13px var(--f-mono);color:var(--muted)}
+.pal-empty button{background:var(--cyan-d);border:1px solid rgba(79,216,255,.4);color:var(--cyan);font:500 12px var(--f-mono);padding:3px 8px;margin-left:6px}
+mark{background:rgba(79,216,255,.28);color:var(--white);padding:0 1px}
+.pal-ft{display:flex;gap:16px;padding:10px 16px;border-top:1px solid var(--line);font:500 10px var(--f-mono);color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+
+/* toast */
+#toasts{position:fixed;right:16px;bottom:16px;z-index:160;display:flex;flex-direction:column;gap:8px;max-width:min(380px,92vw)}
+.toast{background:var(--panel2);border:1px solid var(--line2);border-left:2px solid var(--cyan);padding:12px 14px;font-size:13.5px;animation:logIn .35s ease-out;transition:opacity .4s}
+.toast b{display:block;font:500 10px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:2px}
+
+/* responsive */
+@media (max-width:1180px){.nav{display:none}.pill{display:none}}
+@media (max-width:1080px){
+  .calc-grid{grid-template-columns:minmax(0,1fr)}
+  .topo{min-height:480px}
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .kpi:nth-child(3){border-right:0}
+  .kpi:nth-child(-n+3){border-bottom:1px solid var(--line)}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .b-pipe,.b-chart,.b-map{grid-column:span 2}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .f-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .clock,.btn-k span,.btn-k kbd{display:none}
+  .app{grid-template-columns:minmax(0,1fr);justify-items:center}
+  .pipe{grid-template-columns:repeat(3,1fr);row-gap:18px}
+  .pipe .ln{display:none}
+}
+@media (max-width:640px){
+  .bento{grid-template-columns:1fr}
+  .b-pipe,.b-chart,.b-map{grid-column:auto}
+  .b-map,.b-stock,.b-log{grid-row:auto}
+  .b-log{min-height:260px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpi{border-bottom:1px solid var(--line)}
+  .kpi:nth-child(odd){border-right:1px solid var(--line)}
+  .kpi:nth-child(even){border-right:0}
+  .f-grid{grid-template-columns:1fr}
+  .cart #cart-sum{display:none}
+  .phone{width:270px;height:560px}
+  .topo{min-height:420px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .chart-w .lnp{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<div id="boot" role="status" aria-live="polite">
+  <div class="term">
+    <div class="logo-b">TDN<small>ЦЕНТР УПРАВЛЕНИЯ ЗАКУПКОЙ</small></div>
+    <div id="boot-lines"></div>
+    <div class="bar"><i id="boot-bar"></i></div>
+    <div class="skip">Нажмите в любом месте, чтобы пропустить</div>
+  </div>
+</div>
+
+<div class="xh" id="xh-x"></div><div class="xh" id="xh-y"></div><div id="coords">X 0000 · Y 0000</div>
+
+<header class="bar">
+  <a class="logo" href="#calc" aria-label="TDN — к расчёту">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="#4FD8FF" stroke-width="1.4"/><path d="M12 0v5M12 19v5M0 12h5M19 12h5" stroke="currentColor" stroke-width="1.2"/></svg>
+    <b>TDN</b><small>ЦУП</small>
+  </a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="#calc">01 Расчёт</a><a href="#ops">02 Пульт</a><a href="#catalog">03 Каталог</a><a href="#engineer">04 Инженер</a><a href="#app">05 Приложение</a>
+  </nav>
+  <div class="sys">
+    <span class="pill"><i class="led"></i>ERP online · <span id="erp-age">обновлено 2 мин назад</span></span>
+    <span class="clock mono" id="clock" title="Алматы">--:--:--</span>
+    <button class="btn-k" id="open-pal" aria-label="Поиск по каталогу">
+      <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l7 7" stroke="currentColor" stroke-width="2"/></svg>
+      <span>Поиск</span><kbd id="kbd">Ctrl K</kbd>
+    </button>
+    <div class="cart-w">
+      <button class="cart" id="cart-btn" aria-expanded="false" aria-controls="cart-dd">
+        <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l2.4 12h12l2-8H6.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="20" r="1.6" fill="currentColor"/><circle cx="18" cy="20" r="1.6" fill="currentColor"/></svg>
+        <b id="cart-n">0</b><span id="cart-sum">0 ₸</span><i class="ring"></i>
+      </button>
+      <div class="cart-dd panel" id="cart-dd" hidden>
+        <div class="ph"><b>Корпоративная корзина</b><span>черновик</span></div>
+        <div id="cart-body"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- 01 HERO = CALCULATOR -->
+<section class="sec" id="calc">
+  <div class="calc-top">
+    <div class="tag"><b>01 //</b> Проект FTTH / GPON · предварительный расчёт</div>
+    <div class="tag">Правила v1.1 · 18.12.2026 · одноуровневое деление · <span class="cyan">гость</span></div>
+  </div>
+  <div class="calc-grid">
+    <div>
+      <h1 class="h1"><span data-decode>Создаём</span><span data-decode>основу</span><span data-decode class="cyan">для связи</span></h1>
+      <p class="lead">Введите параметры объекта — пульт TDN построит топологию сети, ведомость материалов и бюджет. Цены и остатки — из ERP, проверка — инженером TDN.</p>
+      <div class="panel ctrl boot-p" id="ctrl">
+        <div class="ph"><b>Входные параметры</b><span>ввод · 7</span></div>
+        <div class="field" data-k="N">
+          <div class="lbl"><div><span class="n"><i>N</i>Домохозяйства</span><span class="h">шт · целое &gt; 0</span></div><input type="number" id="in-N" min="1" max="100000" step="1" inputmode="numeric" aria-label="N — домохозяйства"></div>
+          <input type="range" id="rg-N" min="1" max="3000" step="1" aria-label="N — домохозяйства, ползунок">
+          <div class="err">Целое число больше 0, не более 100 000</div>
+        </div>
+        <div class="field" data-k="p">
+          <div class="lbl"><div><span class="n"><i>p</i>Доля подключений, %</span><span class="h">0–100</span></div><input type="number" id="in-p" min="0" max="100" step="1" inputmode="numeric" aria-label="p — доля подключений"></div>
+          <input type="range" id="rg-p" min="0" max="100" step="1" aria-label="p — доля подключений, ползунок">
+          <div class="err">От 0 до 100 %</div>
+        </div>
+        <div class="field" data-k="r">
+          <div class="lbl"><div><span class="n"><i>r</i>Резерв ёмкости, %</span><span class="h">0–50 · отдельно от запаса кабеля</span></div><input type="number" id="in-r" min="0" max="50" step="1" inputmode="numeric" aria-label="r — резерв ёмкости"></div>
+          <input type="range" id="rg-r" min="0" max="50" step="1" aria-label="r — резерв ёмкости, ползунок">
+          <div class="err">От 0 до 50 %</div>
+        </div>
+        <div class="field" data-k="S">
+          <div class="lbl"><div><span class="n"><i>S</i>Коэффициент деления</span><span class="h">из инженерного справочника</span></div></div>
+          <div class="seg" role="group" aria-label="Коэффициент деления"><button data-v="16">1:16</button><button data-v="32">1:32</button><button data-v="64">1:64</button></div>
+        </div>
+        <div class="field" data-k="P">
+          <div class="lbl"><div><span class="n"><i>P</i>Портов на OLT</span><span class="h">из выбранной конфигурации</span></div></div>
+          <div class="seg" role="group" aria-label="Портов на OLT"><button data-v="4">4</button><button data-v="8">8</button><button data-v="16">16</button></div>
+        </div>
+        <div class="field" data-k="L">
+          <div class="lbl"><div><span class="n"><i>L</i>Длина участка, м</span><span class="h">≥ 0</span></div><input type="number" id="in-L" min="0" max="50000" step="10" inputmode="numeric" aria-label="L — длина участка"></div>
+          <input type="range" id="rg-L" min="0" max="20000" step="10" aria-label="L — длина участка, ползунок">
+          <div class="err">Число ≥ 0, не более 50 000 м</div>
+        </div>
+        <div class="field" data-k="k">
+          <div class="lbl"><div><span class="n"><i>k</i>Запас кабеля, %</span><span class="h">0–30</span></div><input type="number" id="in-k" min="0" max="30" step="1" inputmode="numeric" aria-label="k — запас кабеля"></div>
+          <input type="range" id="rg-k" min="0" max="30" step="1" aria-label="k — запас кабеля, ползунок">
+          <div class="err">От 0 до 30 %</div>
+        </div>
+        <div class="warn" id="warn-p">⚠ Доля подключений 0 % — результат нулевой. Проверьте параметр p.</div>
+        <div class="ctrl-foot"><span class="tag">Автосохранение черновика</span><button id="reset">↺ Контрольный пример</button></div>
+      </div>
+    </div>
+
+    <div class="panel topo boot-p">
+      <div class="ph"><b>Топология GPON · live</b>
+        <div class="r legend"><span><i style="--c:var(--cyan)"></i>подключения A</span><span><i style="--c:var(--yellow)"></i>резерв C−A</span><span><i class="o"></i>свободно</span></div>
+      </div>
+      <div class="topo-wrap"><canvas id="topo" aria-label="Схема сети: OLT, PON-порты, сплиттеры и абонентские ONT" role="img"></canvas><div id="topo-info"></div><div id="topo-empty">НЕТ ПОДКЛЮЧЕНИЙ · p = 0 %</div></div>
+      <div class="kpis">
+        <div class="kpi"><div class="l">Подключения A</div><div class="v" id="k-A">0</div><div class="f">⌈N×p/100⌉</div></div>
+        <div class="kpi"><div class="l">ONT · ёмкость C</div><div class="v" id="k-C">0</div><div class="f">⌈A×(1+r/100)⌉</div></div>
+        <div class="kpi"><div class="l">PON-порты Q</div><div class="v" id="k-Q">0</div><div class="f">⌈C/S⌉</div></div>
+        <div class="kpi"><div class="l">OLT, шт</div><div class="v" id="k-O">0</div><div class="f">⌈Q/P⌉</div></div>
+        <div class="kpi"><div class="l">Кабель</div><div class="v"><span id="k-cab">0</span><small>м</small></div><div class="f">⌈L×(1+k/100)⌉</div></div>
+        <div class="kpi hl"><div class="l">Бюджет, ₸</div><div class="v" id="k-sum">0</div><div class="f">Σ ведомости · с НДС</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel bom boot-p">
+    <div class="ph"><b>Ведомость материалов (BOM)</b><div class="r"><span>Цены ERP · <span class="grn">актуальны</span></span><span>KZT</span></div></div>
+    <div class="tbl-w"><table>
+      <thead><tr><th>Тип</th><th>Позиция</th><th>SKU</th><th class="num">Кол-во</th><th>Ед.</th><th class="num">Цена, ₸</th><th class="num">Сумма, ₸</th><th>Наличие</th></tr></thead>
+      <tbody id="bom-body"></tbody>
+    </table></div>
+    <div class="bom-foot">
+      <div class="note"><i class="led y"></i>Предварительный расчёт · требует проверки инженера. Округление до бухт и упаковок — по SKU.</div>
+      <div class="acts">
+        <button class="btn" id="export">Экспорт XLSX</button>
+        <a class="btn" href="#engineer">Проверка инженера</a>
+        <button class="btn pri" id="to-cart">Перенести в корзину →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 OPS BENTO -->
+<section class="sec" id="ops">
+  <div class="sec-h">
+    <div><div class="tag"><b>02 //</b> Пульт поставок</div><h2 data-decode>Вся цепочка на одном экране</h2></div>
+    <p>Склады, остатки, обмен с ERP и CRM, статусы заказов — в реальном времени. Плановые даты не выдаём за гарантированные.</p>
+  </div>
+  <div class="bento">
+    <div class="panel b-map">
+      <div class="ph"><b>Сеть складов · Казахстан</b><div class="r"><span><i class="led"></i> 7 складов</span><span>доставка · live</span></div></div>
+      <div class="map-wrap"><canvas id="kz" role="img" aria-label="Карта складов и маршрутов доставки по Казахстану"></canvas></div>
+    </div>
+    <div class="panel b-stock">
+      <div class="ph"><b>Остатки</b><span id="stock-age">обновлено 0 с</span></div>
+      <ul class="stock" id="stock"></ul>
+    </div>
+    <div class="panel b-log">
+      <div class="ph"><b>ERP / CRM</b><span><i class="led"></i> обмен</span></div>
+      <div class="log" id="log" aria-live="off"></div>
+    </div>
+    <div class="panel b-pipe">
+      <div class="ph"><b>Маршрут заказа</b><span>сервер создаёт один заказ · повтор не дублирует</span></div>
+      <div class="pipe-w">
+        <div class="order"><b id="ord-id">TDN-24871</b><span id="ord-org">ТОО «КазНет Строй»</span><span id="ord-sum">4 812 400 ₸</span><span id="ord-note" class="cyan">согласующий: финансовый директор</span></div>
+        <div class="pipe" id="pipe">
+          <div class="ln"><i id="pipe-fill"></i></div>
+          <div class="st"><b></b>Черновик</div><div class="st"><b></b>На согласовании</div><div class="st"><b></b>Ожидает оплаты</div>
+          <div class="st"><b></b>Оплачен</div><div class="st"><b></b>Комплектуется</div><div class="st"><b></b>Отгружен</div>
+        </div>
+      </div>
+    </div>
+    <div class="panel b-chart">
+      <div class="ph"><b>Спрос по коллекциям · 12 недель</b>
+        <div class="r legend"><span><i style="--c:var(--c-white)"></i>ONT</span><span><i style="--c:var(--c-red)"></i>Муфты</span><span><i style="--c:var(--c-yellow)"></i>Кабель</span><span><i style="--c:var(--c-blue)"></i>Модули</span></div>
+      </div>
+      <div class="chart-w" id="chart"></div>
+    </div>
+    <div class="panel b-kpi">
+      <div class="ph"><b>Сегодня</b><span>KPI</span></div>
+      <div class="kpi-list">
+        <div><span>Заказов</span><b data-to="128">0</b></div>
+        <div><span>Средний заказ</span><b data-to="2.4" data-dec="1">0</b><b><small>млн ₸</small></b></div>
+        <div><span>Повторные закупки</span><b data-to="41">0</b><b><small>%</small></b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 CATALOG -->
+<section class="sec" id="catalog">
+  <div class="sec-h">
+    <div><div class="tag"><b>03 //</b> Каталог · технологические коллекции</div><h2 data-decode>Модули для вашей сети</h2></div>
+    <p>Цвет — маркер коллекции, а не классификатор. Количество меняется шагом кратности упаковки — меньше одной упаковки поставить нельзя.</p>
+  </div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- 04 ENGINEER -->
+<section class="sec" id="engineer">
+  <div class="two">
+    <div>
+      <div class="tag"><b>04 //</b> Инженер-консультант</div>
+      <h2 data-decode style="margin-top:14px">Проверим до того, как вы купите</h2>
+      <p class="lead" style="max-width:520px">Заявка по SKU, проекту или заказу. Инженер TDN проверит совместимость, предложит аналог и подтвердит спецификацию — статус «Проверено инженером» появится только после явного подтверждения.</p>
+      <ul class="feat">
+        <li><b>CAT-05</b>Совместимость по разъёму, стандарту, типу волокна, длине волны и мощности</li>
+        <li><b>CAL-05</b>Проверка проекта с фиксацией причин и версии изменений</li>
+        <li><b>SERV-01</b>Номер и статус обращения в кабинете, история ответов, передача в CRM</li>
+      </ul>
+    </div>
+    <div class="panel chat">
+      <div class="ph"><b>Обращение SR-1043</b><span><i class="led"></i> инженер на смене</span></div>
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <form id="chat-f" autocomplete="off"><input id="chat-in" placeholder="Опишите задачу или вставьте артикул…" aria-label="Сообщение инженеру"><button type="submit">Отправить</button></form>
+    </div>
+  </div>
+</section>
+
+<!-- 05 APP -->
+<section class="sec" id="app">
+  <div class="app">
+    <div class="phone" aria-hidden="true">
+      <div class="notch"></div>
+      <div class="scr">
+        <div class="top"><b>TDN</b><span class="tag">● ERP</span></div>
+        <div class="srch">⌕ Артикул, модель, параметр…</div>
+        <div class="prj">
+          <div class="t1">Активный проект · v3</div>
+          <div class="t2">ЖК «Нурлы» · GPON</div>
+          <div class="mini"><div><b>212</b>ONT</div><div><b>7</b>PON</div><div><b>1</b>OLT</div></div>
+        </div>
+        <div class="trk"><div class="row"><span>TDN-24871</span><span class="cyan">Комплектуется</span></div><div class="bar2"><i></i></div></div>
+        <div class="ntf"><b>Согласование</b>Заказ на 4,8 млн ₸ ожидает вашего решения</div>
+        <div class="tb"><span>Главная</span><span class="on">Каталог</span><span>Проекты</span><span>Корзина</span><span>Профиль</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="tag"><b>05 //</b> TDN App</div>
+      <h2 data-decode style="margin-top:14px">Пульт закупщика в кармане</h2>
+      <p class="lead" style="max-width:520px">Один аккаунт с сайтом: тот же активный проект, корпоративная корзина и история. Поиск, количество, расчёт, согласование и push-уведомления — без перехода на сайт.</p>
+      <ul class="feat">
+        <li><b>UX-01</b>Синхронизация между устройствами, конфликт изменений — с уведомлением</li>
+        <li><b>NTF-01</b>Push о согласовании, счёте, оплате, отгрузке и ответе инженера</li>
+        <li><b>ORD-02</b>Повтор закупки с проверкой цены, наличия и кратности</li>
+      </ul>
+      <div class="stores"><a class="btn" href="#app">App Store</a><a class="btn" href="#app">Google Play</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="big"><span>BUILD</span> WHAT <span>CONNECTS</span></p>
+  <div class="f-grid">
+    <div class="sysinfo">
+      <div><span class="cyan">TDN CORE</span> v1.1 · build 2026.12.21</div>
+      <div>ERP sync ≤ 5 мин · SLA 99,5 % · p95 API ≤ 500 мс</div>
+      <div>uptime <span id="uptime">000:00:00</span> · сессия гостя</div>
+      <div><i class="led"></i> все системы в норме</div>
+    </div>
+    <div><h4>Платформа</h4><a href="#catalog">Каталог</a><a href="#calc">Калькулятор FTTH/GPON</a><a href="#ops">Доставка и статусы</a><a href="#app">Приложение</a></div>
+    <div><h4>Клиентам</h4><a href="#engineer">Инженер-консультант</a><a href="#calc">Запрос КП</a><a href="#ops">Оплата и документы</a><a href="#engineer">Сервис</a></div>
+    <div><h4>Контакты</h4><a href="#engineer">Алматы · Астана</a><a href="#engineer">Консультация</a><a href="#engineer">Стать партнёром</a></div>
+  </div>
+  <div class="f-bot"><span>© 2026 TDN · Инженерное совершенство</span><span>Демо-прототип · данные условные</span></div>
+</footer>
+
+<div id="pal" role="dialog" aria-modal="true" aria-label="Поиск по каталогу">
+  <div class="panel pal-box">
+    <div class="pal-in"><span>&gt;</span><input id="pal-q" placeholder="Артикул, модель, производитель, параметр…" aria-label="Запрос" aria-controls="pal-res"></div>
+    <ul class="pal-res" id="pal-res" role="listbox"></ul>
+    <div class="pal-ft"><span>↑↓ навигация</span><span>Enter открыть</span><span>Esc закрыть</span></div>
+  </div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+<script>
+(() => {
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const fmt = n => Math.round(n).toLocaleString('ru-RU');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const IMG = '../../samples/amir2/img/';
+const COL = {
+  white:{n:'Белая · ONT',c:'var(--c-white)',h:'#F2F4F6'}, red:{n:'Красная · муфты',c:'var(--c-red)',h:'#FF3B30'},
+  yellow:{n:'Жёлтая · кабель',c:'var(--c-yellow)',h:'#FFC400'}, blue:{n:'Голубая · модули',c:'var(--c-blue)',h:'#2F9BFF'},
+  active:{n:'Активное',c:'var(--c-active)',h:'#9AA6B2'}
+};
+const PRODUCTS = [
+  {sku:'GP1702-1G',name:'ONT GPON 1GE',vendor:'BDCOM',col:'white',img:'onu_gp1702.jpg',price:9800,stock:1240,wh:'Алматы',pack:10,spec:'1×GE · SC/UPC · 1490/1310 нм'},
+  {sku:'GP1705-4GW',name:'ONT GPON 4GE + Wi‑Fi',vendor:'BDCOM',col:'white',img:'onu_gp1705.jpg',price:18900,stock:386,wh:'Астана',pack:5,spec:'4×GE · 2,4 ГГц · 300 Мбит/с'},
+  {sku:'ONT-4GE-1P',name:'ONT GPON 4GE/1POTS',vendor:'TDN Select',col:'white',img:'ont2.jpg',price:14500,stock:640,wh:'Алматы',pack:10,spec:'4×GE · 1×POTS · SC/APC'},
+  {sku:'AX1500-GP',name:'ONT Wi‑Fi 6 AX1500',vendor:'TP-Link',col:'white',img:'scene_router.jpg',price:24900,stock:0,wh:'Шымкент',pack:5,spec:'Wi‑Fi 6 · 4×GE · Mesh'},
+  {sku:'MOG-48',name:'Муфта оптическая МОГ‑48',vendor:'TDN Select',col:'red',img:'closure.jpg',price:32400,stock:74,wh:'Алматы',pack:1,spec:'48 волокон · IP68 · 4 ввода'},
+  {sku:'MOT-96',name:'Муфта тупиковая 96F',vendor:'TDN Select',col:'red',img:'scene_closure.jpg',price:46900,stock:22,wh:'Караганда',pack:1,spec:'96 волокон · IP68 · 6 вводов'},
+  {sku:'MPO-24',name:'Муфта проходная МПО‑24',vendor:'TDN Select',col:'red',img:'closure2.jpg',price:21700,stock:118,wh:'Астана',pack:2,spec:'24 волокна · IP68 · подвес'},
+  {sku:'DROP-1F-1K',name:'Кабель drop 1F, бухта 1 км',vendor:'TDN Select',col:'yellow',img:'cable.jpg',price:54000,stock:310,wh:'Астана',pack:1,spec:'G.657A2 · 1 волокно · LSZH'},
+  {sku:'PC-SCA-3',name:'Патч‑корд SC/APC–SC/APC 3 м',vendor:'TDN Select',col:'yellow',img:'hero.jpg',price:1450,stock:5200,wh:'Алматы',pack:50,spec:'G.657A1 · 3 мм · жёлтый'},
+  {sku:'SFP-GPON-C+',name:'SFP GPON OLT Class C+',vendor:'BDCOM',col:'blue',img:'sfp_bdcom.jpg',price:38500,stock:420,wh:'Алматы',pack:1,spec:'2,5G/1,25G · 1490/1310 нм · 20 км · SC/UPC'},
+  {sku:'SFP-10G-LR',name:'SFP+ 10G LR',vendor:'TP-Link',col:'blue',img:'sfp_tplink.jpg',price:21900,stock:12,wh:'Астана',pack:1,spec:'10G · 1310 нм · 10 км · LC'},
+  {sku:'SFP-10G-SR',name:'SFP+ 10G SR',vendor:'TDN Select',col:'blue',img:'scene_sfp.jpg',price:9900,stock:265,wh:'Алматы',pack:2,spec:'10G · 850 нм · 300 м · LC'},
+  {sku:'SFP-1G-BX20',name:'SFP 1G WDM BiDi 20 км',vendor:'TDN Select',col:'blue',img:'sfp.jpg',price:6900,stock:880,wh:'Шымкент',pack:2,spec:'1G · 1310/1550 нм · LC'},
+  {sku:'MC112CS',name:'Медиаконвертер WDM 1G',vendor:'TP-Link',col:'active',img:'mc_tplink.jpg',price:12900,stock:150,wh:'Алматы',pack:1,spec:'1000Base-LX · SC · 20 км'},
+  {sku:'MC111CS',name:'Медиаконвертер WDM 100M',vendor:'TP-Link',col:'active',img:'mc_tplink_2.jpg',price:8400,stock:96,wh:'Актобе',pack:1,spec:'100Base-FX · SC · 20 км'},
+  {sku:'SXT-5AC',name:'Радиомост наружный 5 ГГц',vendor:'MikroTik',col:'active',img:'mc_mikrotik.jpg',price:46500,stock:31,wh:'Атырау',pack:1,spec:'802.11ac · 16 дБи · PoE'},
+  {sku:'SYS-1029P',name:'Сервер 1U для NOC',vendor:'Supermicro',col:'active',img:'srv_supermicro.jpg',price:2890000,stock:3,wh:'Астана',pack:1,spec:'2×Xeon · 10×2,5″ · 2×10G'},
+  {sku:'CAB-42U',name:'Шкаф телеком 42U 600×1000',vendor:'TDN Select',col:'active',img:'cab_ship.jpg',price:318000,stock:14,wh:'Караганда',pack:1,spec:'42U · 1000 кг · перфорация'}
+];
+
+/* ---------- toasts ---------- */
+function toast(title, text){
+  const t = document.createElement('div'); t.className = 'toast';
+  t.innerHTML = `<b>${esc(title)}</b>${esc(text)}`;
+  $('#toasts').append(t);
+  setTimeout(() => { t.style.opacity = 0; setTimeout(() => t.remove(), 400); }, 4200);
+}
+
+/* ---------- count-up ---------- */
+function tweenNum(el, to, dur = 700, dec = 0){
+  const from = parseFloat(el.dataset.v || 0); el.dataset.v = to;
+  const show = v => el.textContent = dec ? v.toFixed(dec).replace('.', ',') : fmt(v);
+  if (RM) return show(to);
+  cancelAnimationFrame(el._raf);
+  const t0 = performance.now();
+  const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); show(from + (to - from) * e); if (k < 1) el._raf = requestAnimationFrame(step); };
+  el._raf = requestAnimationFrame(step);
+}
+
+/* ---------- text decode ---------- */
+const GLYPH = '█▓▒░<>/\\|=+*#01ABCDEFXZ';
+function decode(el){
+  const final = el.dataset.text || el.textContent; el.dataset.text = final;
+  if (RM) return;
+  let f = 0; const total = 22; clearInterval(el._dec);
+  el._dec = setInterval(() => {
+    f++; let out = '';
+    for (let i = 0; i < final.length; i++){ const ch = final[i]; out += (ch === ' ' || i < (f / total) * final.length) ? ch : GLYPH[Math.random() * GLYPH.length | 0]; }
+    el.textContent = out;
+    if (f >= total){ clearInterval(el._dec); el.textContent = final; }
+  }, 32);
+}
+const onView = (el, fn, margin = '0px 0px -12% 0px') => {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ io.disconnect(); fn(el); } }), {rootMargin: margin});
+  io.observe(el);
+};
+
+/* ---------- cart ---------- */
+const cart = new Map();
+function addCart(sku, name, price, qty){
+  const it = cart.get(sku) || {name, price, qty: 0}; it.qty += qty; cart.set(sku, it);
+  renderCart();
+  const b = $('#cart-btn'); b.classList.remove('ping'); void b.offsetWidth; b.classList.add('ping');
+}
+function renderCart(){
+  let sum = 0; cart.forEach(i => sum += i.qty * i.price);
+  $('#cart-n').textContent = cart.size; $('#cart-sum').textContent = fmt(sum) + ' ₸';
+  $('#cart-body').innerHTML = cart.size ? `<ul>${[...cart].map(([s, i]) => `<li><span>${esc(i.name)}</span><span>${fmt(i.qty)} × ${fmt(i.price)}</span></li>`).join('')}</ul>
+    <div class="tot"><span>${fmt(sum)} ₸</span><button class="btn pri" id="checkout">Оформить</button></div>`
+    : '<div class="empty">Корзина пуста — добавьте позиции из каталога или калькулятора</div>';
+}
+$('#cart-btn').addEventListener('click', e => {
+  e.stopPropagation(); const dd = $('#cart-dd'); dd.hidden = !dd.hidden; $('#cart-btn').setAttribute('aria-expanded', !dd.hidden);
+});
+document.addEventListener('click', e => {
+  if (e.target.id === 'checkout') toast('Оформление', 'Демо: проверка прав → переоценка → резерв остатков → подтверждение условий → заказ');
+  if (!e.target.closest('.cart-w')) { $('#cart-dd').hidden = true; $('#cart-btn').setAttribute('aria-expanded', 'false'); }
+});
+renderCart();
+
+/* ---------- calculator ---------- */
+const DEF = {N:320, p:60, r:10, S:32, P:8, L:1800, k:10};
+const st = {...DEF};
+// minus epsilon: 1800*1.1 is 1980.0000000000002 in floats and must not ceil to 1981
+const ce = x => Math.ceil(x - 1e-9);
+function calc({N, p, r, S, P, L, k}){
+  const A = ce(N * p / 100), C = ce(A * (100 + r) / 100), Q = ce(C / S), O = ce(Q / P), cab = ce(L * (100 + k) / 100);
+  return {A, C, Q, O, cab};
+}
+console.assert(JSON.stringify(calc(DEF)) === '{"A":192,"C":212,"Q":7,"O":1,"cab":1980}', 'контрольный пример ТЗ §7 не сходится');
+
+function bom(res){
+  const olt = {4:980000, 8:1680000, 16:2950000}[st.P], spl = {16:9800, 32:14600, 64:26900}[st.S];
+  return [
+    {c:'active', t:'Активное', name:`OLT GPON ${st.P}×PON`, sku:`TDN-OLT-G${String(st.P).padStart(2,'0')}`, q:res.O, u:'шт', pr:olt, stock:6},
+    {c:'blue', t:'Модуль', name:'SFP GPON OLT Class C+', sku:'SFP-GPON-C+', q:res.Q, u:'шт', pr:38500, stock:420},
+    {c:'red', t:'Пассив', name:`Сплиттер PLC 1:${st.S} SC/APC`, sku:`PLC-1X${st.S}-SCA`, q:res.Q, u:'шт', pr:spl, stock:310},
+    {c:'white', t:'ONT', name:'ONT GPON 1GE', sku:'GP1702-1G', q:res.C, u:'шт', pr:9800, stock:1240},
+    {c:'yellow', t:'Патч-корд', name:'Патч-корд SC/APC–SC/APC 3 м', sku:'PC-SCA-3', q:res.C, u:'шт', pr:1450, stock:5200},
+    {c:'yellow', t:'Кабель', name:'Кабель drop 1F G.657A2', sku:'DROP-1F', q:res.cab, u:'м', pr:180, stock:48000}
+  ];
+}
+let lastBom = [];
+function renderBOM(res){
+  lastBom = bom(res); let total = 0;
+  $('#bom-body').innerHTML = lastBom.map(r => {
+    const s = r.q * r.pr; total += s;
+    const av = r.q === 0 ? '<span class="mono" style="color:var(--dim)">—</span>'
+      : r.q <= r.stock ? '<span class="t"><i class="led"></i>В наличии · Алматы</span>'
+      : '<span class="t"><i class="led y"></i><span class="yel">Частично · под заказ 14 дн</span></span>';
+    return `<tr><td><span class="t"><i class="cm" style="--c:${COL[r.c].c}"></i>${r.t}</span></td><td>${esc(r.name)}</td><td><span class="sku">${r.sku}</span></td>
+      <td class="num">${fmt(r.q)}</td><td>${r.u}</td><td class="num">${fmt(r.pr)}</td><td class="num">${fmt(s)}</td><td>${av}</td></tr>`;
+  }).join('') + `<tr class="total"><td colspan="6">Итого, с НДС</td><td class="num" id="bom-total">${fmt(total)}</td><td></td></tr>`;
+  return total;
+}
+
+const LIM = {N:[1,100000,true], p:[0,100], r:[0,50], L:[0,50000], k:[0,30]};
+function setRangeFill(rg){ rg.style.setProperty('--v', ((rg.value - rg.min) / (rg.max - rg.min) * 100) + '%'); }
+function syncInputs(){
+  Object.keys(LIM).forEach(k => { $('#in-' + k).value = st[k]; const rg = $('#rg-' + k); rg.value = Math.min(st[k], rg.max); setRangeFill(rg); $(`.field[data-k="${k}"]`).classList.remove('bad'); });
+  $$('.seg').forEach(s => { const k = s.closest('.field').dataset.k; $$('button', s).forEach(b => b.classList.toggle('on', +b.dataset.v === st[k])); });
+}
+function valid(k, v){ const [mn, mx, int] = LIM[k]; return v !== '' && Number.isFinite(+v) && +v >= mn && +v <= mx && (!int || Number.isInteger(+v)); }
+Object.keys(LIM).forEach(k => {
+  const inp = $('#in-' + k), rg = $('#rg-' + k), fld = $(`.field[data-k="${k}"]`);
+  inp.addEventListener('input', () => {
+    const ok = valid(k, inp.value); fld.classList.toggle('bad', !ok);
+    if (!ok) return;
+    st[k] = +inp.value; rg.value = Math.min(st[k], rg.max); setRangeFill(rg); update();
+  });
+  rg.addEventListener('input', () => { st[k] = +rg.value; inp.value = rg.value; fld.classList.remove('bad'); setRangeFill(rg); update(); });
+});
+$$('.seg button').forEach(b => b.addEventListener('click', () => {
+  const k = b.closest('.field').dataset.k; st[k] = +b.dataset.v; syncInputs(); update();
+}));
+$('#reset').addEventListener('click', () => { Object.assign(st, DEF); syncInputs(); update(); toast('Контрольный пример', 'N 320 · p 60 % · r 10 % · 1:32 · 8 портов · 1 800 м · k 10 %'); });
+
+let res = calc(st);
+function update(){
+  res = calc(st);
+  ['A','C','Q','O','cab'].forEach(k => tweenNum($('#k-' + k), res[k]));
+  tweenNum($('#k-sum'), renderBOM(res));
+  $('#warn-p').classList.toggle('on', st.p === 0);
+  topo.set(res);
+}
+$('#to-cart').addEventListener('click', () => {
+  const rows = lastBom.filter(r => r.q > 0);
+  if (!rows.length) return toast('Нечего переносить', 'Ведомость пуста — проверьте долю подключений p');
+  const dup = rows.filter(r => cart.has(r.sku)).length;
+  rows.forEach(r => addCart(r.sku, r.name, r.pr, r.q));
+  toast('Перенесено в корзину', `${rows.length} позиций · цены и наличие проверены на момент переноса${dup ? ` · объединено с корзиной: ${dup}` : ''}`);
+});
+$('#export').addEventListener('click', () => toast('Экспорт BOM', 'Демо: XLSX с датой, версией правил v1.1, входами и пометкой «Предварительный расчёт»'));
+
+/* ---------- topology canvas ---------- */
+const topo = (() => {
+  const cv = $('#topo'), ctx = cv.getContext('2d');
+  let W = 0, H = 0, model = null, rad = 2, bx = 0, visible = true, last = 0;
+  const nodes = new Map(); let edges = [], spl = [], pulses = [];
+  const EMPTY = '#2A333D';
+  function put(key, x, y, kind, col, label, ox, oy){
+    let n = nodes.get(key);
+    if (!n){ n = {x: ox ?? x, y: oy ?? y, a: 0, flash: 0}; nodes.set(key, n); }
+    Object.assign(n, {tx: x, ty: y, ta: 1, kind, col, label, live: true});
+    return n;
+  }
+  function layout(){
+    if (!model || !W) return;
+    nodes.forEach(n => n.live = false); edges = []; spl = []; pulses = [];
+    const {A, C, Q} = model, S = st.S, P = st.P;
+    const top = 34, h = H - top - 34;
+    const xO = W * .075, xP = W * .23, xS = W * .38, cx0 = W * .46, cx1 = W * .975; bx = cx0 - 10;
+    const n = Math.min(Q, 16);
+    $('#topo-empty').classList.toggle('on', n === 0);
+    if (!n){ put('o0', xO, top + h / 2, 'olt', '#E9EEF3', 'OLT'); $('#topo-info').textContent = ''; return sweep(); }
+    const ys = i => top + (i + .5) * h / n;
+    for (let o = 0; o < Math.ceil(n / P); o++){
+      const a = o * P, b = Math.min(n, (o + 1) * P) - 1;
+      put('o' + o, xO, (ys(a) + ys(b)) / 2, 'olt', '#E9EEF3', 'OLT ' + (o + 1));
+    }
+    const cols = Math.min(S, 32), rows = S / cols, dx = (cx1 - cx0) / cols, dy = Math.min(dx, (h / n) * .8 / rows);
+    rad = Math.max(1, Math.min(3, Math.min(dx, dy) * .32));
+    for (let i = 0; i < n; i++){
+      const y = ys(i), on = nodes.get('o' + Math.floor(i / P));
+      const pn = put('p' + i, xP, y, 'port', '#4FD8FF', 'PON ' + (i + 1), on.x, on.y);
+      put('s' + i, xS, y, 'spl', '#4FD8FF', '1:' + S, pn.x, pn.y);
+      edges.push(['o' + Math.floor(i / P), 'p' + i], ['p' + i, 's' + i]);
+      const y0 = y - (rows - 1) * dy / 2;
+      for (let j = 0; j < S; j++){
+        const g = i * S + j;
+        put(`d${i}_${j}`, cx0 + (j % cols + .5) * dx, y0 + Math.floor(j / cols) * dy, 'dot', g < A ? '#4FD8FF' : g < C ? '#FFC940' : EMPTY, null, xS, y);
+      }
+      spl.push({i, last: Math.min(S, C - i * S)});
+    }
+    $('#topo-info').textContent = Q > n ? `показано ${n} из ${fmt(Q)} PON-портов · OLT × ${fmt(model.O)}` : `${Q} PON · ${model.O} OLT · деление 1:${S}`;
+    sweep();
+  }
+  function sweep(){ nodes.forEach(n => { if (!n.live) n.ta = 0; }); }
+  function resize(){
+    const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+    W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+    layout(); nodes.forEach(n => { n.x = n.tx; n.y = n.ty; });
+  }
+  const elbow = (a, b) => { const m = (a.x + b.x) / 2; return [[a.x, a.y], [m, a.y], [m, b.y], [b.x, b.y]]; };
+  function spawn(){
+    if (!spl.length) return;
+    const s = spl[Math.random() * spl.length | 0]; if (s.last <= 0) return;
+    const j = Math.random() * s.last | 0, i = s.i;
+    const o = nodes.get('o' + Math.floor(i / st.P)), p = nodes.get('p' + i), sp = nodes.get('s' + i), d = nodes.get(`d${i}_${j}`);
+    if (!o || !p || !sp || !d) return;
+    const pts = [...elbow(o, p), [sp.x, sp.y], [bx, sp.y], [bx, d.y], [d.x, d.y]];
+    const len = [0]; for (let k = 1; k < pts.length; k++) len.push(len[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]));
+    pulses.push({pts, len, d: 0, key: `d${i}_${j}`, v: .45 + Math.random() * .3});
+  }
+  function at(p, dist){
+    dist = Math.max(0, Math.min(dist, p.len[p.len.length - 1]));
+    let k = 1; while (k < p.len.length - 1 && p.len[k] < dist) k++;
+    const seg = p.len[k] - p.len[k - 1] || 1, t = (dist - p.len[k - 1]) / seg, a = p.pts[k - 1], b = p.pts[k];
+    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  }
+  function draw(t){
+    requestAnimationFrame(draw);
+    if (!visible || !W) return;
+    const dt = Math.min(50, t - (last || t)); last = t;
+    ctx.clearRect(0, 0, W, H);
+    const lp = RM ? 1 : .12;
+    // column captions
+    ctx.font = '500 9px "JetBrains Mono", monospace'; ctx.fillStyle = '#3A4552'; ctx.textAlign = 'left';
+    [['OLT', W * .075 - 20], ['PON', W * .23 - 10], [(W < 560 ? '1:' : 'SPLITTER 1:') + st.S, W * .38 - (W < 560 ? 10 : 24)], [W < 560 ? 'ONT' : 'ONT · ЁМКОСТЬ C', W * .46]].forEach(([s, x]) => ctx.fillText(s, x, 16));
+    nodes.forEach((n, k) => {
+      n.x += (n.tx - n.x) * lp; n.y += (n.ty - n.y) * lp; n.a += (n.ta - n.a) * (RM ? 1 : .1); n.flash *= .93;
+      if (n.ta === 0 && n.a < .02) nodes.delete(k);
+    });
+    ctx.lineWidth = 1;
+    for (const [a, b] of edges){
+      const A = nodes.get(a), B = nodes.get(b); if (!A || !B) continue;
+      ctx.strokeStyle = `rgba(79,216,255,${.32 * Math.min(A.a, B.a)})`; ctx.beginPath();
+      elbow(A, B).forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
+    }
+    for (const {i} of spl){
+      const s = nodes.get('s' + i), d0 = nodes.get(`d${i}_0`), d1 = nodes.get(`d${i}_${st.S - 1}`); if (!s || !d0 || !d1) continue;
+      ctx.strokeStyle = `rgba(79,216,255,${.22 * s.a})`; ctx.beginPath();
+      ctx.moveTo(s.x, s.y); ctx.lineTo(bx, s.y); ctx.moveTo(bx, d0.y - 3); ctx.lineTo(bx, d1.y + 3); ctx.stroke();
+    }
+    const showLbl = spl.length <= 10;
+    nodes.forEach(n => {
+      if (n.a < .01) return; ctx.globalAlpha = n.a;
+      if (n.kind === 'dot'){
+        ctx.beginPath(); ctx.arc(n.x, n.y, rad, 0, 6.2832);
+        if (n.col === EMPTY){ ctx.strokeStyle = '#33404D'; ctx.stroke(); } else { ctx.fillStyle = n.col; ctx.fill(); }
+        if (n.flash > .05){ ctx.globalAlpha = n.a * n.flash; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(n.x, n.y, rad + 3 * n.flash, 0, 6.2832); ctx.fill(); }
+      } else if (n.kind === 'olt'){
+        ctx.fillStyle = '#0C1117'; ctx.strokeStyle = n.flash > .05 ? '#4FD8FF' : '#E9EEF3';
+        ctx.fillRect(n.x - 26, n.y - 15, 52, 30); ctx.strokeRect(n.x - 26, n.y - 15, 52, 30);
+        ctx.fillStyle = '#E9EEF3'; ctx.font = '600 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center'; ctx.fillText(n.label, n.x, n.y + 3.5);
+        ctx.fillStyle = '#3BE38A'; ctx.fillRect(n.x + 18, n.y - 11, 3, 3);
+      } else if (n.kind === 'port'){
+        ctx.fillStyle = '#4FD8FF'; ctx.fillRect(n.x - 3, n.y - 3, 6, 6);
+        if (showLbl){ ctx.fillStyle = '#7D8A98'; ctx.font = '500 9px "JetBrains Mono", monospace'; ctx.textAlign = 'center'; ctx.fillText(n.label, n.x, n.y - 8); }
+      } else if (n.kind === 'spl'){
+        ctx.fillStyle = '#0A0C0F'; ctx.strokeStyle = '#4FD8FF'; ctx.beginPath(); ctx.moveTo(n.x - 6, n.y - 7); ctx.lineTo(n.x + 7, n.y); ctx.lineTo(n.x - 6, n.y + 7); ctx.closePath(); ctx.fill(); ctx.stroke();
+        if (showLbl){ ctx.fillStyle = '#7D8A98'; ctx.font = '500 9px "JetBrains Mono", monospace'; ctx.textAlign = 'center'; ctx.fillText(n.label, n.x, n.y - 10); }
+      }
+    });
+    ctx.globalAlpha = 1;
+    if (!RM){
+      if (pulses.length < 46 && Math.random() < .55) spawn();
+      ctx.fillStyle = '#4FD8FF';
+      pulses = pulses.filter(p => {
+        p.d += p.v * dt;
+        const end = p.len[p.len.length - 1];
+        for (let k = 0; k < 6; k++){
+          const [x, y] = at(p, p.d - k * 5); ctx.globalAlpha = (1 - k / 6) * .9;
+          ctx.beginPath(); ctx.arc(x, y, k ? 1.3 : 2, 0, 6.2832); ctx.fill();
+        }
+        if (p.d >= end){ const d = nodes.get(p.key); if (d) d.flash = 1; return false; }
+        return true;
+      });
+      ctx.globalAlpha = 1;
+    }
+  }
+  new ResizeObserver(resize).observe(cv);
+  new IntersectionObserver(es => visible = es[0].isIntersecting).observe(cv);
+  requestAnimationFrame(draw);
+  return {set(r){ model = r; layout(); }};
+})();
+
+/* ---------- catalog ---------- */
+let tab = 'all';
+function renderTabs(){
+  const tabs = [['all', 'Все', null], ...Object.entries(COL).map(([k, v]) => [k, v.n, v.c])];
+  $('#tabs').innerHTML = tabs.map(([k, n, c]) => `<button role="tab" aria-selected="${k === tab}" class="${k === tab ? 'on' : ''}" data-tab="${k}">${c ? `<i class="cm" style="--c:${c}"></i>` : ''}${n} <em>${k === 'all' ? PRODUCTS.length : PRODUCTS.filter(p => p.col === k).length}</em></button>`).join('');
+}
+function avail(p){
+  return p.stock === 0 ? ['r', '<span class="red">Под заказ · 14 дн</span>'] : p.stock < 100 ? ['y', `Мало · ${fmt(p.stock)} шт · ${p.wh}`] : ['', `${fmt(p.stock)} шт · ${p.wh}`];
+}
+function renderGrid(){
+  const list = tab === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.col === tab);
+  $('#grid').innerHTML = list.map((p, i) => {
+    const [lc, at] = avail(p);
+    return `<article class="card in" style="animation-delay:${i * 45}ms" data-sku="${p.sku}">
+      <div class="img"><img src="${IMG + p.img}" alt="${esc(p.name)}" loading="lazy"><span class="ix">MOD-${String(PRODUCTS.indexOf(p) + 1).padStart(3, '0')}</span></div>
+      <div class="bd">
+        <div class="mk"><span><i class="cm" style="--c:${COL[p.col].c}"></i>${COL[p.col].n}</span><span>${p.sku}</span></div>
+        <div class="nm">${esc(p.name)}</div>
+        <div class="sp">${esc(p.vendor)} · ${esc(p.spec)}</div>
+        <div class="ft"><div><div class="pr">${fmt(p.price)}<small>₸ · кратн. ${p.pack}</small></div><div class="av"><i class="led ${lc}"></i>${at}</div></div>
+          <button class="add${cart.has(p.sku) ? ' ok' : ''}" aria-label="Добавить ${esc(p.name)} в корзину">${cart.has(p.sku) ? '✓' : '+'}</button></div>
+      </div>
+      <div class="qty" aria-hidden="true">
+        <div class="q-top"><span>Количество · шаг ${p.pack}</span><span>${p.stock ? 'резерв при оформлении' : 'под заказ'}</span></div>
+        <div class="stepper"><button class="minus" aria-label="Меньше">−</button><output>${p.pack}</output><button class="plus" aria-label="Больше">+</button></div>
+        <div class="sum"><span>Сумма</span><b>${fmt(p.price * p.pack)} ₸</b></div>
+        <div class="q-acts"><button class="btn cancel">Отмена</button><button class="btn pri confirm">Добавить</button></div>
+      </div>
+    </article>`;
+  }).join('');
+}
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tab = b.dataset.tab; renderTabs(); renderGrid(); });
+$('#grid').addEventListener('click', e => {
+  const card = e.target.closest('.card'); if (!card) return;
+  const p = PRODUCTS.find(x => x.sku === card.dataset.sku), out = $('output', card);
+  const setQ = q => { card._q = q; out.textContent = fmt(q); $('.sum b', card).textContent = fmt(q * p.price) + ' ₸'; $('.minus', card).disabled = q <= p.pack; };
+  if (e.target.closest('.add')){ $$('.card.open').forEach(c => c !== card && c.classList.remove('open')); card.classList.add('open'); $('.qty', card).setAttribute('aria-hidden', 'false'); setQ(p.pack); }
+  else if (e.target.closest('.minus')) setQ(Math.max(p.pack, card._q - p.pack));
+  else if (e.target.closest('.plus')) setQ(card._q + p.pack);
+  else if (e.target.closest('.cancel')) card.classList.remove('open');
+  else if (e.target.closest('.confirm')){
+    addCart(p.sku, p.name, p.price, card._q); card.classList.remove('open');
+    const b = $('.add', card); b.classList.add('ok'); b.textContent = '✓';
+    toast('Добавлено', `${p.name} × ${fmt(card._q)} · ${fmt(card._q * p.price)} ₸`);
+  }
+});
+renderTabs(); renderGrid();
+
+/* ---------- command palette ---------- */
+const pal = $('#pal'), palQ = $('#pal-q'), palRes = $('#pal-res');
+const hayOf = p => (`${p.name} ${p.sku} ${p.vendor} ${p.spec} ${COL[p.col].n}`).toLowerCase();
+let palItems = [], sel = 0;
+const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
+$('#kbd').textContent = isMac ? '⌘K' : 'Ctrl K';
+function hl(text, toks){
+  let s = esc(text);
+  toks.forEach(t => { if (t) s = s.replace(new RegExp('(' + esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '\u0001$1\u0002'); });
+  return s.replace(/\u0001/g, '<mark>').replace(/\u0002/g, '</mark>');
+}
+function palSearch(){
+  const q = palQ.value.toLowerCase().replace(/\s+/g, ' ').trim(), toks = q ? q.split(' ') : [];
+  palItems = toks.length ? PRODUCTS.filter(p => { const h = hayOf(p), hn = h.replace(/\s/g, ''); return toks.every(t => h.includes(t) || hn.includes(t)); }) : PRODUCTS.slice(0, 7);
+  sel = 0;
+  if (!palItems.length){
+    palRes.innerHTML = `<li class="pal-empty" role="option" aria-disabled="true">Нет совпадений — попробуйте: <button type="button" data-q="SFP+ 10G">SFP+ 10G</button><button type="button" data-q="ONT GPON">ONT GPON</button></li>`;
+    return;
+  }
+  palRes.innerHTML = (toks.length ? `<span class="grp">Найдено · ${palItems.length}</span>` : '<span class="grp">Популярное</span>') + palItems.map((p, i) => {
+    const [lc, at] = avail(p);
+    return `<li role="option" data-i="${i}" class="${i === sel ? 'sel' : ''}"><i class="cm" style="--c:${COL[p.col].c}"></i>
+      <div><div class="nm">${hl(p.name, toks)}</div><div class="sub">${hl(p.sku, toks)} · ${hl(p.vendor, toks)} · ${esc(p.spec)}</div></div>
+      <div class="pr">${fmt(p.price)} ₸<small><i class="led ${lc}"></i> ${p.stock ? fmt(p.stock) + ' шт' : 'под заказ'}</small></div></li>`;
+  }).join('');
+}
+function palMove(d){
+  const lis = $$('li[data-i]', palRes); if (!lis.length) return;
+  sel = (sel + d + lis.length) % lis.length; lis.forEach((l, i) => l.classList.toggle('sel', i === sel)); lis[sel].scrollIntoView({block: 'nearest'});
+}
+function palOpen(){ pal.classList.add('open'); palQ.value = ''; palSearch(); palQ.focus(); lenis && lenis.stop(); }
+function palClose(){ pal.classList.remove('open'); lenis && lenis.start(); }
+function palPick(i){
+  const p = palItems[i]; if (!p) return; palClose();
+  tab = 'all'; renderTabs(); renderGrid();
+  const card = $(`.card[data-sku="${CSS.escape(p.sku)}"]`); go(card, -120);
+  card.classList.add('hit'); setTimeout(() => card.classList.remove('hit'), 2400);
+}
+palQ.addEventListener('input', palSearch);
+palQ.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown'){ e.preventDefault(); palMove(1); }
+  else if (e.key === 'ArrowUp'){ e.preventDefault(); palMove(-1); }
+  else if (e.key === 'Enter'){ e.preventDefault(); palPick(sel); }
+});
+palRes.addEventListener('click', e => {
+  const b = e.target.closest('[data-q]'); if (b){ palQ.value = b.dataset.q; palSearch(); palQ.focus(); return; }
+  const li = e.target.closest('li[data-i]'); if (li) palPick(+li.dataset.i);
+});
+pal.addEventListener('click', e => { if (e.target === pal) palClose(); });
+$('#open-pal').addEventListener('click', palOpen);
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' || (e.key.toLowerCase() === 'л' && (e.ctrlKey || e.metaKey))){ e.preventDefault(); pal.classList.contains('open') ? palClose() : palOpen(); }
+  else if (e.key === 'Escape' && pal.classList.contains('open')) palClose();
+  else if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)){ e.preventDefault(); palOpen(); }
+});
+
+/* ---------- KZ map ---------- */
+(() => {
+  const KZ = [[46.5,48.4],[47.3,50.3],[48.8,51.3],[50.8,51.7],[52.6,51.5],[54.6,51],[56.5,51.1],[58.5,50.8],[60,50.9],[61.4,51.3],[61,52.4],[60.9,53],[61.6,53.5],[62.8,54],[65.2,54.6],[68,55.1],[70,55.2],[71.2,54.5],[71.2,54.1],[73.4,54],[73.6,53.5],[76,54.2],[77,53.5],[78,53],[80,51.3],[81.5,50.9],[83.4,51],[85,50.2],[86.3,49.6],[87.3,49.1],[85.6,48.2],[85.4,47.1],[83.2,47.2],[82.5,45.5],[80.5,45],[80,44],[80.3,42.2],[79,42.8],[77,43],[75,42.8],[73.6,42.6],[71.2,42.6],[70.2,41.6],[68.6,40.6],[68,41],[66.6,41.1],[66,42.9],[64,43.5],[61.5,44.2],[59.5,45],[58.6,45.6],[56,45],[56,41.3],[55.4,41.3],[54,42.3],[52.9,41.9],[52.8,42.6],[51.4,43.2],[50.6,44],[50.3,44.6],[51.2,44.8],[53,45.3],[53.2,46.5],[51.6,47.1],[50,46.6],[49.2,46.4],[48.6,46.7],[48.7,47.7],[47,48.2]];
+  const CITIES = [{n:'Астана',p:[71.45,51.17],hub:1},{n:'Алматы',p:[76.9,43.25],hub:1},{n:'Шымкент',p:[69.6,42.32]},{n:'Караганда',p:[73.1,49.8],left:1},{n:'Актобе',p:[57.2,50.28]},{n:'Атырау',p:[51.9,47.1]},{n:'Усть-Каменогорск',p:[82.6,49.95]}];
+  const ROUTES = [[0,3],[0,4],[0,6],[1,2],[1,5],[0,1],[1,6]];
+  const cv = $('#kz'), ctx = cv.getContext('2d'); let W, H, dots = [], proj, visible = false, twk = [];
+  const K = Math.cos(48.5 * Math.PI / 180);
+  const inside = (x, y, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++){ const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+  function resize(){
+    const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+    W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+    const bw = (87.3 - 46.5) * K, bh = 55.2 - 40.6, pad = 26, s = Math.min((W - pad * 2) / bw, (H - pad * 2) / bh);
+    const ox = (W - bw * s) / 2, oy = (H - bh * s) / 2;
+    proj = ([lon, lat]) => [ox + (lon - 46.5) * K * s, oy + (55.2 - lat) * s];
+    const poly = KZ.map(proj), step = Math.max(6, Math.min(10, W / 70));
+    dots = [];
+    for (let y = oy; y < H - oy + step; y += step) for (let x = ox; x < W - ox + step; x += step) if (inside(x, y, poly)) dots.push([x, y]);
+  }
+  function draw(t){
+    requestAnimationFrame(draw);
+    if (!visible || !W) return;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(130,200,255,.34)';
+    for (const [x, y] of dots) ctx.fillRect(x - 1.1, y - 1.1, 2.2, 2.2);
+    if (!RM && Math.random() < .3) twk.push({d: dots[Math.random() * dots.length | 0], a: 1});
+    twk = twk.filter(o => { if (!o.d) return false; ctx.fillStyle = `rgba(79,216,255,${o.a})`; ctx.fillRect(o.d[0] - 1.4, o.d[1] - 1.4, 2.8, 2.8); o.a -= .03; return o.a > 0; });
+    const P = CITIES.map(c => proj(c.p));
+    ROUTES.forEach(([a, b], ri) => {
+      const [x1, y1] = P[a], [x2, y2] = P[b], mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - Math.hypot(x2 - x1, y2 - y1) * .25;
+      ctx.strokeStyle = 'rgba(79,216,255,.28)'; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(mx, my, x2, y2); ctx.stroke(); ctx.setLineDash([]);
+      const k = RM ? .5 : ((t / 2600) + ri * .17) % 1, q = (a1, b1, c1) => (1 - k) * (1 - k) * a1 + 2 * (1 - k) * k * b1 + k * k * c1;
+      ctx.fillStyle = '#FFC940'; ctx.shadowColor = '#FFC940'; ctx.shadowBlur = 8; ctx.beginPath(); ctx.arc(q(x1, mx, x2), q(y1, my, y2), 2.2, 0, 6.2832); ctx.fill(); ctx.shadowBlur = 0;
+    });
+    CITIES.forEach((c, i) => {
+      const [x, y] = P[i], ph = RM ? 0 : ((t / 1800) + i * .23) % 1;
+      ctx.strokeStyle = c.hub ? `rgba(79,216,255,${1 - ph})` : `rgba(255,201,64,${(1 - ph) * .8})`;
+      ctx.beginPath(); ctx.arc(x, y, 4 + ph * (c.hub ? 22 : 12), 0, 6.2832); ctx.stroke();
+      ctx.fillStyle = c.hub ? '#4FD8FF' : '#FFC940'; ctx.fillRect(x - 3, y - 3, 6, 6);
+      ctx.fillStyle = '#E9EEF3'; ctx.font = `${c.hub ? 600 : 500} 10px "JetBrains Mono", monospace`; ctx.textAlign = c.left ? 'right' : 'left';
+      ctx.fillText(c.n.toUpperCase(), c.left ? x - 9 : x + 9, c.left ? y + 4 : y - 6);
+      if (c.hub){ ctx.fillStyle = '#7D8A98'; ctx.font = '500 9px "JetBrains Mono", monospace'; ctx.fillText('ХАБ · СКЛАД', x + 9, y + 6); }
+    });
+  }
+  new ResizeObserver(resize).observe(cv);
+  new IntersectionObserver(es => visible = es[0].isIntersecting).observe(cv);
+  requestAnimationFrame(draw);
+})();
+
+/* ---------- stock widget ---------- */
+const STOCK = [['Алматы', 92, 8420], ['Астана', 78, 6115], ['Шымкент', 64, 3890], ['Караганда', 41, 2210], ['Актобе', 33, 1470], ['Атырау', 14, 610], ['Усть-Каменогорск', 27, 1180]];
+function renderStock(){
+  $('#stock').innerHTML = STOCK.map(([c, v, u]) => {
+    const col = v < 20 ? 'var(--red)' : v < 35 ? 'var(--yellow)' : 'var(--cyan)';
+    return `<li><div class="row"><span>${c}</span><span>${fmt(u)} ед · <span style="color:${col}">${v}%</span></span></div><div class="trk"><div class="fill" style="width:${v}%;--c:${col}"></div></div></li>`;
+  }).join('');
+}
+renderStock();
+let stockAge = 0;
+setInterval(() => { stockAge++; $('#stock-age').textContent = `обновлено ${stockAge} с`; }, 1000);
+setInterval(() => {
+  STOCK.forEach(s => { const d = Math.round((Math.random() - .5) * 6); s[1] = Math.max(8, Math.min(98, s[1] + d)); s[2] = Math.max(100, s[2] + d * 37); });
+  // update widths in place so CSS transitions animate
+  $$('#stock li').forEach((li, i) => { const [c, v, u] = STOCK[i], col = v < 20 ? 'var(--red)' : v < 35 ? 'var(--yellow)' : 'var(--cyan)';
+    $('.row span:last-child', li).innerHTML = `${fmt(u)} ед · <span style="color:${col}">${v}%</span>`; const f = $('.fill', li); f.style.width = v + '%'; f.style.setProperty('--c', col); });
+  stockAge = 0;
+}, 3200);
+
+/* ---------- ERP log + header status ---------- */
+const almaty = new Intl.DateTimeFormat('ru-RU', {timeZone: 'Asia/Almaty', hour: '2-digit', minute: '2-digit', second: '2-digit'});
+let erpAge = 120;
+const rnd = (a, b) => a + Math.random() * (b - a) | 0;
+const LOGS = [
+  () => ['ERP', 'cyan', `PRICE SYNC · ${rnd(120, 480)} SKU · OK`, true],
+  () => ['ERP', 'cyan', `STOCK Δ · ${['Алматы','Астана','Шымкент','Караганда'][rnd(0,4)]} · ${rnd(4, 60)} поз.`],
+  () => ['CRM', 'grn', `КП-2026-${rnd(400, 999)} → менеджер`],
+  () => ['PAY', 'grn', `callback подписан · TDN-${rnd(24000, 25000)}`],
+  () => ['ERP', 'cyan', `резерв · TDN-${rnd(24000, 25000)} · ${rnd(3, 18)} поз.`],
+  () => ['CRM', 'grn', `SR-${rnd(1000, 1100)} · инженер назначен`],
+  () => ['WARN', 'yel', 'SFP-10G-LR · остаток < 20 шт'],
+  () => ['ERR', 'red', 'ERP timeout · retry 1/3 → очередь']
+];
+function logLine(){
+  const [tag, c, msg, sync] = LOGS[rnd(0, LOGS.length)]();
+  if (sync) erpAge = 0;
+  const d = document.createElement('div');
+  d.innerHTML = `<time>${almaty.format(new Date())}</time><b class="${c}">${tag}</b> ${esc(msg)}`;
+  const log = $('#log'); log.prepend(d); while (log.children.length > 14) log.lastChild.remove();
+}
+for (let i = 0; i < 9; i++) logLine();
+setInterval(logLine, 1500);
+const t0 = Date.now();
+function tick(){
+  $('#clock').textContent = almaty.format(new Date());
+  erpAge++;
+  $('#erp-age').textContent = erpAge < 10 ? 'обновлено только что' : erpAge < 60 ? `обновлено ${erpAge} с назад` : `обновлено ${erpAge / 60 | 0} мин назад`;
+  const s = (Date.now() - t0) / 1000 | 0;
+  $('#uptime').textContent = `${String(s / 3600 | 0).padStart(3, '0')}:${String((s / 60 | 0) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+}
+tick(); setInterval(tick, 1000);
+
+/* ---------- order pipeline ---------- */
+const ORGS = [['ТОО «КазНет Строй»', 'согласующий: финансовый директор'], ['ТОО «Сеть Плюс»', 'счёт выставлен · срок 3 дня'], ['АО «Дала Телеком»', 'частичная отгрузка · 2 партии'], ['ИП «Оптика Юг»', 'самовывоз · Шымкент']];
+let stage = 0, ordN = 24871, orgI = 0;
+function setStage(){
+  const sts = $$('#pipe .st');
+  sts.forEach((s, i) => { s.classList.toggle('done', i < stage); s.classList.toggle('act', i === stage); });
+  $('#pipe-fill').style.width = (stage / (sts.length - 1) * 100) + '%';
+}
+setStage();
+setInterval(() => {
+  stage++;
+  if (stage > 5){
+    stage = 0; ordN += rnd(3, 40); orgI = (orgI + 1) % ORGS.length;
+    $('#ord-id').textContent = 'TDN-' + ordN; $('#ord-org').textContent = ORGS[orgI][0];
+    $('#ord-sum').textContent = fmt(rnd(600, 9000) * 1000 + rnd(0, 9) * 100) + ' ₸'; $('#ord-note').textContent = ORGS[orgI][1];
+    decode($('#ord-id'));
+  }
+  setStage();
+}, 1900);
+
+/* ---------- demand chart ---------- */
+(() => {
+  const series = [['#F2F4F6', [40,44,43,52,55,61,58,66,72,70,78,84]], ['#FF3B30', [22,25,24,27,31,30,35,33,38,41,40,46]], ['#FFC400', [30,28,34,37,36,42,47,45,51,55,60,58]], ['#2F9BFF', [15,19,23,22,28,33,31,38,44,49,53,61]]];
+  const w = 600, h = 190, max = 90, x = i => 20 + i * (w - 40) / 11, y = v => h - 22 - v / max * (h - 40);
+  let svg = `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-label="График спроса по коллекциям за 12 недель" role="img">`;
+  for (let g = 0; g <= 3; g++){ const yy = 18 + g * (h - 40) / 3; svg += `<line x1="20" x2="${w - 20}" y1="${yy}" y2="${yy}" stroke="rgba(130,200,255,.1)" stroke-dasharray="2 4"/>`; }
+  for (let i = 0; i < 12; i++) svg += `<text x="${x(i)}" y="${h - 4}" fill="#3A4552" font-family="JetBrains Mono" font-size="9" text-anchor="middle">W${String(40 + i > 52 ? 40 + i - 52 : 40 + i).padStart(2, '0')}</text>`;
+  series.forEach(([c, d], si) => {
+    const pts = d.map((v, i) => `${x(i)},${y(v)}`).join(' ');
+    svg += `<polyline class="lnp" pathLength="1" points="${pts}" stroke="${c}" style="transition-delay:${si * .2}s;filter:drop-shadow(0 0 4px ${c}66)"/>`;
+    svg += `<circle cx="${x(11)}" cy="${y(d[11])}" r="3" fill="${c}"/>`;
+  });
+  $('#chart').innerHTML = svg + '</svg>';
+  onView($('#chart'), el => el.classList.add('on'));
+  $$('.kpi-list b[data-to]').forEach(b => onView(b, el => tweenNum(el, +el.dataset.to, 1400, +(el.dataset.dec || 0))));
+})();
+
+/* ---------- engineer chat ---------- */
+const SCRIPT = [
+  ['me', 'Закупщик · ТОО «Сеть Плюс»', 'Строим GPON на 320 домохозяйств. Подойдут ли модули SFP GPON Class C+ к нашему OLT на 8 портов?', 600],
+  ['eng', 'Инженер TDN · дежурный', 'Проверил по справочнику совместимости: ✓ SC/UPC, ✓ 1490/1310 нм, ✓ 2,5G/1,25G. Бюджет Class C+ — 32 дБ: для трассы до 20 км с делением 1:32 хватает с запасом.', 1800],
+  ['eng', 'Инженер TDN · дежурный', 'Спецификацию из калькулятора закрепил к обращению SR-1043: 7 модулей, 7 сплиттеров 1:32, 212 ONT. Статус — «Проверено инженером».', 1700]
+];
+const msgs = $('#msgs');
+function addMsg(who, name, text){
+  const m = document.createElement('div'); m.className = 'msg ' + who; m.innerHTML = `<span class="who">${esc(name)}</span>${esc(text)}`;
+  msgs.append(m); msgs.scrollTop = msgs.scrollHeight; return m;
+}
+async function play(list){
+  for (const [who, name, text, wait] of list){
+    if (who === 'eng' && !RM){
+      const t = addMsg('eng', name, ''); t.insertAdjacentHTML('beforeend', '<span class="typing"><i></i><i></i><i></i></span>');
+      await new Promise(r => setTimeout(r, wait)); t.remove();
+    } else await new Promise(r => setTimeout(r, RM ? 0 : wait));
+    addMsg(who, name, text);
+  }
+}
+onView(msgs, () => play(SCRIPT));
+$('#chat-f').addEventListener('submit', e => {
+  e.preventDefault(); const v = $('#chat-in').value.trim(); if (!v) return;
+  $('#chat-in').value = '';
+  play([['me', 'Вы · гость', v, 0], ['eng', 'Инженер TDN · дежурный', `Принято. Обращение SR-${rnd(1044, 1099)} создано и передано в CRM — ответим в течение 15 минут. Для персональных цен войдите в кабинет организации.`, 1400]]);
+});
+
+/* ---------- smooth scroll, reveals, nav ---------- */
+let lenis = null;
+if (window.Lenis && !RM){
+  lenis = new Lenis({lerp: .1});
+  if (window.gsap && window.ScrollTrigger){ lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+  else { const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
+}
+function go(el, offset = -64){
+  if (typeof el === 'string') el = $(el); if (!el) return;
+  lenis ? lenis.scrollTo(el, {offset}) : window.scrollTo({top: el.getBoundingClientRect().top + scrollY + offset, behavior: RM ? 'auto' : 'smooth'});
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const id = a.getAttribute('href'); if (id.length < 2) return;
+  e.preventDefault(); go(id);
+});
+// active nav item
+const navA = $$('.nav a');
+const secIO = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) navA.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); }), {rootMargin: '-45% 0px -50% 0px'});
+$$('main > section').forEach(s => secIO.observe(s));
+
+$$('[data-decode]').forEach(el => { el.dataset.text = el.textContent; });
+function startReveals(){
+  $$('[data-decode]').forEach(el => onView(el, decode, '0px 0px -8% 0px'));
+  if (!window.gsap || !window.ScrollTrigger || RM) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const bento = $$('.bento > .panel');
+  gsap.set(bento, {opacity: 0, y: 30});
+  ScrollTrigger.batch(bento, {start: 'top 88%', once: true, onEnter: b => {
+    gsap.to(b, {opacity: 1, y: 0, stagger: .09, duration: .7, ease: 'power3.out'});
+    b.forEach((x, i) => setTimeout(() => x.classList.add('flick'), i * 90));
+  }});
+  $$('.sec-h p, .feat li, .phone, .stores').forEach(el => gsap.from(el, {opacity: 0, y: 24, duration: .8, ease: 'power3.out', scrollTrigger: {trigger: el, start: 'top 90%', once: true}}));
+  gsap.fromTo('.big', {xPercent: 8}, {xPercent: 0, ease: 'none', scrollTrigger: {trigger: 'footer', start: 'top bottom', end: 'bottom bottom', scrub: true}});
+}
+
+/* ---------- crosshair cursor ---------- */
+if (matchMedia('(pointer:fine)').matches && !RM){
+  document.body.classList.add('has-xh');
+  const xx = $('#xh-x'), xy = $('#xh-y'), co = $('#coords');
+  addEventListener('pointermove', e => {
+    xx.style.transform = `translateY(${e.clientY}px)`; xy.style.transform = `translateX(${e.clientX}px)`;
+    co.textContent = `X ${String(e.clientX).padStart(4, '0')} · Y ${String(Math.round(e.clientY + scrollY)).padStart(4, '0')}`;
+  }, {passive: true});
+}
+
+/* ---------- boot ---------- */
+const BOOT = [
+  ['> INIT TDN CORE v1.1', 'OK'], ['> LOAD RULESET FTTH/GPON 2026.12', 'OK'], ['> ERP SYNC · цены и остатки', 'OK'],
+  ['> CRM LINK', 'OK'], ['> CATALOG 12 480 SKU · 7 складов', 'OK'], ['> ENGINEERS ON DUTY · 3', 'OK']
+];
+function boot(){
+  const el = $('#boot');
+  const done = () => {
+    if (el.classList.contains('gone')) return;
+    el.classList.add('gone'); document.documentElement.classList.remove('booting'); lenis && lenis.start();
+    $$('.boot-p').forEach((p, i) => setTimeout(() => p.classList.add('flick'), i * 120));
+    sessionStorage.setItem('tdn-cup-boot', '1');
+    syncInputs(); update(); startReveals();
+    setTimeout(() => el.remove(), 600);
+  };
+  if (RM || sessionStorage.getItem('tdn-cup-boot')){ el.remove(); syncInputs(); update(); startReveals(); return; }
+  document.documentElement.classList.add('booting'); lenis && lenis.stop();
+  const box = $('#boot-lines'), bar = $('#boot-bar');
+  BOOT.forEach(([s, ok], i) => setTimeout(() => {
+    const d = document.createElement('div'); d.className = 'ln';
+    d.innerHTML = `${esc(s)} ${'.'.repeat(Math.max(3, 40 - s.length))} <span class="ok">${ok}</span>`; box.append(d);
+    bar.style.width = ((i + 1) / (BOOT.length + 1) * 100) + '%';
+  }, 180 + i * 290));
+  setTimeout(() => { const d = document.createElement('div'); d.className = 'ln ready'; d.textContent = '> READY · ИНЖЕНЕРНОЕ СОВЕРШЕНСТВО'; box.append(d); bar.style.width = '100%'; }, 180 + BOOT.length * 290);
+  setTimeout(done, 180 + BOOT.length * 290 + 550);
+  el.addEventListener('click', done); addEventListener('keydown', done, {once: true});
+}
+boot();
+})();
+</script>
+</body>
+</html>

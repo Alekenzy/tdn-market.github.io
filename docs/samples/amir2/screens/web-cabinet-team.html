@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web · Кабинет — сотрудники, роли, согласование — TDN</title>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/tokens.css">
+<!-- Макет: 1440×1040 px. Стили экрана — как в макете. -->
+<style>
+body{margin:0;background:#F4F4F4}
+a{color:#111111}a:hover{color:#555555}
+input,button,select{font:inherit}
+input:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #111111;outline-offset:2px}
+h1,h2{text-transform:uppercase;font-weight:400!important;letter-spacing:-0.015em}button,.btn{text-transform:uppercase;letter-spacing:.06em}
+.m{font-family:'JetBrains Mono',ui-monospace,monospace}
+body{margin:0}
+.hl{text-decoration:none}.hl:hover{opacity:.75}
+.ping{animation:ping 1.8s ease-out infinite}@keyframes ping{0%{box-shadow:0 0 0 0 rgba(95,208,139,.6)}100%{box-shadow:0 0 0 10px rgba(95,208,139,0)}}
+@media (prefers-reduced-motion: reduce){.ping{animation:none}}
+</style>
+<style>/* рамка просмотра: не часть дизайна */
+body{margin:0;background:#050505}#screen{width:1440px;margin:0 auto}
+</style>
+</head>
+<body>
+<div id="screen">
+
+<div style="background:#F4F4F4;color:#111111;font-family:Inter,system-ui,sans-serif;min-width:0">
+
+<header style="background:#FFFFFF;color:#111111;border-bottom:1px solid #E3E3E3;font-family:Inter,system-ui,sans-serif">
+<div style="max-width:1360px;margin:0 auto;padding:16px 40px;display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+<a href="web-home.html" class="hl" aria-label="TDN, на главную" style="display:flex;align-items:center;gap:12px;color:#111111">
+<svg width="28" height="28" viewBox="0 0 64 64" fill="none" stroke="#111111" aria-hidden="true"><circle cx="32" cy="32" r="28" stroke-width="3"></circle><circle cx="32" cy="32" r="16" stroke-width="4.4"></circle><circle cx="32" cy="32" r="6" fill="#8A6420" stroke="none"></circle></svg>
+<svg width="70" height="21" viewBox="-2 -4 164 48" fill="none" stroke="#111111" stroke-width="4.4" aria-hidden="true"><path d="M0 0H44M22 0V41.6"></path><path d="M58 0H82A20 20 0 0 1 82 40H58Z"></path><path d="M118 -1.6V41.6M158 -1.6V41.6M118 0L158 40"></path></svg>
+</a>
+<nav aria-label="Основная навигация" style="display:flex;gap:24px;font-size:14px;padding-left:12px">
+<a href="web-catalog.html" class="hl" style="color:#111111">Каталог</a><a href="#" class="hl" style="color:#111111">Решения</a><a href="app-calc.html" class="hl" style="color:#111111">Калькулятор</a><a href="web-support.html" class="hl" style="color:#111111">Сервис</a>
+</nav>
+<label style="flex:1 1 260px;position:relative;display:flex">
+<span style="position:absolute;left:-9999px">Поиск по каталогу</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#555555" stroke-width="1.8" aria-hidden="true" style="position:absolute;left:14px;top:14px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input type="search" placeholder="Артикул, модель, параметр" style="flex:1;height:44px;padding:0 14px 0 40px;border:1px solid #DADADA;background:#F4F4F4;color:#111111;font-size:14px;font-family:inherit">
+</label>
+<a href="web-support.html" class="hl" style="height:44px;padding:0 14px;border:1px solid #C9A45C;background:#F7EFDD;color:#6B4E18;display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:0.05em;font-family:'JetBrains Mono',ui-monospace,monospace"><span class="ping" aria-hidden="true" style="width:8px;height:8px;border-radius:999px;background:#2E9E5B"></span>ИНЖЕНЕР</a>
+
+<a href="web-cabinet-orders.html" class="hl" style="height:44px;padding:0 14px 0 6px;border:1px solid #DADADA;display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.2;color:#111111"><span aria-hidden="true" style="width:32px;height:32px;background:#111111;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">ВК</span><span style="display:flex;flex-direction:column"><span style="font-weight:600">ТОО «Ваша компания»</span><span style="color:#555555;font-size:12px">Закупщик</span></span></a>
+
+
+<a href="web-checkout-business.html" class="hl" aria-label="Корзина, 3 позиции" style="height:44px;padding:0 16px;background:#111111;color:#FFFFFF;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"></path><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle></svg>3</a>
+</div>
+</header>
+
+
+<div style="max-width:1360px;margin:0 auto;padding:28px 40px 72px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<nav aria-label="Разделы кабинета" style="flex:1 1 220px;max-width:240px;display:flex;flex-direction:column;background:#FFFFFF;border:1px solid #E3E3E3">
+<div style="padding:18px 18px 14px;border-bottom:1px solid #E3E3E3;display:flex;flex-direction:column;gap:4px"><span style="font-size:14px;font-weight:600">ТОО «Ваша компания»</span><span class="m" style="font-size:12px;color:#555555">БИН 180540012345</span></div>
+<a href="#" style="padding:13px 18px;border-left:3px solid transparent;font-size:14px;text-decoration:none">Обзор</a>
+<a href="web-cabinet-orders.html" style="padding:13px 18px;border-left:3px solid transparent;font-size:14px;text-decoration:none">Заказы</a>
+<a href="app-calc.html" style="padding:13px 18px;border-left:3px solid transparent;font-size:14px;text-decoration:none">Проекты</a>
+<a href="#" style="padding:13px 18px;border-left:3px solid transparent;font-size:14px;text-decoration:none">Документы</a>
+<a href="web-cabinet-team.html" aria-current="page" style="padding:13px 18px;border-left:3px solid #111111;background:#F4F4F4;font-size:14px;font-weight:600;text-decoration:none">Сотрудники и роли</a>
+<a href="web-support.html" style="padding:13px 18px;border-left:3px solid transparent;font-size:14px;text-decoration:none">Обращения</a>
+<a href="#" style="padding:13px 18px;border-left:3px solid transparent;font-size:14px;text-decoration:none">Договор и реквизиты</a>
+</nav>
+
+<main style="flex:999 1 760px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
+<h1 style="margin:0;font-family:Unbounded,sans-serif;font-size:40px">Сотрудники и роли</h1>
+<button style="height:44px;padding:0 18px;border:0;background:#111111;color:#FFFFFF;font-size:13px;cursor:pointer">+ Пригласить сотрудника</button>
+</div>
+
+<section style="background:#FFFFFF;border:1px solid #E3E3E3">
+<div class="m" style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.3fr) 150px 130px 90px;gap:12px;padding:12px 18px;border-bottom:1px solid #E3E3E3;font-size:11px;letter-spacing:0.06em;color:#555555"><span>СОТРУДНИК</span><span>EMAIL</span><span>РОЛЬ</span><span>СТАТУС</span><span>2FA</span></div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.3fr) 150px 130px 90px;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid #EEEEEE;font-size:14px">
+<span style="display:flex;align-items:center;gap:10px;min-width:0"><span aria-hidden="true" style="width:34px;height:34px;background:#111111;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none">ВК</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Вы · Закупщик</span></span>
+<span class="m" style="font-size:12px;color:#555555;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">zakup@company.kz</span>
+<span style="display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 10px;border:1px solid #DADADA;font-size:13px">Закупщик<span aria-hidden="true" style="color:#555555">▾</span></span>
+<span class="m" style="justify-self:start;padding:5px 8px;background:#E6F4EC;color:#1E7A44;font-size:11px;letter-spacing:0.05em">АКТИВЕН</span>
+<span class="m" style="font-size:12px;color:#555555">—</span>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.3fr) 150px 130px 90px;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid #EEEEEE;font-size:14px">
+<span style="display:flex;align-items:center;gap:10px;min-width:0"><span aria-hidden="true" style="width:34px;height:34px;background:#EDEDED;color:#111111;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none">АС</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Айгерим С.</span></span>
+<span class="m" style="font-size:12px;color:#555555;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">owner@company.kz</span>
+<span style="display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 10px;border:1px solid #DADADA;font-size:13px">Администратор<span aria-hidden="true" style="color:#555555">▾</span></span>
+<span class="m" style="justify-self:start;padding:5px 8px;background:#E6F4EC;color:#1E7A44;font-size:11px;letter-spacing:0.05em">АКТИВЕН</span>
+<span class="m" style="font-size:12px;color:#1E7A44">ВКЛ</span>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.3fr) 150px 130px 90px;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid #EEEEEE;font-size:14px">
+<span style="display:flex;align-items:center;gap:10px;min-width:0"><span aria-hidden="true" style="width:34px;height:34px;background:#EDEDED;color:#111111;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none">ДК</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Данияр К.</span></span>
+<span class="m" style="font-size:12px;color:#555555;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">finance@company.kz</span>
+<span style="display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 10px;border:1px solid #DADADA;font-size:13px">Финансист<span aria-hidden="true" style="color:#555555">▾</span></span>
+<span class="m" style="justify-self:start;padding:5px 8px;background:#E6F4EC;color:#1E7A44;font-size:11px;letter-spacing:0.05em">АКТИВЕН</span>
+<span class="m" style="font-size:12px;color:#1E7A44">ВКЛ</span>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.3fr) 150px 130px 90px;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid #EEEEEE;font-size:14px">
+<span style="display:flex;align-items:center;gap:10px;min-width:0"><span aria-hidden="true" style="width:34px;height:34px;background:#EDEDED;color:#111111;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none">ЕТ</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Ерлан Т.</span></span>
+<span class="m" style="font-size:12px;color:#555555;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">tech@company.kz</span>
+<span style="display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 10px;border:1px solid #DADADA;font-size:13px">Инженер<span aria-hidden="true" style="color:#555555">▾</span></span>
+<span class="m" style="justify-self:start;padding:5px 8px;background:#E6F4EC;color:#1E7A44;font-size:11px;letter-spacing:0.05em">АКТИВЕН</span>
+<span class="m" style="font-size:12px;color:#555555">—</span>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.3fr) 150px 130px 90px;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid #EEEEEE;font-size:14px">
+<span style="display:flex;align-items:center;gap:10px;min-width:0"><span aria-hidden="true" style="width:34px;height:34px;background:#EDEDED;color:#111111;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none">МБ</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Мадина Б.</span></span>
+<span class="m" style="font-size:12px;color:#555555;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">m.b@company.kz</span>
+<span style="display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 10px;border:1px solid #DADADA;font-size:13px">Закупщик<span aria-hidden="true" style="color:#555555">▾</span></span>
+<span class="m" style="justify-self:start;padding:5px 8px;background:#FFF4D6;color:#8A5A00;font-size:11px;letter-spacing:0.05em">ПРИГЛАШЁН</span>
+<span class="m" style="font-size:12px;color:#555555">—</span>
+</div>
+
+</section>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section style="flex:1 1 380px;min-width:0;background:#111111;color:#FFFFFF;padding:24px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-family:Unbounded,sans-serif;font-size:20px">Маршрут согласования</h2><a href="#" style="color:#F0DCA6;font-size:13px">Изменить</a></div>
+
+<div style="display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-top:1px solid #2E2E2E">
+<span class="m" style="font-size:12px;color:#D4AF6A">ДО 500 000 ₸</span>
+<span style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px">
+<span style="padding:6px 10px;border:1px solid #3A3A3A">Закупщик · сам</span>
+</span>
+</div>
+
+<div style="display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-top:1px solid #2E2E2E">
+<span class="m" style="font-size:12px;color:#D4AF6A">500 000 – 3 000 000 ₸</span>
+<span style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px">
+<span style="padding:6px 10px;border:1px solid #3A3A3A">Закупщик</span><span style="padding:6px 10px;border:1px solid #3A3A3A">→ Финансист</span>
+</span>
+</div>
+
+<div style="display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-top:1px solid #2E2E2E">
+<span class="m" style="font-size:12px;color:#D4AF6A">СВЫШЕ 3 000 000 ₸</span>
+<span style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px">
+<span style="padding:6px 10px;border:1px solid #3A3A3A">Закупщик</span><span style="padding:6px 10px;border:1px solid #3A3A3A">→ Финансист</span><span style="padding:6px 10px;border:1px solid #3A3A3A">→ Администратор</span>
+</span>
+</div>
+
+<div style="font-size:12px;color:#A3A3A3;line-height:1.5">Изменение суммы или состава после одобрения отправляет заказ на согласование заново.</div>
+</section>
+
+<section style="flex:1 1 420px;min-width:0;background:#FFFFFF;border:1px solid #E3E3E3">
+<div style="padding:18px 20px;border-bottom:1px solid #E3E3E3"><h2 style="margin:0;font-family:Unbounded,sans-serif;font-size:20px">Права по ролям</h2></div>
+<div class="m" style="display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:8px;padding:10px 20px;border-bottom:1px solid #E3E3E3;font-size:11px;letter-spacing:0.05em;color:#555555"><span>ДЕЙСТВИЕ</span><span>ЗАКУП.</span><span>ИНЖ.</span><span>ФИН.</span><span>АДМ.</span></div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:8px;align-items:center;padding:11px 20px;border-bottom:1px solid #EEEEEE;font-size:13px">
+<span>Договорные цены</span>
+<span class="m" style="font-size:13px;color:#111111">✓</span><span class="m" style="font-size:13px;color:#111111">✓</span><span class="m" style="font-size:13px;color:#111111">✓</span><span class="m" style="font-size:13px;color:#111111">✓</span>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:8px;align-items:center;padding:11px 20px;border-bottom:1px solid #EEEEEE;font-size:13px">
+<span>Создать заказ, КП</span>
+<span class="m" style="font-size:13px;color:#111111">✓</span><span class="m" style="font-size:13px;color:#BDBDBD">—</span><span class="m" style="font-size:13px;color:#BDBDBD">—</span><span class="m" style="font-size:13px;color:#111111">✓</span>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:8px;align-items:center;padding:11px 20px;border-bottom:1px solid #EEEEEE;font-size:13px">
+<span>Проекты и расчёты</span>
+<span class="m" style="font-size:13px;color:#111111">✓</span><span class="m" style="font-size:13px;color:#111111">✓</span><span class="m" style="font-size:13px;color:#BDBDBD">—</span><span class="m" style="font-size:13px;color:#111111">✓</span>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:8px;align-items:center;padding:11px 20px;border-bottom:1px solid #EEEEEE;font-size:13px">
+<span>Согласовать заказ</span>
+<span class="m" style="font-size:13px;color:#BDBDBD">—</span><span class="m" style="font-size:13px;color:#BDBDBD">—</span><span class="m" style="font-size:13px;color:#111111">✓</span><span class="m" style="font-size:13px;color:#111111">✓</span>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:8px;align-items:center;padding:11px 20px;border-bottom:1px solid #EEEEEE;font-size:13px">
+<span>Счета и документы</span>
+<span class="m" style="font-size:13px;color:#111111">✓</span><span class="m" style="font-size:13px;color:#BDBDBD">—</span><span class="m" style="font-size:13px;color:#111111">✓</span><span class="m" style="font-size:13px;color:#111111">✓</span>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:8px;align-items:center;padding:11px 20px;border-bottom:1px solid #EEEEEE;font-size:13px">
+<span>Сотрудники и лимиты</span>
+<span class="m" style="font-size:13px;color:#BDBDBD">—</span><span class="m" style="font-size:13px;color:#BDBDBD">—</span><span class="m" style="font-size:13px;color:#BDBDBD">—</span><span class="m" style="font-size:13px;color:#111111">✓</span>
+</div>
+
+</section>
+</div>
+</main>
+</div>
+</div>
+
+</div>
+</body>
+</html>

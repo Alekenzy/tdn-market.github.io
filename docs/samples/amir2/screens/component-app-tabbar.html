@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App · Компонент: нижнее меню — TDN</title>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/tokens.css">
+<!-- Макет: 358×64 px. Стили экрана — как в макете. -->
+<style>
+body{margin:0}
+.tb{transition:transform .2s ease,background .2s ease}.tb:hover{transform:translateY(-2px)}.tb:active{transform:scale(.94)}
+.tb svg{filter:drop-shadow(0 3px 3px rgba(0,0,0,.7))}
+@media (prefers-reduced-motion: reduce){.tb{transition:none}}
+</style>
+<style>/* рамка просмотра: не часть дизайна */
+body{margin:0;min-height:100vh;background:#1A1A1A;display:flex;justify-content:center;align-items:flex-start;padding:40px 16px;box-sizing:border-box}#screen{flex:none;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+</style>
+</head>
+<body>
+<div id="screen">
+
+<nav aria-label="Нижняя навигация" style="width:358px;height:64px;box-sizing:border-box;padding:7px;background:#0E0E0E;border:1px solid #2E2E2E;box-shadow:0 18px 40px rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:space-between;font-family:Inter,system-ui,sans-serif">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<linearGradient id="tbIdle" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="0.55" stop-color="#C9C9C9"></stop><stop offset="1" stop-color="#6E6E6E"></stop></linearGradient>
+<linearGradient id="tbAct" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#FBEFC8"></stop><stop offset="0.5" stop-color="#D4AF6A"></stop><stop offset="1" stop-color="#7A5A24"></stop></linearGradient>
+</defs></svg>
+
+<a href="app-home.html" aria-label="Главная" class="tb" style="height:48px;min-width:48px;padding:0 14px;background:#1A150B;border:1px solid #5C4A22;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none">
+<svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 13.5L14 5l10 8.5V24a1.5 1.5 0 01-1.5 1.5h-17A1.5 1.5 0 014 24z" fill="url(#tbAct)"></path><rect x="11.5" y="17" width="5" height="8.5" rx="1" fill="#000000" opacity="0.35"></rect><path d="M4.6 13.2L14 5.5l9.4 7.7" fill="none" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="1"></path></svg>
+<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#F0DCA6">ГЛАВНАЯ</span>
+</a>
+
+<a href="web-catalog.html" aria-label="Каталог" class="tb" style="height:48px;min-width:48px;padding:0 0;background:transparent;border:1px solid transparent;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none">
+<svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="9" height="9" rx="1.5" fill="url(#tbIdle)"></rect><rect x="15" y="4" width="9" height="9" rx="1.5" fill="url(#tbIdle)" opacity="0.8"></rect><rect x="4" y="15" width="9" height="9" rx="1.5" fill="url(#tbIdle)" opacity="0.8"></rect><rect x="15" y="15" width="9" height="9" rx="1.5" fill="url(#tbIdle)" opacity="0.6"></rect><path d="M4.6 4.6h7.8M15.6 4.6h7.8" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="1"></path></svg>
+
+</a>
+
+<a href="app-calc.html" aria-label="Проекты" class="tb" style="height:48px;min-width:48px;padding:0 0;background:transparent;border:1px solid transparent;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none">
+<svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><path d="M7.5 3.5h9.5l5 5V24a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 016 24V5a1.5 1.5 0 011.5-1.5z" fill="url(#tbIdle)"></path><path d="M17 3.5v5h5z" fill="#000000" opacity="0.3"></path><path d="M10 14h8M10 18h8M10 22h5" stroke="#000000" stroke-opacity="0.4" stroke-width="1.6" stroke-linecap="round"></path></svg>
+
+</a>
+
+<a href="app-cart.html" aria-label="Корзина, 3 позиции" class="tb" style="position:relative;height:48px;min-width:48px;padding:0 0;background:transparent;border:1px solid transparent;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none">
+<svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><path d="M2.5 4.5h3l2.6 12" fill="none" stroke="url(#tbIdle)" stroke-width="2.2" stroke-linecap="round"></path><path d="M6 8h18l-2.2 9.5a2 2 0 01-2 1.5H10a2 2 0 01-2-1.6z" fill="url(#tbIdle)"></path><path d="M6.6 8.6h16.6" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="1"></path><circle cx="10.5" cy="23" r="2.2" fill="url(#tbIdle)"></circle><circle cx="19.5" cy="23" r="2.2" fill="url(#tbIdle)"></circle></svg>
+
+<span aria-hidden="true" style="position:absolute;right:4px;top:4px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;background:#D4AF6A;color:#111111;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">3</span>
+</a>
+
+<a href="#" aria-label="Профиль" class="tb" style="height:48px;min-width:48px;padding:0 0;background:transparent;border:1px solid transparent;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none">
+<svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="9.5" r="5" fill="url(#tbIdle)"></circle><path d="M4.5 25c1.2-5 4.8-8 9.5-8s8.3 3 9.5 8z" fill="url(#tbIdle)"></path><path d="M10.6 7.2a4.4 4.4 0 016.8 0" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="1"></path></svg>
+
+</a>
+</nav>
+
+</div>
+</body>
+</html>
