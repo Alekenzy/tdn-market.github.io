@@ -47,6 +47,9 @@
   .stage{position:fixed;inset:var(--bar) 0 0;transition:inset .45s cubic-bezier(.7,0,.2,1)}
   body.full .stage{inset:0}
   iframe{width:100%;height:100%;border:0;background:#fff;display:block}
+  /* мобильные экраны (390 px) — по центру, в рамке телефона */
+  .stage.phone{display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#1c1c20,#0b0b0c 70%)}
+  .stage.phone iframe{width:390px;height:min(844px,calc(100% - 32px));border-radius:36px;box-shadow:0 0 0 10px #1d1d21,0 0 0 11px #333,0 30px 80px rgba(0,0,0,.6)}
   .load{position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);pointer-events:none;opacity:0;transition:opacity .3s}
   .load.on{opacity:1}
   .load div{text-align:center;font:500 12px/1.6 "JetBrains Mono",monospace;color:var(--mute);letter-spacing:.1em}
@@ -80,25 +83,19 @@
   <iframe id="view" title="Просмотр варианта" allow="fullscreen; clipboard-write"></iframe>
   <div class="load" id="load"><div id="loadTxt">ЗАГРУЗКА</div></div>
 </main>
+<script src="boards.js"></script>
 <script>
-// Все 7 вариантов. files: экраны внутри варианта; heavy — показать предупреждение о размере.
+// Экраны из «досок» Amir и Anwar распакованы tools/split_boards.py в boards.js: [название, путь, раздел, ширина].
+const fromBoards = a => BOARDS[a].flatMap(([g, items]) => items.map(([name, path, w]) => [name, path, g, w]));
+// Все 7 вариантов. files: [название, путь, раздел?, ширина?] — экраны внутри варианта.
 const V = [
-  {id:'amir',  n:'A', name:'Amir',   group:'Команда', files:[
-    ['Экраны Web и App','samples/amir/TDN_—_UX_UI_мокап_Web_и_App_Экраны_Web_и_App.html']], heavy:'~37 МБ, первая загрузка дольше'},
+  {id:'amir',  n:'A', name:'Amir',   group:'Команда', files: fromBoards('amir')},
   {id:'amir2', n:'B', name:'Amir 2', group:'Команда', files:[['Оглавление всех экранов','samples/amir2/index.html']]},
-  {id:'anwar', n:'C', name:'Anwar',  group:'Команда', files:[
-    ['01 · Главная и UI-kit','samples/anwar/TDN_Web_—_прототип_01_·_Главная_и_UI_kit.html'],
-    ['02 · Каталог и закупка','samples/anwar/TDN_Web_—_прототип_02_·_Каталог_и_закупка.html'],
-    ['03 · Калькулятор FTTH/GPON','samples/anwar/TDN_Web_—_прототип_03_·_Калькулятор_FTTH_GPON.html'],
-    ['04 · Кабинет, вход, сервис','samples/anwar/TDN_Web_—_прототип_04_·_Кабинет,_вход,_сервис,_состояния.html'],
-    ['05 · Админка','samples/anwar/TDN Web — прототип - 05 · Админка TDN.html'],
-    ['06 · КП, оплата, заказы','samples/anwar/TDN_Web_—_прототип_06_·_КП,_оплата,_заказы,_профиль.html'],
-    ['07 · Контент и навигация','samples/anwar/TDN_Web_—_прототип_07_·_Контент_и_навигация_2.html'],
-    ['08 · Печатные формы','samples/anwar/TDN_Web_—_прототип_08_·_Печатные_формы.html']]},
+  {id:'anwar', n:'C', name:'Anwar',  group:'Команда', files: fromBoards('anwar')},
   {id:'gulnur',n:'D', name:'Gulnur', group:'Команда', files:[
     ['Интерактивный мокап','samples/gulnur/TDN_Interactive_Mockup.html'],
     ['Интерактивный мокап v2','samples/gulnur/TDN_Interactive_Mockup1.html'],
-    ['Прототип 01 · Главная и UI-kit','samples/gulnur/TDN_Web_—_прототип_01_·_Главная_и_UI_kit.html']]},
+    ['Прототип 01 · Главная (тот же файл, что у Anwar)','samples/anwar/screens/01.html']]},
   {id:'svet',  n:'01', name:'Свет',  group:'Новые', ours:1, files:[['Главная','ours/01-svet/index.html']]},
   {id:'beton', n:'02', name:'Бетон', group:'Новые', ours:1, files:[['Главная','ours/02-beton/index.html']]},
   {id:'cup',   n:'03', name:'ЦУП',   group:'Новые', ours:1, files:[['Главная','ours/03-cup/index.html']]},
@@ -131,10 +128,15 @@ function go(i, f) {
   V.forEach(x => x.el.setAttribute('aria-selected', x === v));
   v.el.scrollIntoView({block: 'nearest', inline: 'nearest'});
   sel.hidden = v.files.length < 2;
-  sel.innerHTML = v.files.map((x, k) => `<option value="${k}">${x[0]}</option>`).join('');
+  let og = '';
+  sel.innerHTML = v.files.map((x, k) => {
+    const head = x[2] && x[2] !== og ? (og ? '</optgroup>' : '') + `<optgroup label="${(og = x[2])}">` : '';
+    return head + `<option value="${k}">${x[0]}</option>`;
+  }).join('') + (og ? '</optgroup>' : '');
+  $('.stage').classList.toggle('phone', (v.files[curFile][3] || 1440) < 600);
   sel.value = curFile;
   const url = encodeURI(v.files[curFile][1]);
-  $('#loadTxt').innerHTML = `ЗАГРУЗКА · ${v.name.toUpperCase()}${v.heavy ? '<br>' + v.heavy : ''}<span></span>`;
+  $('#loadTxt').innerHTML = `ЗАГРУЗКА · ${v.name.toUpperCase()}<span></span>`;
   load.classList.add('on');
   frame.src = url;
   $('#open').href = url;
