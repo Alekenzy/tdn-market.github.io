@@ -1,0 +1,1121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TDN — Отчёт 2026 · Инженерное совершенство</title>
+<meta name="description" content="TDN — единая B2B-платформа комплектации, проектирования и строительства телекоммуникационных сетей.">
+<meta name="theme-color" content="#F6F4EF">
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('ready')},2500)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F4EF;--paper2:#EDEAE2;--ink:#111;--gr:#555;--mute:#8C887E;--rule:#D8D3C8;
+  --red:#D23A2F;--yel:#E2A913;--blue:#2E79BD;
+  --serif:"Literata",Georgia,"Times New Roman",serif;
+  --sans:"Inter Tight","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(20px,4vw,56px);--hh:56px;--ease:cubic-bezier(.7,0,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+::selection{background:var(--ink);color:var(--paper)}
+.wrap{max-width:1400px;margin:0 auto;padding:0 var(--pad)}
+.row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.sc{font:600 11px/1.35 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.mute{color:var(--mute)}
+.rule{display:block;height:1px;background:var(--ink);border:0;margin:0;transform-origin:left}
+.rule.thin{background:var(--rule)}
+.rule.thick{height:3px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- header ---------- */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;height:var(--hh);background:rgba(246,244,239,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.hdr .wrap{height:100%;display:flex;align-items:center;gap:22px}
+.prog{position:absolute;left:0;top:0;height:2px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.logo{font:700 15px/1 var(--sans);letter-spacing:.34em;text-decoration:none;white-space:nowrap}
+.issue{font-size:12px;color:var(--mute);white-space:nowrap}
+.secind{flex:1;min-width:0;display:flex;justify-content:center;overflow:hidden;height:20px}
+.secind span{display:block;font:italic 400 15px/20px var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav{display:flex;gap:22px}
+.nav a,.ulink{text-decoration:none;font-size:14px;position:relative;white-space:nowrap}
+.nav a:after,.ulink:after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.nav a:hover:after,.ulink:hover:after{transform:scaleX(1);transform-origin:left}
+.cartbtn{display:flex;align-items:center;gap:8px;border:1px solid var(--ink);background:none;padding:7px 12px;font-size:13px;white-space:nowrap}
+.cartbtn b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;background:var(--ink);color:var(--paper);font-size:11px;border-radius:10px}
+.cartbtn .s{color:var(--gr)}
+.cartbtn.bump b{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.45)}}
+.cartp{position:fixed;top:calc(var(--hh) + 10px);right:var(--pad);width:min(400px,calc(100vw - 32px));background:var(--paper);border:1px solid var(--ink);box-shadow:10px 10px 0 rgba(17,17,17,.07);padding:18px 20px;z-index:60;display:none}
+.cartp.open{display:block}
+.cartp h4{margin:0 0 10px;font:400 22px var(--serif)}
+.cartp ul{list-style:none;margin:0;padding:0;max-height:46vh;overflow:auto}
+.cartp li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--rule);font-size:13.5px}
+.cartp .tot{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--ink);font-weight:600}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);text-decoration:none;font:600 12.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;position:relative;overflow:hidden;isolation:isolate;transition:color .45s var(--ease)}
+.btn:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--paper);transform:translateY(101%);transition:transform .45s var(--ease)}
+.btn:hover{color:var(--ink)}
+.btn:hover:before{transform:none}
+.btn.ghost{background:none;color:var(--ink)}
+.btn.ghost:before{background:var(--ink)}
+.btn.ghost:hover{color:var(--paper)}
+.btn.sm{padding:10px 14px;font-size:11px}
+.btn.done{background:none;color:var(--ink)}
+.btn i{font-style:normal;transition:transform .35s var(--ease)}
+.btn:hover i{transform:translateX(4px)}
+
+/* ---------- cover ---------- */
+.cover{padding-top:calc(var(--hh) + 26px)}
+.mast{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding-bottom:14px}
+.mast .wm{font:700 clamp(46px,8.4vw,128px)/.82 var(--sans);letter-spacing:.3em;margin-right:-.3em}
+.mast .meta{text-align:right;display:flex;flex-direction:column;gap:4px}
+.mast .meta em{font:italic 400 clamp(16px,1.5vw,20px)/1.2 var(--serif)}
+.dbl{display:grid;gap:3px}
+.cover .body{padding:clamp(28px,4vw,56px) 0 clamp(28px,4vw,48px)}
+.cover .left{grid-column:1/9}
+.h1{font:400 clamp(50px,8.4vw,136px)/.94 var(--serif);letter-spacing:-.025em;margin:.18em 0 .32em}
+.h1 em,.h2 em,.cta h2 em{font-style:italic;font-weight:300}
+.cover .lead{max-width:40ch}
+.search{display:flex;align-items:center;border-bottom:1.5px solid var(--ink);max-width:580px;margin-top:30px}
+.search input{flex:1;min-width:0;border:0;background:none;padding:12px 0;font:400 19px var(--serif)}
+.search input:focus{outline:none}
+.search input::placeholder{color:var(--mute);font-style:italic}
+.search button{border:0;background:none;padding:12px 0 12px 16px;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.chip{border:1px solid var(--rule);background:none;border-radius:999px;padding:5px 12px;font-size:13px;transition:border-color .25s,background .25s,color .25s}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.toc{grid-column:9/13;align-self:end}
+.toc h2{margin:0 0 10px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:flex;align-items:baseline;gap:10px;padding:9px 0;border-top:1px solid var(--rule);text-decoration:none}
+.toc .n{font:600 11px var(--sans);letter-spacing:.08em;color:var(--mute);width:22px;flex:none}
+.toc .t{font:400 17px/1.25 var(--serif);transition:font-style .2s}
+.toc .d{flex:1;border-bottom:1px dotted var(--mute);transform:translateY(-4px);min-width:16px}
+.toc .p{font-size:13px;color:var(--mute)}
+.toc a:hover .t{font-style:italic}
+.fig{margin:0}
+.ph{overflow:hidden;position:relative;background:#111}
+.cover .ph{aspect-ratio:16/6.6}
+.ph img{width:100%;height:100%;object-fit:cover}
+.kb{animation:kb 24s ease-in-out infinite alternate;transform-origin:62% 55%}
+@keyframes kb{from{transform:scale(1.16) translate(-1.5%,1%)}to{transform:scale(1)}}
+figcaption{display:flex;gap:16px;justify-content:space-between;padding:10px 0;font-size:13px;color:var(--gr);border-bottom:1px solid var(--rule)}
+figcaption b{font-weight:600;color:var(--ink)}
+
+/* ---------- sections ---------- */
+.sec{padding:clamp(72px,10vw,140px) 0;border-top:1px solid var(--rule);position:relative}
+.margin{grid-column:1/3;display:flex;flex-direction:column;gap:4px;padding-top:8px}
+.secno{font:italic 400 24px/1 var(--serif)}
+.pg{font-size:12px;color:var(--mute)}
+.main{grid-column:3/13;min-width:0}
+.h2{font:400 clamp(38px,5.2vw,76px)/1.02 var(--serif);letter-spacing:-.018em;margin:.22em 0 .5em;max-width:17ch}
+.lead{font:400 clamp(18px,1.55vw,22px)/1.5 var(--serif);color:#2a2a2a;max-width:62ch;margin:0}
+.dropcap:first-letter{float:left;font:400 4.6em/.82 var(--serif);padding:.05em .09em 0 0;color:var(--red)}
+.ln{padding-bottom:.04em}
+
+/* kpi */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:44px}
+.kpi{padding:22px 20px 26px;border-right:1px solid var(--rule)}
+.kpi:first-child{padding-left:0}
+.kpi:last-child{border-right:0}
+.kpi .v{font:300 clamp(46px,6.2vw,104px)/1 var(--serif);letter-spacing:-.035em;white-space:nowrap}
+.kpi .v small{font-size:.36em;font-style:italic;letter-spacing:0;margin-left:.1em}
+.kpi .l{margin-top:14px;font-size:14px;color:var(--gr);max-width:24ch}
+sup a{text-decoration:none;color:var(--blue);font-size:.75em;margin-left:2px}
+.notes{margin-top:40px;font-size:12.5px;color:var(--gr);border-top:1px solid var(--rule);padding-top:12px;columns:2;column-gap:40px}
+.notes p{margin:0 0 6px;break-inside:avoid}
+
+/* story */
+.story{margin-top:56px}
+.chart{grid-column:1/8;position:sticky;top:calc(var(--hh) + 36px);height:min(640px,calc(100vh - var(--hh) - 72px));display:flex;flex-direction:column;align-self:start}
+.chart .ct{font:400 clamp(18px,1.6vw,22px)/1.3 var(--serif);min-height:2.6em;border-top:3px solid var(--ink);padding-top:12px}
+.chart svg{flex:1;width:100%;min-height:0}
+.chart .src{font-size:12px;color:var(--mute);border-top:1px solid var(--rule);padding-top:8px}
+.steps{grid-column:9/13}
+.step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .6s}
+.step.on{opacity:1}
+.step .num{font:italic 400 16px var(--serif);color:var(--mute)}
+.step h3{font:400 clamp(24px,2.2vw,30px)/1.2 var(--serif);margin:.3em 0 .5em}
+.step p{color:var(--gr);margin:0}
+.ax{font:12px var(--sans);fill:var(--mute)}
+.vl{font:600 14px var(--sans);fill:var(--ink)}
+.lb{font:13px var(--sans);fill:var(--gr)}
+.gl{stroke:var(--rule);stroke-width:1}
+.gl.base{stroke:var(--ink)}
+.trend{fill:none;stroke:var(--red);stroke-width:2.2;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s .45s var(--ease)}
+.trend.on{stroke-dashoffset:0}
+
+/* collections */
+.spread{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end;padding:clamp(40px,6vw,72px) 0;border-bottom:1px solid var(--rule)}
+.spread .fig{grid-column:1/8}
+.spread .txt{grid-column:9/13}
+.spread.rev .fig{grid-column:6/13;order:2}
+.spread.rev .txt{grid-column:1/5;order:1}
+.spread .ph{aspect-ratio:4/3}
+.spread .ph img{height:120%;margin-top:-10%;will-change:transform;transition:scale 1.2s var(--ease)}
+.spread:hover .ph img{scale:1.04}
+.roman{font:300 italic clamp(64px,7.5vw,116px)/.8 var(--serif);display:block;margin-bottom:18px}
+.colmark{display:inline-flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid var(--ink);flex:none}
+.dot.w{background:#fff}.dot.r{background:var(--red);border-color:var(--red)}.dot.y{background:var(--yel);border-color:var(--yel)}.dot.b{background:var(--blue);border-color:var(--blue)}.dot.n{background:var(--rule);border-color:var(--rule)}
+.spread h3{font:400 clamp(30px,3.2vw,46px)/1.05 var(--serif);margin:.35em 0 .45em}
+.spread p{color:var(--gr);margin:0}
+.spec{margin:22px 0 20px;border-top:1px solid var(--ink);font-size:13px}
+.spec div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--rule)}
+.spec span:first-child{color:var(--mute)}
+.spec span:last-child{text-align:right}
+
+/* quote */
+.quote{padding:clamp(90px,13vw,190px) 0;border-top:1px solid var(--rule)}
+.quote blockquote{grid-column:2/12;margin:0;font:300 clamp(30px,4.3vw,66px)/1.16 var(--serif);letter-spacing:-.012em}
+.qmark{display:block;font:italic 300 clamp(110px,13vw,200px)/1 var(--serif);color:var(--red);height:.72em;margin:0 0 0 -.04em;overflow:visible}
+.quote .w{transition:opacity .25s}
+.quote cite{display:block;margin-top:30px;font:normal 600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gr)}
+
+/* catalog */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin:34px 0 14px}
+.toolbar .search{margin:0;max-width:340px;flex:1 1 240px}
+.toolbar .search input{font-size:16px;padding:8px 0}
+table.price{width:100%;border-collapse:collapse;font-size:14px}
+.price th{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-align:left;padding:10px 8px;border-bottom:1px solid var(--ink);white-space:nowrap}
+.price td{padding:12px 8px;border-bottom:1px solid var(--rule);vertical-align:middle}
+.price tbody tr{transition:background .3s}
+.price tbody tr:hover{background:var(--paper2)}
+.price tr.flash{animation:flash 1.1s var(--ease)}
+@keyframes flash{0%{background:#fff3c4}100%{background:transparent}}
+.thumb{width:72px;height:54px;object-fit:cover;background:#111}
+.pname{font:500 15px/1.3 var(--sans)}
+.pmeta{font-size:12.5px;color:var(--gr)}
+.sku{font-size:11.5px;color:var(--mute);letter-spacing:.05em;display:flex;align-items:center;gap:6px}
+.num{text-align:right;white-space:nowrap}
+.st{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:#3E9B5A;vertical-align:1px}
+.st.ord{background:none;border:1px solid var(--mute)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--ink)}
+.qty button{width:30px;height:32px;border:0;background:none;font-size:16px;transition:background .2s,color .2s}
+.qty button:hover{background:var(--ink);color:var(--paper)}
+.qty input{width:52px;height:32px;border:0;border-left:1px solid var(--rule);border-right:1px solid var(--rule);text-align:center;background:none;-moz-appearance:textfield;appearance:textfield}
+.qty input::-webkit-inner-spin-button{appearance:none}
+.empty td{padding:28px 8px;font:italic 400 18px var(--serif);color:var(--gr)}
+.demo{font-size:12px;color:var(--mute);margin-top:12px}
+
+/* calculator */
+.memo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;margin-top:40px;border-top:3px solid var(--ink)}
+.memo .inp{grid-column:1/5;padding-top:18px}
+.memo .out{grid-column:5/13;padding:18px 0 0 24px;border-left:1px solid var(--rule);min-width:0}
+.memo h3{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px;color:var(--gr)}
+.field{display:grid;grid-template-columns:1fr 112px;align-items:end;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.field label{font-size:14px;line-height:1.3}
+.field label b{font:italic 400 19px var(--serif);margin-right:6px}
+.field input,.field select{border:0;border-bottom:1.5px solid var(--ink);background:none;padding:4px 0;font:500 20px var(--serif);text-align:right;width:100%;border-radius:0}
+.field input:focus,.field select:focus{outline:none;border-bottom-color:var(--blue)}
+.field .err{grid-column:1/-1;color:var(--red);font-size:12px;min-height:0}
+.field.bad input{border-bottom-color:var(--red)}
+.res{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--ink)}
+.res div{padding:6px 12px 16px 0}
+.res .v{font:300 clamp(34px,3.6vw,58px)/1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
+.res .v small{font-size:.4em;font-style:italic;margin-left:.15em}
+.res .k{font-size:12.5px;color:var(--gr);margin-top:6px}
+.tree{width:100%;height:auto;margin:14px 0 4px;display:block}
+.tree path{fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:0}
+.tree path.f{stroke:#9b968b;stroke-width:.8}
+.tree.anim path{animation:draw .9s var(--ease) both}
+@keyframes draw{from{stroke-dashoffset:1}}
+.tree .olt{fill:var(--ink)}
+.tree .tn{font:600 13px var(--sans);fill:var(--paper);letter-spacing:.1em}
+.tree .ts{font:12px var(--sans);fill:var(--gr)}
+.tree .th{font:600 10px var(--sans);fill:var(--mute);letter-spacing:.14em}
+.tree .sp{fill:var(--paper);stroke:var(--blue);stroke-width:1.5}
+.tree .ont{fill:var(--ink)}
+.tree.anim .sp,.tree.anim .ont{animation:pop .5s var(--ease) both}
+@keyframes pop{from{opacity:0}}
+table.bom{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+.bom td,.bom th{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:left}
+.bom th{font:600 10.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border-bottom-color:var(--ink)}
+.bom tfoot td{font-weight:600;border-bottom:0;border-top:1px solid var(--ink)}
+.stamp{display:inline-block;border:1.5px solid var(--red);color:var(--red);padding:6px 12px;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;transform:rotate(-2deg)}
+.warns{list-style:none;margin:14px 0 0;padding:0;font-size:13px;color:var(--gr)}
+.warns li{padding:3px 0 3px 18px;position:relative}
+.warns li:before{content:"※";position:absolute;left:0;color:var(--red)}
+.warns li.red{color:var(--red)}
+.memo .actions{margin-top:22px;align-items:center}
+
+/* timeline */
+.tl{position:relative;margin:60px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;--p:0}
+.tl:before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:var(--rule)}
+.tl:after{content:"";position:absolute;left:0;right:0;top:8px;height:3px;background:var(--ink);transform:scaleX(var(--p));transform-origin:left}
+.tl li{list-style:none;position:relative;padding-top:40px}
+.tl .node{position:absolute;top:0;left:0;width:19px;height:19px;border-radius:50%;border:1px solid var(--ink);background:var(--paper);z-index:1;transition:background .35s,transform .35s var(--ease)}
+.tl li.on .node{background:var(--ink);transform:scale(1.15)}
+.tl .tag{color:var(--mute)}
+.tl .stt{font:400 22px/1.2 var(--serif);margin:6px 0 8px}
+.tl .ds{font-size:13.5px;color:var(--gr)}
+
+/* audience */
+.aud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:44px}
+.aud article{padding:22px 22px 26px 0;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:10px}
+.aud article+article{padding-left:22px}
+.aud article:last-child{border-right:0}
+.aud .rn{font:300 italic 46px/1 var(--serif);color:var(--mute);transition:color .3s}
+.aud article:hover .rn{color:var(--red)}
+.aud h3{font:400 24px/1.2 var(--serif);margin:0}
+.aud p{margin:0;color:var(--gr);font-size:14.5px;flex:1}
+
+/* cta */
+.cta{background:var(--ink);color:var(--paper);border-top:0}
+.cta .margin .pg,.cta .mute{color:#9a968c}
+.cta h2{font:400 clamp(38px,5vw,74px)/1.02 var(--serif);letter-spacing:-.018em;margin:.2em 0 .45em}
+.cta p{color:#c9c5bb;max-width:46ch}
+.form{display:grid;gap:4px;margin-top:8px}
+.form label{display:grid;gap:2px;font-size:12px;color:#9a968c;letter-spacing:.08em;text-transform:uppercase}
+.form input{border:0;border-bottom:1px solid #4a4843;background:none;color:var(--paper);padding:10px 0 12px;font:400 19px var(--serif);text-transform:none;letter-spacing:0}
+.form input:focus{outline:none;border-bottom-color:var(--paper)}
+.form .btn{margin-top:22px;justify-self:start;background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.form .btn:before{background:var(--ink)}
+.form .btn:hover{color:var(--paper)}
+.form .err{color:#ff8a7e;font-size:13px;min-height:1.2em;text-transform:none;letter-spacing:0}
+
+/* app */
+.app .main{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));column-gap:24px;align-items:center}
+.app .txt{grid-column:1/6}
+.app .dev{grid-column:7/11;display:flex;justify-content:center;perspective:1200px}
+.app ul{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--ink)}
+.app li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.app li b{font:italic 400 17px var(--serif)}
+.app li span{color:var(--gr);font-size:14.5px}
+.phone{width:min(290px,72vw);aspect-ratio:9/19;border-radius:42px;background:#111;padding:11px;box-shadow:0 40px 80px -30px rgba(17,17,17,.45);will-change:transform}
+.scr{width:100%;height:100%;border-radius:32px;background:var(--paper);overflow:hidden;display:flex;flex-direction:column;font-size:11px}
+.scr .top{padding:22px 16px 10px;display:flex;justify-content:space-between;align-items:center}
+.scr .top b{letter-spacing:.3em;font-size:12px}
+.scr .s{margin:0 14px;padding:8px 10px;border:1px solid var(--ink);color:var(--mute);font-style:italic;font-family:var(--serif)}
+.scr .ttl{margin:14px 14px 6px;font:400 20px/1.1 var(--serif)}
+.scr .it{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:center;margin:0 14px;padding:7px 0;border-bottom:1px solid var(--rule)}
+.scr .it img{width:44px;height:34px;object-fit:cover}
+.scr .it em{font-style:normal;color:var(--gr);display:block;font-size:10px}
+.scr .it span{font-weight:600}
+.scr .tab{margin-top:auto;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--rule);padding:10px 4px 16px;text-align:center;font-size:9px;color:var(--mute)}
+.scr .tab .on{color:var(--ink);font-weight:600}
+.stores{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+
+/* footer */
+.colo{padding:clamp(70px,9vw,120px) 0 40px;border-top:3px solid var(--ink)}
+.colo .big{font:300 clamp(54px,10vw,168px)/.9 var(--serif);letter-spacing:-.03em;margin:0 0 60px}
+.colo .big em{font-style:italic}
+.colo .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px;border-top:1px solid var(--ink);padding-top:18px;font-size:13.5px;color:var(--gr)}
+.colo h4{margin:0 0 10px;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.colo a{display:block;text-decoration:none;padding:2px 0}
+.colo a:hover{color:var(--ink)}
+.colo .bottom{display:flex;justify-content:space-between;margin-top:46px;font-size:12px;color:var(--mute);gap:16px;flex-wrap:wrap}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 80px));visibility:hidden;background:var(--ink);color:var(--paper);padding:13px 20px;font-size:14px;z-index:70;transition:transform .5s var(--ease),visibility .5s;max-width:calc(100vw - 32px);box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+
+.js:not(.ready) .cover .split{visibility:hidden}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .nav{display:none}
+  .toc{grid-column:1/-1;margin-top:40px}
+  .cover .left{grid-column:1/-1}
+  .chart{grid-column:1/-1;position:sticky;top:var(--hh);height:auto;z-index:2;background:var(--paper);padding-bottom:6px}
+  .chart svg{height:260px;flex:none}
+  .steps{grid-column:1/-1}
+  .step{min-height:60vh}
+  .memo .inp{grid-column:1/-1}
+  .memo .out{grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid var(--rule);margin-top:24px}
+  .app .txt,.app .dev{grid-column:1/-1}
+  .app .dev{margin-top:48px}
+}
+@media (max-width:860px){
+  .margin{grid-column:1/-1;flex-direction:row;align-items:baseline;gap:16px;margin-bottom:8px}
+  .main{grid-column:1/-1}
+  .issue,.secind{display:none}
+  .hdr .wrap{justify-content:space-between}
+  .kpis,.aud{grid-template-columns:1fr 1fr}
+  .kpi:nth-child(2n){border-right:0}
+  .kpi:nth-child(3){padding-left:0}
+  .kpi:nth-child(n+3){border-top:1px solid var(--rule)}
+  .aud article{padding:20px 16px 22px 0}
+  .aud article:nth-child(2n){border-right:0;padding-left:16px}
+  .aud article:nth-child(3){padding-left:0}
+  .aud article:nth-child(n+3){border-top:1px solid var(--rule)}
+  .notes{columns:1}
+  .spread .fig,.spread .txt,.spread.rev .fig,.spread.rev .txt{grid-column:1/-1;order:0}
+  .spread .txt{margin-top:24px}
+  .price thead{display:none}
+  .price tbody tr{display:grid;grid-template-columns:76px 1fr auto;gap:6px 12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+  .price td{border:0;padding:0}
+  .price .c-img{grid-row:1/4}
+  .price .c-name{grid-column:2/4}
+  .price .c-stock{grid-column:2/4;font-size:13px}
+  .price .c-price{grid-column:2/3;text-align:left}
+  .price .c-step{display:none}
+  .price .c-sum{grid-column:3/4}
+  .price .c-qty{grid-column:1/3}
+  .price .c-add{grid-column:3/4;text-align:right}
+  .price .empty{display:block}
+  .res{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tl{grid-template-columns:1fr;gap:28px}
+  .tl:before{left:9px;right:auto;top:0;bottom:0;width:1px;height:auto}
+  .tl:after{left:8px;right:auto;top:0;bottom:0;width:3px;height:auto;transform:scaleY(var(--p));transform-origin:top}
+  .tl li{padding:0 0 0 44px}
+  .colo .cols{grid-template-columns:1fr 1fr}
+  .cta .main>*{grid-column:1/-1!important}
+  .cta form{margin-top:28px}
+}
+@media (max-width:520px){
+  .kpis,.aud{grid-template-columns:1fr}
+  .kpi,.aud article,.aud article:nth-child(2n){padding-left:0;border-right:0;border-top:1px solid var(--rule)}
+  .cartbtn .s{display:none}
+  .mast{flex-direction:column;align-items:flex-start}
+  .mast .meta{text-align:left}
+  .field{grid-template-columns:1fr 92px}
+  .colo .cols{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .trend{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="prog" id="prog"></div>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="TDN — на обложку">TDN</a>
+    <span class="issue">Отчёт · Выпуск 2026</span>
+    <div class="secind" aria-hidden="true"><span id="secind">Обложка · Выпуск 2026</span></div>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#s03">Коллекции</a><a href="#s04">Каталог</a><a href="#s05">Расчёт</a><a href="#s06">Закупка</a><a href="#s08">Инженер</a>
+    </nav>
+    <button class="cartbtn" id="cartbtn" aria-haspopup="dialog" aria-controls="cartp">Корзина <b id="cartN">0</b><span class="s" id="cartSum"></span></button>
+  </div>
+</header>
+<div class="cartp" id="cartp" role="dialog" aria-label="Корзина">
+  <h4>Корзина</h4>
+  <ul id="cartList"></ul>
+  <div class="tot"><span>Итого, демо-цены</span><span id="cartTot">0 ₸</span></div>
+  <div class="actions" style="margin-top:6px"><button class="btn sm" id="kp"><span>Запросить КП</span></button><button class="btn sm ghost" id="cartClose"><span>Закрыть</span></button></div>
+</div>
+
+<main id="top">
+<!-- ============ ОБЛОЖКА ============ -->
+<section class="cover" data-title="Обложка · Выпуск 2026">
+  <div class="wrap">
+    <div class="mast">
+      <div class="wm rv-mast">TDN</div>
+      <div class="meta">
+        <span class="sc">Выпуск 2026 · № 01 · Алматы</span>
+        <em>Инженерное совершенство</em>
+        <span class="sc mute">Build what connects</span>
+      </div>
+    </div>
+    <div class="dbl"><hr class="rule thick draw"><hr class="rule draw"></div>
+
+    <div class="row body">
+      <div class="left">
+        <p class="sc rv">Отчёт платформы · B2B-комплектация телеком-сетей</p>
+        <h1 class="h1 split">Создаём <em>основу</em><br>для связи</h1>
+        <p class="lead rv">Оборудование, расчёт FTTH/GPON и корпоративная закупка — в одной системе для операторов связи, интеграторов и инфраструктурных компаний Казахстана.</p>
+        <form class="search rv" id="heroSearch" role="search">
+          <label class="sr" for="hq">Поиск по артикулу или параметру</label>
+          <input id="hq" placeholder="Артикул, модель или параметр" autocomplete="off">
+          <button type="submit">Найти →</button>
+        </form>
+        <div class="sugg rv"><span class="pg">Например:</span>
+          <button class="chip" type="button" data-q="SFP+ 10G LR">SFP+ 10G LR</button>
+          <button class="chip" type="button" data-q="ONT GPON">ONT GPON</button>
+          <button class="chip" type="button" data-q="муфта">муфта</button>
+          <button class="chip" type="button" data-q="патч-корд SC/APC">патч-корд SC/APC</button>
+        </div>
+        <div class="actions rv">
+          <a class="btn" href="#s04"><span>Открыть каталог</span><i>→</i></a>
+          <a class="btn ghost" href="#s05"><span>Рассчитать сеть</span><i>→</i></a>
+        </div>
+      </div>
+      <nav class="toc" aria-label="Содержание">
+        <h2 class="sc">Содержание</h2>
+        <ol>
+          <li class="rv-toc"><a href="#s01"><span class="n">01</span><span class="t">Ключевые показатели</span><span class="d"></span><span class="p">3</span></a></li>
+          <li class="rv-toc"><a href="#s02"><span class="n">02</span><span class="t">Рынок и закупка</span><span class="d"></span><span class="p">5</span></a></li>
+          <li class="rv-toc"><a href="#s03"><span class="n">03</span><span class="t">Технологические коллекции</span><span class="d"></span><span class="p">9</span></a></li>
+          <li class="rv-toc"><a href="#s04"><span class="n">04</span><span class="t">Часто заказывают</span><span class="d"></span><span class="p">17</span></a></li>
+          <li class="rv-toc"><a href="#s05"><span class="n">05</span><span class="t">Расчётная записка FTTH/GPON</span><span class="d"></span><span class="p">21</span></a></li>
+          <li class="rv-toc"><a href="#s06"><span class="n">06</span><span class="t">Процесс закупки</span><span class="d"></span><span class="p">27</span></a></li>
+          <li class="rv-toc"><a href="#s07"><span class="n">07</span><span class="t">Для кого</span><span class="d"></span><span class="p">31</span></a></li>
+          <li class="rv-toc"><a href="#s08"><span class="n">08</span><span class="t">Консультация инженера</span><span class="d"></span><span class="p">35</span></a></li>
+        </ol>
+      </nav>
+    </div>
+
+    <figure class="fig rv-fig">
+      <div class="ph cover-ph"><img class="kb" src="../../samples/amir2/img/hero.jpg" alt="Красная оптическая муфта, жёлтый патч-корд, коммутатор и голубой SFP-модуль на тёмном камне" fetchpriority="high"></div>
+      <figcaption><span><b>Рис. 1.</b> Муфта, патч-корд, коммутатор и SFP-модуль. Предметная съёмка, демонстрационное изображение.</span><span>стр. 1</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 01 KPI ============ -->
+<section class="sec" id="s01" data-sec="01" data-title="Ключевые показатели">
+  <div class="wrap row">
+    <aside class="margin"><span class="secno">§ 01</span><span class="pg">стр. 3</span></aside>
+    <div class="main">
+      <p class="sc mute">Платформа в цифрах</p>
+      <h2 class="h2 split">Всё необходимое для сети — <em>в одном месте</em></h2>
+      <p class="lead dropcap rv">Понятный подбор оборудования, проверка совместимости, прозрачные сроки поставки и сопровождение проекта. Клиент покупает не разрозненное оборудование, а возможность реализовать проект сети проще, быстрее и предсказуемее.</p>
+      <div class="kpis">
+        <div class="kpi"><div class="v"><span data-to="12480">12 480</span></div><div class="l">позиций в каталоге с ценой и остатком<sup><a href="#n1" aria-label="Сноска 1">1</a></sup></div></div>
+        <div class="kpi"><div class="v"><span data-to="4">4</span><small>склада</small></div><div class="l">Алматы, Астана, Шымкент, Караганда<sup><a href="#n2" aria-label="Сноска 2">2</a></sup></div></div>
+        <div class="kpi"><div class="v"><span data-to="5">5</span><small>мин</small></div><div class="l">период обновления цен и остатков из ERP<sup><a href="#n3" aria-label="Сноска 3">3</a></sup></div></div>
+        <div class="kpi"><div class="v"><span data-to="99.5" data-dec="1">99,5</span><small>%</small></div><div class="l">целевая доступность платформы за месяц<sup><a href="#n4" aria-label="Сноска 4">4</a></sup></div></div>
+      </div>
+      <div class="notes">
+        <p id="n1">¹ Демонстрационное значение. Фактический ассортимент приходит из ERP.</p>
+        <p id="n2">² Перечень складов и география логистики уточняются.</p>
+        <p id="n3">³ Предложение ТЗ (INT-01) при исправном обмене; заказ проверяется в момент подтверждения.</p>
+        <p id="n4">⁴ Целевой SLA (NFR-02). Исключения и регламент обслуживания согласуются.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 SCROLLYTELLING ============ -->
+<section class="sec" id="s02" data-sec="02" data-title="Рынок и закупка">
+  <div class="wrap row">
+    <aside class="margin"><span class="secno">§ 02</span><span class="pg">стр. 5</span></aside>
+    <div class="main">
+      <p class="sc mute">Аналитика · демонстрационные данные</p>
+      <h2 class="h2 split">Сеть растёт. <em>Закупка</em> должна успевать</h2>
+    </div>
+  </div>
+  <div class="wrap row story">
+    <div class="chart" aria-live="polite">
+      <div class="ct" id="ctitle">Абоненты FTTH, тыс.</div>
+      <svg id="chart" viewBox="0 0 600 400" role="img" aria-label="Диаграмма, меняется по мере чтения"></svg>
+      <div class="src"><b>Рис. 2.</b> Демонстрационные данные, модель TDN 2026. Не является статистикой рынка.</div>
+    </div>
+    <div class="steps">
+      <div class="step" data-step="0"><span class="num">Наблюдение 1 из 4</span><h3>Сеть растёт быстрее, чем успевает закупка</h3><p>В демонстрационной модели число абонентов FTTH почти утроилось за пять лет. Каждый квартал — это сотни ONT, километры кабеля и десятки муфт, которые нужно подобрать, согласовать и привезти вовремя.</p></div>
+      <div class="step" data-step="1"><span class="num">Наблюдение 2 из 4</span><h3>Закупка начинается с проекта, а не с позиции</h3><p>Доля заказов, собранных из расчёта FTTH/GPON, растёт: клиент приходит с числом домохозяйств и уходит со спецификацией. Поэтому калькулятор — не виджет, а вход в закупку.</p></div>
+      <div class="step" data-step="2"><span class="num">Наблюдение 3 из 4</span><h3>Скорость — это не скидка. Это неделя без простоя</h3><p>Почта, Excel и звонки растягивают путь от расчёта до заказа на две недели. В TDN расчёт сразу становится корзиной с актуальными ценами и остатками.</p></div>
+      <div class="step" data-step="3"><span class="num">Наблюдение 4 из 4</span><h3>Цвет — акцент, а не классификатор</h3><p>Четыре технологические коллекции помогают ориентироваться: белая — ONT, красная — муфты, жёлтая — кабель, голубая — модули. SKU при этом не дублируются.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 COLLECTIONS ============ -->
+<section class="sec" id="s03" data-sec="03" data-title="Технологические коллекции">
+  <div class="wrap row">
+    <aside class="margin"><span class="secno">§ 03</span><span class="pg">стр. 9</span></aside>
+    <div class="main">
+      <p class="sc mute">Технологические коллекции</p>
+      <h2 class="h2 split">Инженерное совершенство <em>в каждой детали</em></h2>
+      <p class="lead rv">Коллекция раскрывает назначение продукта, цвет подчёркивает предмет. Базовые цвета бренда — чёрный и белый; цвет работает через само оборудование.</p>
+    </div>
+  </div>
+  <div class="wrap" id="spreads"></div>
+</section>
+
+<!-- ============ QUOTE ============ -->
+<section class="quote" data-sec="03" data-title="Технологические коллекции">
+  <div class="wrap row">
+    <blockquote id="quote"><span class="qmark" aria-hidden="true">«</span><span class="qt">Калькулятор не заменяет проект. Он делает так, чтобы проект начинался с цифр, а не с переписки.</span><cite>— Главный инженер TDN</cite></blockquote>
+  </div>
+</section>
+
+<!-- ============ 04 CATALOG ============ -->
+<section class="sec" id="s04" data-sec="04" data-title="Часто заказывают">
+  <div class="wrap row">
+    <aside class="margin"><span class="secno">§ 04</span><span class="pg">стр. 17</span></aside>
+    <div class="main">
+      <p class="sc mute">Прайс-выписка</p>
+      <h2 class="h2 split">Часто <em>заказывают</em></h2>
+      <div class="toolbar">
+        <div class="sugg" id="filters" role="group" aria-label="Коллекции">
+          <button class="chip on" data-f="all">Все</button>
+          <button class="chip" data-f="w"><span class="dot w"></span> ONT</button>
+          <button class="chip" data-f="r"><span class="dot r"></span> Муфты</button>
+          <button class="chip" data-f="y"><span class="dot y"></span> Кабель</button>
+          <button class="chip" data-f="b"><span class="dot b"></span> Модули</button>
+        </div>
+        <form class="search" id="catSearch" role="search"><label class="sr" for="q2">Поиск в выписке</label><input id="q2" placeholder="Поиск: артикул, модель…" autocomplete="off"><button type="submit">Найти</button></form>
+      </div>
+      <table class="price">
+        <thead><tr><th></th><th>Наименование</th><th>Наличие</th><th class="num">Цена</th><th class="num">Кратн.</th><th>Количество</th><th class="num">Сумма</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="demo">Цены и остатки — демонстрационные. После входа — персональная цена организации; данные приходят из ERP с отметкой времени обновления.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 CALCULATOR ============ -->
+<section class="sec" id="s05" data-sec="05" data-title="Расчётная записка FTTH/GPON">
+  <div class="wrap row">
+    <aside class="margin"><span class="secno">§ 05</span><span class="pg">стр. 21</span></aside>
+    <div class="main">
+      <p class="sc mute">Калькулятор · модель v1 · одноуровневое деление GPON</p>
+      <h2 class="h2 split">Расчётная записка <em>FTTH / GPON</em></h2>
+      <p class="lead rv">Введите параметры участка — получите предварительную ведомость материалов и бюджет. Формулы утверждает главный инженер; мощность, дальность и оптический бюджет проверяются отдельно.</p>
+      <div class="memo">
+        <form class="inp" id="calc" novalidate>
+          <h3>Исходные данные</h3>
+          <div class="field"><label for="cN"><b>N</b>домохозяйства, шт.</label><input id="cN" name="N" inputmode="numeric" value="320"><div class="err" id="eN"></div></div>
+          <div class="field"><label for="cp"><b>p</b>доля подключений, %</label><input id="cp" name="p" inputmode="decimal" value="60"><div class="err" id="ep"></div></div>
+          <div class="field"><label for="cr"><b>r</b>резерв ёмкости, %</label><input id="cr" name="r" inputmode="decimal" value="10"><div class="err" id="er"></div></div>
+          <div class="field"><label for="cS"><b>S</b>коэффициент деления</label><select id="cS" name="S"><option value="16">1:16</option><option value="32" selected>1:32</option><option value="64">1:64</option></select></div>
+          <div class="field"><label for="cP"><b>P</b>портов на OLT</label><select id="cP" name="P"><option value="4">4</option><option value="8" selected>8</option><option value="16">16</option></select></div>
+          <div class="field"><label for="cL"><b>L</b>длина участка, м</label><input id="cL" name="L" inputmode="numeric" value="1800"><div class="err" id="eL"></div></div>
+          <div class="field"><label for="ck"><b>k</b>запас кабеля, %</label><input id="ck" name="k" inputmode="decimal" value="10"><div class="err" id="ek"></div></div>
+          <p class="pg" style="margin-top:12px">Резерв ёмкости и запас кабеля — разные параметры и не смешиваются.</p>
+        </form>
+        <div class="out">
+          <h3>Результат</h3>
+          <div class="res">
+            <div><div class="v" id="rA">192</div><div class="k">A — подключения</div></div>
+            <div><div class="v" id="rC">212</div><div class="k">C — ёмкость, ONT</div></div>
+            <div><div class="v" id="rQ">7</div><div class="k">Q — PON-порты</div></div>
+            <div><div class="v" id="rO">1</div><div class="k">OLT, шт.</div></div>
+            <div><div class="v"><span id="rK">1 980</span><small>м</small></div><div class="k">кабель участка</div></div>
+          </div>
+          <svg class="tree" id="tree" viewBox="0 0 640 360" role="img" aria-label="Схема сети: OLT, PON-порты, делители и ONT"></svg>
+          <table class="bom" aria-label="Ведомость материалов">
+            <thead><tr><th>Позиция</th><th class="num">Кол-во</th><th class="num">Цена</th><th class="num">Сумма</th></tr></thead>
+            <tbody id="bom"></tbody>
+            <tfoot><tr><td colspan="3">Предварительный бюджет, демо-цены</td><td class="num" id="bomTot">—</td></tr></tfoot>
+          </table>
+          <ul class="warns" id="warns"></ul>
+          <div class="actions">
+            <span class="stamp">Предварительный расчёт · требует проверки инженера</span>
+            <button class="btn" id="toCart" type="button"><span>Перенести в корзину</span><i>→</i></button>
+            <button class="btn ghost" id="toEng" type="button"><span>На проверку инженеру</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 TIMELINE ============ -->
+<section class="sec" id="s06" data-sec="06" data-title="Процесс закупки">
+  <div class="wrap row">
+    <aside class="margin"><span class="secno">§ 06</span><span class="pg">стр. 27</span></aside>
+    <div class="main">
+      <p class="sc mute">Хронология заказа</p>
+      <h2 class="h2 split">От корзины до <em>отгрузки</em> — без сюрпризов</h2>
+      <p class="lead rv">Цена и состав не меняются молча. Каждое изменение после согласования запускает его заново; статус оплаты подтверждает провайдер, а не перенаправление браузера.</p>
+      <ol class="tl" id="tl">
+        <li><span class="node"></span><span class="sc tag">Клиент</span><div class="stt">Черновик</div><div class="ds">Состав в корзине, доступен для изменения. Количество — с учётом упаковки.</div></li>
+        <li><span class="node"></span><span class="sc tag">Согласующий</span><div class="stt">На согласовании</div><div class="ds">Версия зафиксирована, назначен согласующий; возврат — с комментарием.</div></li>
+        <li><span class="node"></span><span class="sc tag">ERP</span><div class="stt">Счёт</div><div class="ds">ERP приняла заказ без дублей, счёт выставлен, срок действия виден.</div></li>
+        <li><span class="node"></span><span class="sc tag">Провайдер</span><div class="stt">Оплачен</div><div class="ds">Оплату подтверждает провайдер или финсистема по подписанному callback.</div></li>
+        <li><span class="node"></span><span class="sc tag">Склад</span><div class="stt">Комплектуется</div><div class="ds">Остатки и партии синхронизированы; видна разбивка частичных поставок.</div></li>
+        <li><span class="node"></span><span class="sc tag">Логистика</span><div class="stt">Отгружен</div><div class="ds">Трек и документы по каждой партии. Плановые даты не выдаются за гарантированные.</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 AUDIENCE ============ -->
+<section class="sec" id="s07" data-sec="07" data-title="Для кого">
+  <div class="wrap row">
+    <aside class="margin"><span class="secno">§ 07</span><span class="pg">стр. 31</span></aside>
+    <div class="main">
+      <p class="sc mute">Сегменты и мотивы покупки</p>
+      <h2 class="h2 split">Одна платформа — <em>четыре задачи</em></h2>
+      <div class="aud">
+        <article class="rv"><span class="rn">I</span><h3>Собственник / CEO</h3><p>Бюджет проекта, надёжный поставщик, скорость запуска сети.</p><a class="ulink" href="#s01">Показатели →</a></article>
+        <article class="rv"><span class="rn">II</span><h3>Технический директор</h3><p>Проверка архитектуры, совместимость и инженерная поддержка.</p><a class="ulink" href="#s05">Расчёт сети →</a></article>
+        <article class="rv"><span class="rn">III</span><h3>Закупщик</h3><p>Цены, остатки, аналоги, счёт и согласование заказа.</p><a class="ulink" href="#s04">Каталог →</a></article>
+        <article class="rv"><span class="rn">IV</span><h3>Интегратор / подрядчик</h3><p>Комплектация объекта, сроки и повторяемость поставок.</p><a class="ulink" href="#s06">Процесс закупки →</a></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 CTA ============ -->
+<section class="sec cta" id="s08" data-sec="08" data-title="Консультация инженера">
+  <div class="wrap row">
+    <aside class="margin"><span class="secno">§ 08</span><span class="pg">стр. 35</span></aside>
+    <div class="main row" style="grid-template-columns:repeat(10,minmax(0,1fr))">
+      <div style="grid-column:1/7">
+        <p class="sc mute">Инженер-консультант</p>
+        <h2 class="split">Сложная комплектация? <em>Спросите инженера.</em></h2>
+        <p class="rv">Заявка по SKU, проекту или заказу. Инженер проверит совместимость и спецификацию; номер и статус обращения появятся в личном кабинете.</p>
+      </div>
+      <form class="form rv" id="consult" novalidate style="grid-column:7/11">
+        <label>Имя<input name="name" autocomplete="name" required></label>
+        <label>Телефон или email<input name="contact" autocomplete="email" required></label>
+        <label>Артикул, проект или заказ<input name="ref" placeholder="например, TDN-SFP-10LR"></label>
+        <div class="err" id="cErr" aria-live="polite"></div>
+        <button class="btn" type="submit"><span>Отправить заявку</span><i>→</i></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<section class="sec app" id="app" data-sec="08" data-title="TDN App">
+  <div class="wrap row">
+    <aside class="margin"><span class="secno">App</span><span class="pg">стр. 37</span></aside>
+    <div class="main">
+      <div class="txt">
+        <p class="sc mute">Мобильный инструмент закупщика</p>
+        <h2 class="h2 split">Закупки <em>в одном</em> приложении</h2>
+        <ul>
+          <li><b>i</b><span><strong>Каталог.</strong> Наличие и цены, фильтры, сравнение и аналоги.</span></li>
+          <li><b>ii</b><span><strong>Корзина и заказ.</strong> Количество, персональные условия и повтор закупки.</span></li>
+          <li><b>iii</b><span><strong>Личный кабинет.</strong> Проекты, согласования, счета и статусы поставок.</span></li>
+          <li><b>iv</b><span><strong>Инженер-консультант.</strong> Проверка совместимости и помощь в сложной комплектации.</span></li>
+        </ul>
+        <div class="stores"><button class="btn sm" type="button" data-toast="Приложение появится в App Store после релиза"><span>App Store</span></button><button class="btn sm ghost" type="button" data-toast="Приложение появится в Google Play после релиза"><span>Google Play</span></button></div>
+      </div>
+      <div class="dev">
+        <div class="phone" id="phone"><div class="scr">
+          <div class="top"><b>TDN</b><span>Корзина · 3</span></div>
+          <div class="s">Поиск по артикулу…</div>
+          <div class="ttl">Повторить закупку</div>
+          <div class="it"><img src="../../samples/amir2/img/onu_gp1702.jpg" alt=""><div>BDCOM GP1702-1G<em>Брали 212 шт. · 02.12</em></div><span>9 100 ₸</span></div>
+          <div class="it"><img src="../../samples/amir2/img/sfp_bdcom.jpg" alt=""><div>OLT-GSFP-C++<em>Брали 7 шт. · 21.12</em></div><span>15 400 ₸</span></div>
+          <div class="it"><img src="../../samples/amir2/img/cable.jpg" alt=""><div>Патч-корд SC/APC<em>Брали 220 шт. · 02.12</em></div><span>1 600 ₸</span></div>
+          <div class="it"><img src="../../samples/amir2/img/closure.jpg" alt=""><div>Муфта MS-48<em>Брали 12 шт. · 18.11</em></div><span>19 000 ₸</span></div>
+          <div class="tab"><span>Главная</span><span class="on">Каталог</span><span>Проекты</span><span>Корзина</span><span>Профиль</span></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="colo" data-sec="—" data-title="Колофон">
+  <div class="wrap">
+    <p class="big split">Build what <em>connects</em></p>
+    <div class="cols">
+      <div><h4>Колофон</h4><p style="margin:0;max-width:46ch">Издатель — TDN. Набрано шрифтами Literata и Inter Tight. Фотографии — предметная съёмка, демонстрационные изображения. Цены, остатки и диаграммы — демонстрационные данные; в продакшене источник — ERP.</p></div>
+      <div><h4>Разделы</h4><a href="#s03">Коллекции</a><a href="#s04">Каталог</a><a href="#s05">Калькулятор</a><a href="#s06">Закупка</a></div>
+      <div><h4>Сервис</h4><a href="#s08">Инженер-консультант</a><a href="#app">TDN App</a><a href="#s07">Для кого</a></div>
+      <div><h4>Склады</h4><p style="margin:0">Алматы · Астана<br>Шымкент · Караганда</p></div>
+    </div>
+    <div class="bottom"><span>© 2026 TDN · Инженерное совершенство</span><span>Концепция 04 · «Отчёт» — демонстрационный макет</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+<script>
+(() => {
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const G = window.gsap && window.ScrollTrigger && !RM ? window.gsap : null;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const fmt = (n, d = 0) => new Intl.NumberFormat('ru-RU', {minimumFractionDigits: d, maximumFractionDigits: d}).format(n);
+const money = n => fmt(n) + ' ₸';
+const IMG = n => `../../samples/amir2/img/${n}.jpg`;
+
+/* плавная докрутка числа (0,7 с по ТЗ для калькулятора) */
+function roll(el, to, dur = 700, d = 0) {
+  const from = +el.dataset.cur || 0;
+  el.dataset.cur = to;
+  if (!isFinite(to)) { el.textContent = '—'; el.dataset.cur = 0; return; }
+  if (RM) { el.textContent = fmt(to, d); return; }
+  const t0 = performance.now(), id = (el._rid = (el._rid || 0) + 1);
+  const tick = t => {
+    if (id !== el._rid) return;
+    const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = fmt(from + (to - from) * e, d);
+    if (k < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+let tt;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 3400); }
+
+/* ---------- Lenis + якоря ---------- */
+let lenis = null;
+if (G && window.Lenis) {
+  gsap.registerPlugin(ScrollTrigger);
+  lenis = new Lenis({lerp: 0.1});
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+} else if (window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+function goTo(sel) {
+  const el = typeof sel === 'string' ? $(sel) : sel;
+  if (!el) return;
+  if (lenis) lenis.scrollTo(el, {offset: -56, duration: 1.4});
+  else el.scrollIntoView({behavior: RM ? 'auto' : 'smooth'});
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || a.getAttribute('href').length < 2) return;
+  e.preventDefault(); goTo(a.getAttribute('href'));
+});
+$$('[data-toast]').forEach(b => b.addEventListener('click', () => toast(b.dataset.toast)));
+
+/* ---------- индикатор раздела ---------- */
+const ind = $('#secind');
+const secIO = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const s = e.target, txt = s.dataset.sec && s.dataset.sec !== '—' ? `§ ${s.dataset.sec} · ${s.dataset.title}` : s.dataset.title;
+  if (ind.textContent === txt) return;
+  ind.textContent = txt;
+  if (!RM && ind.animate) ind.animate([{transform: 'translateY(100%)', opacity: 0}, {transform: 'none', opacity: 1}], {duration: 450, easing: 'cubic-bezier(.2,.7,.2,1)'});
+}), {rootMargin: '-45% 0px -54% 0px'});
+$$('[data-title]').forEach(s => secIO.observe(s));
+
+/* ---------- KPI: счёт при появлении ---------- */
+const kio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  roll(e.target, +e.target.dataset.to, 1800, +(e.target.dataset.dec || 0));
+  kio.unobserve(e.target);
+}), {threshold: .6});
+$$('[data-to]').forEach(el => { if (!RM) el.textContent = fmt(0, +(el.dataset.dec || 0)); kio.observe(el); });
+
+/* ---------- scrollytelling-диаграмма ---------- */
+const STEPS = [
+  {t: 'Абоненты FTTH в Казахстане, тыс.', labels: ['2021', '2022', '2023', '2024', '2025', '2026'], v: [410, 520, 640, 790, 960, 1150], max: 1200, hi: 5},
+  {t: 'Доля проектной закупки у клиентов, %', labels: ['2021', '2022', '2023', '2024', '2025', '2026'], v: [12, 18, 24, 31, 38, 46], max: 50, hi: 5, line: true},
+  {t: 'Срок от расчёта до заказа, дней', labels: ['Почта и Excel', 'Звонки', 'Портал поставщика', 'TDN'], v: [14, 9, 6, 2], max: 16, hi: 3, hc: '#2E79BD'},
+  {t: 'Структура закупки по коллекциям, %', labels: ['ONT', 'Муфты', 'Кабель', 'Модули'], v: [34, 18, 29, 19], max: 40, c: ['#FFFFFF', '#D23A2F', '#E2A913', '#2E79BD']},
+];
+const NS = 'http://www.w3.org/2000/svg';
+const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
+const svg = $('#chart'), W = 600, H = 400, L = 50, R = 10, T = 30, B = 52, PW = W - L - R, PH = H - T - B;
+const gGrid = mk('g', {}, svg), gBars = mk('g', {}, svg), gTxt = mk('g', {}, svg);
+const grid = [0, 1, 2, 3, 4].map(j => {
+  const y = T + PH * (1 - j / 4);
+  return {l: mk('line', {x1: L, x2: W - R, y1: y, y2: y, class: j ? 'gl' : 'gl base'}, gGrid), t: mk('text', {x: L - 10, y: y + 4, 'text-anchor': 'end', class: 'ax'}, gGrid)};
+});
+const bars = [...Array(6)].map((_, j) => ({
+  r: mk('rect', {x: L + PW * (j + .5) / 6, y: T + PH, width: 0, height: 0, fill: '#C9C4B8'}, gBars),
+  v: mk('text', {class: 'vl', 'text-anchor': 'middle', x: L + PW * (j + .5) / 6, y: T + PH - 8}, gTxt),
+  l: mk('text', {class: 'lb', 'text-anchor': 'middle', x: L + PW * (j + .5) / 6, y: T + PH + 24}, gTxt),
+}));
+const trend = mk('path', {class: 'trend', d: 'M0,0', pathLength: 1}, svg);
+let curStep = -1;
+function setStep(i) {
+  if (i === curStep) return; curStep = i;
+  const d = STEPS[i], n = d.v.length, slot = PW / n, bw = Math.min(70, slot * .56), pts = [];
+  const ct = $('#ctitle'); ct.textContent = d.t;
+  if (!RM && ct.animate) ct.animate([{opacity: 0, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}], {duration: 500});
+  grid.forEach((g, j) => g.t.textContent = fmt(d.max * j / 4));
+  bars.forEach((b, j) => {
+    const on = j < n, x = on ? L + slot * j + (slot - bw) / 2 : L + PW, h = on ? d.v[j] / d.max * PH : 0, y = T + PH - h;
+    const fill = d.c ? d.c[j] : (j === d.hi ? (d.hc || '#111111') : '#C9C4B8');
+    const a = {x, y, width: on ? bw : 0, height: h, fill};
+    b.r.setAttribute('stroke', fill === '#FFFFFF' ? '#111' : 'none');
+    if (G) gsap.to(b.r, {attr: a, duration: .9, ease: 'power3.inOut', delay: j * .05});
+    else for (const k in a) b.r.setAttribute(k, a[k]);
+    const cx = x + bw / 2;
+    b.l.setAttribute('x', cx); b.l.textContent = on ? d.labels[j] : '';
+    if (G) gsap.to(b.v, {attr: {x: cx, y: y - 10}, duration: .9, ease: 'power3.inOut', delay: j * .05}); else { b.v.setAttribute('x', cx); b.v.setAttribute('y', y - 10); }
+    if (on) roll(b.v, d.v[j], 900); else { b.v.textContent = ''; b.v.dataset.cur = 0; }
+    if (on) pts.push(cx.toFixed(1) + ',' + (y - 26).toFixed(1));
+  });
+  trend.classList.remove('on');
+  if (d.line) { trend.setAttribute('d', 'M' + pts.join(' L')); requestAnimationFrame(() => requestAnimationFrame(() => trend.classList.add('on'))); }
+}
+const stepIO = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  $$('.step').forEach(s => s.classList.toggle('on', s === e.target));
+  setStep(+e.target.dataset.step);
+}), {rootMargin: '-45% 0px -54% 0px'});
+$$('.step').forEach(s => stepIO.observe(s));
+setStep(0); $('.step').classList.add('on');
+
+/* ---------- коллекции-развороты ---------- */
+const COLS = [
+  {c: 'w', name: 'Белая', title: 'Абонентские ONT', img: 'ont2', alt: 'Белый абонентский терминал ONT', lead: 'Терминал — последний метр сети и первое, что видит абонент. ONT подбирается под профиль OLT и тариф оператора, совместимость проверяется до заказа.', spec: [['Стандарт', 'GPON · XGS-PON'], ['Порты', '1–4 × GE, POTS'], ['Wi-Fi', '802.11n / ac / ax'], ['Проверка', 'профиль OLT']]},
+  {c: 'r', name: 'Красная', title: 'Оптические муфты', img: 'closure2', alt: 'Красная оптическая муфта на тёмном подиуме', lead: 'Муфта защищает соединение там, где сеть уходит под землю или поднимается на опору. Ёмкость и тип ввода — по проекту участка.', spec: [['Ёмкость', 'до 144 волокон'], ['Защита', 'IP68'], ['Диапазон', '−40…+65 °C'], ['Тип', 'проходная / тупиковая']]},
+  {c: 'y', name: 'Жёлтая', title: 'Кабель и патч-корды', img: 'cable', alt: 'Жёлтый оптический кабель на катушке', lead: 'Кабель считается в метрах участка с запасом, а не в бухтах. Округление до упаковки выполняется отдельно по каждому SKU.', spec: [['Волокно', 'G.652D · G.657A2'], ['Разъёмы', 'SC/APC · LC/UPC'], ['Длины', '1–50 м'], ['Бухты', '1–4 км']]},
+  {c: 'b', name: 'Голубая', title: 'Оптические модули', img: 'sfp2', alt: 'Голубые SFP-модули на тёмном подиуме', lead: 'Модуль соединяет активное оборудование. Ошибка в длине волны или классе мощности стоит дороже самого модуля — поэтому совместимость проверяется по справочнику.', spec: [['Форм-фактор', 'SFP · SFP+ · GPON C++'], ['Длина волны', '1310 / 1490 / 1550 нм'], ['Дальность', '0,55–80 км'], ['Если данных мало', 'проверка инженера']]},
+];
+const ROMAN = ['I', 'II', 'III', 'IV'], COLC = {w: '#111', r: '#D23A2F', y: '#E2A913', b: '#2E79BD'};
+$('#spreads').innerHTML = COLS.map((c, i) => `
+  <article class="spread${i % 2 ? ' rev' : ''}">
+    <figure class="fig"><div class="ph"><img class="par" src="${IMG(c.img)}" alt="${c.alt}" loading="lazy"></div>
+      <figcaption><span><b>Рис. ${i + 3}.</b> Коллекция «${c.name}» · ${c.title}</span><span>стр. ${9 + i * 2}</span></figcaption></figure>
+    <div class="txt rv">
+      <span class="roman" style="color:${COLC[c.c]}">${ROMAN[i]}</span>
+      <span class="colmark sc"><span class="dot ${c.c}"></span>Коллекция · ${c.name}</span>
+      <h3>${c.title}</h3>
+      <p>${c.lead}</p>
+      <div class="spec">${c.spec.map(s => `<div><span>${s[0]}</span><span>${s[1]}</span></div>`).join('')}</div>
+      <a class="ulink" href="#s04" data-f="${c.c}">Смотреть в выписке →</a>
+    </div>
+  </article>`).join('');
+
+/* ---------- каталог ---------- */
+const PRODUCTS = [
+  {sku: 'GP1705-2G', name: 'BDCOM GP1705-2G', meta: 'ONU GPON, Wi-Fi 2,4 ГГц, 2×GE', kw: 'ONT абонентский терминал', c: 'w', img: 'onu_gp1705', price: 20300, step: 10, stock: '> 50 шт · Алматы', ok: 1},
+  {sku: 'GP1702-1G', name: 'BDCOM GP1702-1G', meta: 'ONU GPON, 1×GE', kw: 'ONT абонентский терминал', c: 'w', img: 'onu_gp1702', price: 9100, step: 10, stock: '> 50 шт · Алматы', ok: 1},
+  {sku: 'TDN-MS-48', name: 'Муфта оптическая MS-48', meta: 'до 48 волокон, IP68', kw: 'муфта closure', c: 'r', img: 'closure', price: 19000, step: 1, stock: '26 шт · Алматы', ok: 1},
+  {sku: 'TDN-PC-SCAPC-3', name: 'Патч-корд SC/APC–SC/APC, 3 м', meta: 'G.657A2, одномодовый', kw: 'патчкорд кабель', c: 'y', img: 'cable', price: 1600, step: 10, stock: 'Под заказ · 7 дней', ok: 0},
+  {sku: 'TDN-SFP-10LR', name: 'SFP+ 10G LR', meta: '1310 нм, 10 км, LC', kw: 'модуль трансивер', c: 'b', img: 'sfp', price: 26500, step: 1, stock: '18 шт · Астана', ok: 1},
+  {sku: 'OLT-GSFP-C++', name: 'BDCOM OLT-GSFP-C++', meta: 'SFP для OLT, GPON Class C++', kw: 'модуль трансивер GPON', c: 'b', img: 'sfp_bdcom', price: 15400, step: 1, stock: '41 шт · Алматы', ok: 1},
+  {sku: 'TL-SM311LM', name: 'TP-Link TL-SM311LM', meta: 'SFP 1000Base-SX, MM, 550 м', kw: 'модуль трансивер', c: 'b', img: 'sfp_tplink', price: 13079, step: 2, stock: '40 шт · Астана', ok: 1},
+  {sku: 'MC111CS', name: 'TP-Link MC111CS', meta: 'Медиаконвертер WDM, SC, 20 км', kw: 'медиаконвертер', c: 'n', img: 'mc_tplink', price: 36981, step: 1, stock: '35 шт · Алматы', ok: 1},
+];
+const cart = new Map();
+const snap = (q, step) => Math.max(step, Math.ceil((+q || 0) / step) * step); // кратность упаковки, меньше одной нельзя
+console.assert(snap(7, 10) === 10 && snap(11, 10) === 20 && snap(0, 1) === 1 && snap(20, 10) === 20, 'snap: кратность');
+const rows = $('#rows');
+rows.innerHTML = PRODUCTS.map((p, i) => `
+  <tr data-i="${i}" data-c="${p.c}">
+    <td class="c-img"><img class="thumb" src="${IMG(p.img)}" alt="${p.name}" loading="lazy"></td>
+    <td class="c-name"><div class="sku"><span class="dot ${p.c}"></span>${p.sku}</div><div class="pname">${p.name}</div><div class="pmeta">${p.meta}</div></td>
+    <td class="c-stock"><span class="st${p.ok ? '' : ' ord'}"></span>${p.stock}</td>
+    <td class="c-price num">${money(p.price)}<div class="pmeta">за шт.</div></td>
+    <td class="c-step num">×${p.step}</td>
+    <td class="c-qty"><div class="qty"><button type="button" data-d="-1" aria-label="Уменьшить на ${p.step}">−</button><input aria-label="Количество, ${p.name}" inputmode="numeric" value="${p.step}"><button type="button" data-d="1" aria-label="Увеличить на ${p.step}">+</button></div></td>
+    <td class="c-sum num">${money(p.price * p.step)}</td>
+    <td class="c-add num"><button class="btn sm add" type="button"><span>В корзину</span></button></td>
+  </tr>`).join('') + `<tr class="empty" hidden><td colspan="8">Нет совпадений. Попробуйте: <button class="chip" data-q="SFP+ 10G">SFP+ 10G</button> или <button class="chip" data-q="">сбросить</button></td></tr>`;
+
+function renderCart() {
+  const items = [...cart.values()], sum = items.reduce((s, i) => s + i.qty * i.price, 0);
+  $('#cartN').textContent = items.length;
+  $('#cartSum').textContent = items.length ? money(sum) : '';
+  $('#cartList').innerHTML = items.length ? items.map(i => `<li><span>${i.name}<br><span class="pg">${fmt(i.qty)} ${i.u || 'шт.'} × ${money(i.price)}</span></span><b>${money(i.qty * i.price)}</b></li>`).join('') : '<li><span class="pg">Корзина пуста</span></li>';
+  $('#cartTot').textContent = money(sum);
+  const b = $('#cartbtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+}
+function rowUpdate(tr, q) {
+  const p = PRODUCTS[tr.dataset.i]; q = snap(q, p.step);
+  $('input', tr).value = q; $('.c-sum', tr).textContent = money(q * p.price);
+  const add = $('.add', tr);
+  if (cart.has(p.sku) && cart.get(p.sku).qty !== q) { add.classList.remove('done'); add.firstChild.textContent = 'Обновить'; }
+  return q;
+}
+rows.addEventListener('click', e => {
+  const tr = e.target.closest('tr[data-i]'); if (!tr) return;
+  const p = PRODUCTS[tr.dataset.i], inp = $('input', tr);
+  const d = e.target.closest('[data-d]');
+  if (d) rowUpdate(tr, +inp.value + d.dataset.d * p.step);
+  if (e.target.closest('.add')) {
+    const q = rowUpdate(tr, inp.value);
+    cart.set(p.sku, {name: p.name, qty: q, price: p.price});
+    const add = $('.add', tr); add.classList.add('done'); add.firstChild.textContent = '✓ В корзине';
+    tr.classList.remove('flash'); void tr.offsetWidth; tr.classList.add('flash');
+    renderCart(); toast(`${p.name} — ${fmt(q)} шт. в корзине`);
+  }
+});
+rows.addEventListener('change', e => { const tr = e.target.closest('tr[data-i]'); if (tr && e.target.matches('input')) rowUpdate(tr, e.target.value); });
+
+let filt = 'all', query = '';
+const norm = s => s.toLowerCase().replace(/ё/g, 'е').replace(/[\s\-–—_/.,]+/g, '');
+function applyFilter() {
+  const toks = query.split(/\s+/).map(norm).filter(Boolean);
+  let shown = 0;
+  $$('tr[data-i]', rows).forEach(tr => {
+    const p = PRODUCTS[tr.dataset.i], hay = norm([p.sku, p.name, p.meta, p.kw].join(' '));
+    const ok = (filt === 'all' || p.c === filt) && toks.every(t => hay.includes(t));
+    tr.hidden = !ok; shown += ok;
+  });
+  $('.empty', rows).hidden = !!shown;
+  $$('#filters .chip').forEach(c => c.classList.toggle('on', c.dataset.f === filt));
+  if (G) gsap.fromTo($$('tr[data-i]:not([hidden])', rows), {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: .45, stagger: .04, ease: 'power2.out'});
+}
+$('#filters').addEventListener('click', e => { const c = e.target.closest('[data-f]'); if (c) { filt = c.dataset.f; applyFilter(); } });
+function search(q) { query = q.trim(); $('#q2').value = query; $('#hq').value = query; filt = 'all'; applyFilter(); goTo('#s04'); }
+$('#heroSearch').addEventListener('submit', e => { e.preventDefault(); search($('#hq').value); });
+$('#catSearch').addEventListener('submit', e => { e.preventDefault(); search($('#q2').value); });
+$('#q2').addEventListener('input', e => { query = e.target.value.trim(); applyFilter(); });
+document.addEventListener('click', e => {
+  const q = e.target.closest('[data-q]'); if (q) search(q.dataset.q);
+  const f = e.target.closest('a[data-f]'); if (f) { filt = f.dataset.f; query = ''; $('#q2').value = ''; applyFilter(); }
+});
+
+/* корзина-панель */
+const cp = $('#cartp');
+$('#cartbtn').addEventListener('click', () => cp.classList.toggle('open'));
+$('#cartClose').addEventListener('click', () => cp.classList.remove('open'));
+$('#kp').addEventListener('click', () => { if (!cart.size) return toast('Корзина пуста — добавьте позиции из выписки или расчёта'); cp.classList.remove('open'); toast('Запрос КП сформирован и отправлен на согласование'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cp.classList.remove('open'); });
+renderCart(); $('#cartbtn').classList.remove('bump');
+
+/* ---------- калькулятор FTTH/GPON ---------- */
+function calc({N, p, r, S, P, L, k}) {
+  // множим до деления на 100, чтобы 1800 × 1,1 дало 1980, а не 1980.0000000000002 → 1981
+  const A = Math.ceil(N * p / 100), C = Math.ceil(A * (100 + r) / 100), Q = Math.ceil(C / S), O = Math.ceil(Q / P), K = Math.ceil(L * (100 + k) / 100);
+  return {A, C, Q, O, K};
+}
+const ctl = calc({N: 320, p: 60, r: 10, S: 32, P: 8, L: 1800, k: 10});
+console.assert(ctl.A === 192 && ctl.C === 212 && ctl.Q === 7 && ctl.O === 1 && ctl.K === 1980, 'Контрольный пример ТЗ: 192 / 212 / 7 / 1 / 1980', ctl);
+
+const LIM = {N: [1, 100000, 1], p: [0, 100], r: [0, 100], L: [0, 100000], k: [0, 50]};
+const NAMES = {N: 'Домохозяйства', p: 'Доля подключений', r: 'Резерв', L: 'Длина участка', k: 'Запас кабеля'};
+function readInputs() {
+  const v = {}, errs = {};
+  for (const key in LIM) {
+    const raw = $('#c' + key).value.replace(',', '.').trim(), n = Number(raw), [lo, hi, int] = LIM[key];
+    if (raw === '' || !isFinite(n)) errs[key] = 'Введите число';
+    else if (int && !Number.isInteger(n)) errs[key] = 'Только целое число';
+    else if (n < lo || n > hi) errs[key] = `Допустимо от ${fmt(lo)} до ${fmt(hi)}`;
+    v[key] = n;
+  }
+  v.S = +$('#cS').value; v.P = +$('#cP').value;
+  return {v, errs};
+}
+const BOM = ({C, Q, O, K}, {S, P}) => [
+  ['ONT GPON · BDCOM GP1702-1G', C, 'шт.', 9100],
+  ['Модуль SFP GPON C++ · OLT-GSFP-C++', Q, 'шт.', 15400],
+  [`Делитель PLC 1:${S}`, Q, 'шт.', {16: 4200, 32: 6900, 64: 11800}[S]],
+  [`OLT на ${P} портов`, O, 'шт.', {4: 690000, 8: 1290000, 16: 2150000}[P]],
+  ['Патч-корд SC/APC, 3 м', C, 'шт.', 1600],
+  ['Кабель участка, G.657A2', K, 'м', 180],
+];
+let lastBom = [];
+function drawTree({C, Q, O}, S) {
+  const t = $('#tree'), Wt = 640, oltX = 72, oltY = 190, spX = 320, ontX = 590, y0 = 48, y1 = 326;
+  let h = `<text x="${oltX}" y="16" text-anchor="middle" class="th">OLT</text><text x="${spX}" y="16" text-anchor="middle" class="th">ДЕЛИТЕЛИ 1:${S}</text><text x="${ontX}" y="16" text-anchor="middle" class="th">ONT</text>`;
+  if (!Q) { t.innerHTML = h + `<text x="${Wt / 2}" y="190" text-anchor="middle" class="ts">Нет подключений — схема пуста</text>`; return; }
+  const shown = Math.min(Q, 10);
+  h += `<rect x="${oltX - 48}" y="${oltY - 28}" width="96" height="56" class="olt"/><text x="${oltX}" y="${oltY - 2}" text-anchor="middle" class="tn">OLT ×${O}</text><text x="${oltX}" y="${oltY + 15}" text-anchor="middle" class="tn" style="font-weight:400;font-size:11px">${Q} PON</text>`;
+  let rest = C;
+  for (let i = 0; i < shown; i++) {
+    const y = shown === 1 ? oltY : y0 + i * (y1 - y0) / (shown - 1);
+    h += `<path pathLength="1" d="M${oltX + 48},${oltY} C${oltX + 150},${oltY} ${spX - 130},${y} ${spX - 8},${y}" style="animation-delay:${i * 50}ms"/>`;
+    const cnt = Math.min(S, rest); rest -= cnt;
+    const fan = Math.min(cnt, 8), band = Math.min(26, (y1 - y0) / shown * .78);
+    for (let j = 0; j < fan; j++) {
+      const yy = fan === 1 ? y : y - band / 2 + j * band / (fan - 1);
+      h += `<path class="f" pathLength="1" d="M${spX + 8},${y} L${ontX - 5},${yy.toFixed(1)}" style="animation-delay:${380 + i * 50 + j * 18}ms"/><circle cx="${ontX}" cy="${yy.toFixed(1)}" r="2.6" class="ont" style="animation-delay:${700 + i * 50}ms"/>`;
+    }
+    h += `<circle cx="${spX}" cy="${y}" r="7" class="sp" style="animation-delay:${300 + i * 50}ms"/><text x="${ontX + 12}" y="${y + 4}" class="ts">${cnt}</text>`;
+  }
+  if (Q > shown) h += `<text x="${spX}" y="352" text-anchor="middle" class="ts">+ ещё ${Q - shown} делит. · ${fmt(rest)} ONT</text>`;
+  t.innerHTML = h;
+  t.classList.remove('anim'); void t.getBoundingClientRect(); t.classList.add('anim');
+}
+let calcTimer, lastKey = '';
+function recalc() {
+  const {v, errs} = readInputs();
+  for (const key in LIM) { $('#e' + key).textContent = errs[key] || ''; $('#c' + key).closest('.field').classList.toggle('bad', !!errs[key]); }
+  const warns = [];
+  const bad = Object.keys(errs).length;
+  const res = bad ? {A: NaN, C: NaN, Q: NaN, O: NaN, K: NaN} : calc(v);
+  roll($('#rA'), res.A); roll($('#rC'), res.C); roll($('#rQ'), res.Q); roll($('#rO'), res.O); roll($('#rK'), res.K);
+  if (bad) {
+    warns.push({t: 'Исправьте поля с ошибками — расчёт не выполняется по неполным данным.', red: 1});
+    $('#bom').innerHTML = ''; $('#bomTot').textContent = '—'; lastBom = [];
+  } else {
+    if (v.p === 0) warns.push({t: 'Доля подключений 0 % — расчёт даёт нулевой результат.', red: 1});
+    if (v.S === 64) warns.push({t: 'Деление 1:64 требует проверки оптического бюджета инженером.'});
+    warns.push({t: 'Мощность, дальность и топология проверяются отдельно. Округление кабеля до бухт — по SKU.'});
+    lastBom = BOM(res, v).filter(b => b[1] > 0);
+    $('#bom').innerHTML = lastBom.map(b => `<tr><td>${b[0]}</td><td class="num">${fmt(b[1])} ${b[2]}</td><td class="num">${money(b[3])}</td><td class="num">${money(b[1] * b[3])}</td></tr>`).join('');
+    $('#bomTot').textContent = money(lastBom.reduce((s, b) => s + b[1] * b[3], 0));
+    const key = [res.Q, res.C, res.O, v.S].join();
+    if (key !== lastKey) { lastKey = key; drawTree(res, v.S); }
+  }
+  $('#warns').innerHTML = warns.map(w => `<li${w.red ? ' class="red"' : ''}>${w.t}</li>`).join('');
+}
+$('#calc').addEventListener('input', () => { clearTimeout(calcTimer); calcTimer = setTimeout(recalc, 140); });
+$('#calc').addEventListener('change', recalc);
+$('#calc').addEventListener('submit', e => e.preventDefault());
+$('#rA').dataset.cur = 0; $('#rC').dataset.cur = 0; $('#rQ').dataset.cur = 0; $('#rO').dataset.cur = 0; $('#rK').dataset.cur = 0;
+new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { lastKey = ''; ['#rA', '#rC', '#rQ', '#rO', '#rK'].forEach(id => $(id).dataset.cur = 0); recalc(); o.disconnect(); } }), {threshold: .25}).observe($('.memo'));
+recalc();
+$('#toCart').addEventListener('click', () => {
+  if (!lastBom.length) return toast('Нет позиций для переноса — проверьте исходные данные');
+  let merged = 0;
+  lastBom.forEach(([name, q, u, price]) => {
+    const ex = cart.get(name);
+    if (ex) { ex.qty += q; merged++; } else cart.set(name, {name, qty: q, price, u});
+  });
+  renderCart();
+  toast(`Перенесено позиций: ${lastBom.length}${merged ? `, объединено с корзиной: ${merged}` : ''}. Корзина не перезаписана.`);
+});
+$('#toEng').addEventListener('click', () => toast('Проект отправлен инженеру TDN. Статус: «На проверке».'));
+
+/* ---------- заявка инженеру ---------- */
+$('#consult').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, err = $('#cErr');
+  if (!f.name.value.trim()) { err.textContent = 'Укажите имя'; f.name.focus(); return; }
+  const c = f.contact.value.trim();
+  if (!/^\+?[\d\s()-]{10,}$/.test(c) && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c)) { err.textContent = 'Нужен телефон или email'; f.contact.focus(); return; }
+  err.textContent = '';
+  f.reset();
+  toast(`Обращение № TDN-${String(Date.now()).slice(-5)} принято. Статус — в личном кабинете.`);
+});
+
+/* ---------- скролл-эффекты: прогресс, параллакс, хронология, цитата, телефон ---------- */
+const prog = $('#prog'), tl = $('#tl'), tlItems = $$('li', tl), phone = $('#phone');
+const qt = $('#quote .qt');
+qt.innerHTML = qt.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
+const words = $$('.w', qt);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+let ticking = false;
+function frame() {
+  ticking = false;
+  const de = document.documentElement, vh = innerHeight;
+  prog.style.transform = `scaleX(${de.scrollTop / (de.scrollHeight - vh) || 0})`;
+  if (RM) return;
+  $$('.par').forEach(img => {
+    const r = img.parentElement.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > vh) return;
+    img.style.transform = `translateY(${((r.top + r.height / 2 - vh / 2) / vh * -7).toFixed(2)}%)`;
+  });
+  const tr = tl.getBoundingClientRect(), tp = clamp((vh * .78 - tr.top) / (tr.height + vh * .3));
+  tl.style.setProperty('--p', tp.toFixed(3));
+  tlItems.forEach((li, i) => li.classList.toggle('on', tp >= i / (tlItems.length - 1) - .02));
+  const qr = $('#quote').getBoundingClientRect(), qp = clamp((vh * .85 - qr.top) / (qr.height + vh * .2));
+  const lit = Math.round(qp * words.length * 1.15);
+  words.forEach((w, i) => w.style.opacity = i < lit ? 1 : .16);
+  const pr = phone.getBoundingClientRect(), pp = clamp((vh - pr.top) / (vh + pr.height)) - .5;
+  phone.style.transform = `translateY(${(-pp * 60).toFixed(1)}px) rotateY(${(-pp * 22).toFixed(1)}deg) rotateX(${(pp * 8).toFixed(1)}deg)`;
+}
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, {passive: true});
+addEventListener('resize', frame);
+frame();
+if (RM) { tl.style.setProperty('--p', 1); tlItems.forEach(li => li.classList.add('on')); words.forEach(w => w.style.opacity = 1); }
+
+/* ---------- GSAP: обложка и появление заголовков ---------- */
+const ready = () => document.documentElement.classList.add('ready');
+if (!G) { ready(); return; }
+const hasSplit = !!window.SplitText;
+if (hasSplit) gsap.registerPlugin(SplitText);
+document.fonts.ready.then(() => {
+  const intro = gsap.timeline({defaults: {ease: 'power4.out'}});
+  intro.from('.rv-mast', {letterSpacing: '.9em', opacity: 0, duration: 1.6}, 0)
+       .from('.cover .draw', {scaleX: 0, duration: 1.4, ease: 'expo.inOut', stagger: .12}, 0)
+       .from('.cover .meta', {y: 14, opacity: 0, duration: 1}, .3);
+  $$('.split').forEach(el => {
+    const inCover = !!el.closest('.cover');
+    let targets = el, from = {y: 40, opacity: 0};
+    if (hasSplit) { const s = new SplitText(el, {type: 'lines', mask: 'lines', linesClass: 'ln'}); targets = s.lines; from = {yPercent: 112}; }
+    if (inCover) intro.from(targets, {...from, duration: 1.3, stagger: .1}, .35);
+    else gsap.from(targets, {...from, duration: 1.15, stagger: .09, ease: 'power4.out', scrollTrigger: {trigger: el, start: 'top 86%', once: true}});
+  });
+  ready();
+  intro.from('.cover .rv', {y: 22, opacity: 0, duration: 1, stagger: .08}, .7)
+       .from('.rv-toc', {x: 24, opacity: 0, duration: .8, stagger: .06}, .6)
+       .from('.cover-ph', {clipPath: 'inset(100% 0 0 0)', duration: 1.6, ease: 'expo.inOut'}, .5);
+  $$('.rv').filter(el => !el.closest('.cover')).forEach(el =>
+    gsap.from(el, {y: 34, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: {trigger: el, start: 'top 88%', once: true}}));
+  $$('.spread .ph').forEach(ph => gsap.from(ph, {clipPath: 'inset(0 0 100% 0)', duration: 1.4, ease: 'expo.inOut', scrollTrigger: {trigger: ph, start: 'top 80%', once: true}}));
+  gsap.from('.kpis .kpi', {y: 30, opacity: 0, duration: .9, stagger: .1, ease: 'power3.out', scrollTrigger: {trigger: '.kpis', start: 'top 85%', once: true}});
+  gsap.from('.price tbody tr', {opacity: 0, y: 10, duration: .6, stagger: .05, scrollTrigger: {trigger: '.price', start: 'top 80%', once: true}});
+  ScrollTrigger.refresh();
+});
+})();
+</script>
+</body>
+</html>
