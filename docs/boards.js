@@ -127,6 +127,140 @@ window.BOARDS = {
    ]
   ]
  ],
+ "amir3": [
+  [
+   "Premium — белая тема",
+   [
+    [
+     "Web · Главная",
+     "samples/amir3/screens/01.html",
+     1440,
+     4218
+    ],
+    [
+     "Web · Каталог",
+     "samples/amir3/screens/02.html",
+     1440,
+     1547
+    ],
+    [
+     "Web · Каталог, вид таблицей",
+     "samples/amir3/screens/03.html",
+     1440,
+     1230
+    ],
+    [
+     "Web · Карточка товара",
+     "samples/amir3/screens/04.html",
+     1440,
+     2179
+    ],
+    [
+     "Web · Оформление заказа",
+     "samples/amir3/screens/05.html",
+     1440,
+     2000
+    ],
+    [
+     "Web · Кабинет, заказы",
+     "samples/amir3/screens/06.html",
+     1440,
+     1080
+    ],
+    [
+     "App · Главная",
+     "samples/amir3/screens/07.html",
+     390,
+     844
+    ],
+    [
+     "App · Калькулятор",
+     "samples/amir3/screens/08.html",
+     390,
+     844
+    ],
+    [
+     "App · Корзина",
+     "samples/amir3/screens/09.html",
+     390,
+     844
+    ]
+   ]
+  ]
+ ],
+ "amir4": [
+  [
+   "Premium — тёмная тема",
+   [
+    [
+     "Web · Главная",
+     "samples/amir4/screens/01.html",
+     1440,
+     4218
+    ],
+    [
+     "Web · Каталог",
+     "samples/amir4/screens/02.html",
+     1440,
+     1547
+    ],
+    [
+     "Web · Каталог, вид таблицей",
+     "samples/amir4/screens/03.html",
+     1440,
+     1230
+    ],
+    [
+     "Web · Карточка товара",
+     "samples/amir4/screens/04.html",
+     1440,
+     2179
+    ],
+    [
+     "Web · Оформление заказа",
+     "samples/amir4/screens/05.html",
+     1440,
+     2000
+    ],
+    [
+     "Web · Кабинет, заказы",
+     "samples/amir4/screens/06.html",
+     1440,
+     1080
+    ],
+    [
+     "Web · Компонент: шапка",
+     "samples/amir4/screens/07.html",
+     1440,
+     92
+    ],
+    [
+     "App · Главная",
+     "samples/amir4/screens/08.html",
+     390,
+     844
+    ],
+    [
+     "App · Компонент: меню",
+     "samples/amir4/screens/09.html",
+     358,
+     68
+    ],
+    [
+     "App · Калькулятор",
+     "samples/amir4/screens/10.html",
+     390,
+     844
+    ],
+    [
+     "App · Корзина",
+     "samples/amir4/screens/11.html",
+     390,
+     844
+    ]
+   ]
+  ]
+ ],
  "anwar": [
   [
    "01 · Главная и UI-kit",
