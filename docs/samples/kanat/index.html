@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Концепт NLS Market</title>
+<meta name="claude:search" content="Концепт сайта-маркетплейса NLS Market: интерактивный 3D-пролёт от квартала города через здание и узел связи до сервера, разобранного до винта. Каталог материалов, сетей и оборудования, конструктор сметы объекта и форма заявки. Цены, количества и характеристики демонстрационные.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307090d'/%3E%3Cpath d='M16 5l10 5.5v11L16 27 6 21.5v-11zM6 10.5L16 16l10-5.5M16 16v11' fill='none' stroke='%23e6a271' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..800&family=Manrope:wght@400..800&family=Noto+Serif+Display:ital,wght@0,400;0,500;1,400&display=swap">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/UnrealBloomPass.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/EffectComposer.js" crossorigin>
+<link rel="modulepreload" href="./js/main.js">
+<link rel="modulepreload" href="./js/world.js">
+<link rel="modulepreload" href="./js/studio.js">
+<style>
+:root{color-scheme:dark;--bg:#07090d;--ink:#eee8df;--navy:#0d1422;--navy2:#121b2c;--mute:#a3a9b3;--dim:#6f7682;--cu:#c9824e;--cu2:#e6a271;--dusk:#55688c;--line:rgba(238,232,223,.12);--line2:rgba(238,232,223,.22);--r:2px;--serif:"Noto Serif Display",Georgia,"Times New Roman",serif;--sans:Manrope,"Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",Consolas,monospace}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+[hidden]{display:none!important}
+::selection{background:rgba(201,130,78,.38)}
+a{color:var(--cu2)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cu2);outline-offset:2px}
+h1,h2,h3{font-weight:400;margin:0}
+.fine{font-size:13px;color:var(--mute);margin:10px 0 0}
+.skip{position:fixed;z-index:60;left:12px;top:-60px;padding:12px 16px;background:var(--cu);color:#140c06;text-decoration:none;font-weight:700;border-radius:var(--r)}
+.skip:focus{top:12px}
+
+/* Кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border:1px solid var(--cu);background:var(--cu);color:#140c06;font:700 15px/1.1 var(--sans);border-radius:var(--r);cursor:pointer;text-decoration:none;transition:background .2s,border-color .2s,color .2s}
+.btn:hover{background:var(--cu2);border-color:var(--cu2)}
+.btn.ghost{background:rgba(7,9,13,.35);color:var(--ink);border-color:var(--line2)}
+.btn.ghost:hover{border-color:var(--cu2);color:var(--cu2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn .wide{display:contents}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Шапка */
+.top{position:fixed;z-index:20;top:0;left:0;right:0;height:64px;display:flex;align-items:center;gap:24px;padding:0 max(20px,4.5vw);background:linear-gradient(180deg,rgba(7,9,13,.82),rgba(7,9,13,0));transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.top.solid{background:rgba(7,9,13,.94);border-bottom-color:var(--line)}
+.logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);text-decoration:none}
+.mark{width:28px;height:28px;color:var(--cu2);flex:none}
+.logo span{font:800 17px/1 var(--sans);letter-spacing:.01em}
+.logo em{font:italic 400 19px/1 var(--serif);color:var(--cu2);margin-left:2px}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--mute);text-decoration:none;font-weight:500;font-size:15px;border-radius:var(--r)}
+.nav a:hover{color:var(--ink)}
+.proj{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 10px 0 16px;border:1px solid var(--line2);background:rgba(7,9,13,.45);border-radius:var(--r);font-weight:600;font-size:15px;cursor:pointer}
+.proj:hover{border-color:var(--cu2)}
+.proj b{min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--cu);color:#140c06;font:700 13px/24px var(--sans);text-align:center}
+
+/* Пролёт */
+#journey{position:relative;height:800vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#07090d}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;outline:none}
+.stage::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(7,9,13,.9),rgba(7,9,13,.74) 24%,rgba(7,9,13,.38) 40%,rgba(7,9,13,0) 58%),linear-gradient(0deg,rgba(7,9,13,.75),rgba(7,9,13,0) 20%),linear-gradient(180deg,rgba(7,9,13,.62),rgba(7,9,13,0) 15%)}
+#leaders{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
+#leaders path{fill:none;stroke:rgba(230,162,113,.72);stroke-width:1}
+#leaders circle{fill:var(--cu2);stroke:rgba(7,9,13,.8);stroke-width:2}
+#labels{position:absolute;inset:0;z-index:3;pointer-events:none}
+#veil{position:absolute;inset:0;z-index:5;background:#07090d;opacity:0;pointer-events:none}
+.lab{position:absolute;left:0;top:0;max-width:232px;padding:7px 11px 8px;background:rgba(9,12,18,.84);border:1px solid var(--line2);border-radius:var(--r);line-height:1.3;visibility:hidden;opacity:0;pointer-events:none;will-change:transform,opacity}
+.lab b{display:block;font:700 13px/1.3 var(--sans);color:var(--ink)}
+.lab span{display:block;font-size:13px;color:var(--mute)}
+.lab i{display:block;margin-top:3px;font:500 13px/1.3 var(--mono);font-style:normal;color:var(--cu2)}
+.lab.pick{cursor:pointer;transition:border-color .2s,background .2s}
+.lab.pick:hover,.lab.on{border-color:var(--cu);background:rgba(30,21,14,.92)}
+.lab.dim{background:rgba(7,9,13,.86);border:0;padding:3px 6px}
+.lab.tight span{display:none}
+.lab.dim b{font:500 13px/1 var(--mono);color:var(--cu2);white-space:nowrap}
+
+.panel{--ty:18px;position:absolute;z-index:4;left:max(24px,5vw);top:50%;width:min(470px,36vw);transform:translate3d(0,calc(-50% + var(--ty)),0);opacity:0;visibility:hidden;will-change:opacity,transform}
+.panel[data-ch=hero]{width:min(640px,46vw)}
+.panel[data-ch=c4]{top:auto;bottom:88px;width:min(430px,31vw);transform:translate3d(0,var(--ty),0)}
+.panel h1{font:400 clamp(44px,5.6vw,86px)/1 var(--serif);letter-spacing:-.015em;margin-bottom:22px}
+.panel h2{font:400 clamp(32px,3.3vw,52px)/1.04 var(--serif);letter-spacing:-.01em;margin-bottom:16px}
+.panel p{margin:0 0 18px;color:var(--mute);max-width:52ch}
+.panel h1,.panel h2,.panel p,.figs{text-shadow:0 1px 16px rgba(7,9,13,.9)}
+.panel .lead{font-size:18px;color:#c9ccd2}
+.figs{display:flex;flex-wrap:wrap;gap:14px 30px;margin:24px 0 20px;padding-top:18px;border-top:1px solid var(--line)}
+.figs div{display:grid;gap:4px}
+.figs b{font:400 clamp(26px,2.3vw,36px)/1 var(--serif);font-variant-numeric:tabular-nums lining-nums;color:var(--ink);white-space:nowrap}
+.figs span{font-size:13px;color:var(--mute)}
+.panel .figs+.fine{margin-top:-10px}
+.hint{font-size:14px;color:var(--cu2)!important;margin:16px 0 0!important;opacity:0;transition:opacity .4s}
+.hint.on{opacity:1}
+.nogl-note{display:none}
+
+/* Главы */
+#bar{position:absolute;z-index:6;left:0;right:0;bottom:0;height:68px;display:flex;align-items:center;gap:28px;padding:0 max(24px,5vw)}
+#barNow{display:none}
+#barList{display:flex;gap:6px;flex:1;max-width:760px}
+.seg{flex:1;min-height:44px;display:flex;flex-direction:column;justify-content:center;gap:9px;padding:0;background:none;border:0;color:var(--mute);font-size:13px;font-weight:600;text-align:left;cursor:pointer}
+.seg i{display:block;height:2px;background:var(--line2);position:relative;overflow:hidden}
+.seg i::after{content:"";position:absolute;inset:0;background:var(--cu2);transform-origin:left;transform:scaleX(var(--f,0))}
+.seg:hover,.seg[aria-current=step]{color:var(--ink)}
+#scale{margin-left:auto;font:500 13px/1 var(--mono);color:var(--mute);white-space:nowrap}
+
+/* Разделы */
+.sec{max-width:1360px;margin:0 auto;padding:128px max(20px,5vw) 40px}
+.sec>h2{font:400 clamp(36px,4.4vw,64px)/1.04 var(--serif);letter-spacing:-.01em;max-width:18ch;margin-bottom:18px}
+.sec .lead{color:var(--mute);font-size:18px;max-width:62ch;margin:0 0 44px}
+.sec:focus{outline:none}
+
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cat-card{display:flex;flex-direction:column;gap:10px;min-height:320px;padding:26px;background:linear-gradient(180deg,#0f1727,#0a0f19);border:1px solid var(--line);border-radius:var(--r);transition:border-color .25s}
+.cat-card:hover{border-color:rgba(201,130,78,.55)}
+.cat-card.w2{grid-column:span 2}.cat-card.w3{grid-column:span 3}
+.art{width:100%;height:136px;color:var(--cu2);margin-bottom:6px}
+.cat-card h3{font:400 28px/1.1 var(--serif)}
+.cat-card p{margin:0;color:var(--mute)}
+.cat-card .cnt{margin-top:auto;padding-top:8px;font:500 14px/1.2 var(--mono);color:var(--ink)}
+.cat-card .btn{align-self:flex-start}
+
+.bld{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:40px;align-items:start}
+.bform{position:sticky;top:88px}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:0;padding:0;margin:0 0 30px}
+.types legend{font-weight:700;margin-bottom:12px;padding:0}
+.opt{position:relative;display:block;cursor:pointer}
+.opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opt span{display:block;height:100%;min-height:78px;padding:12px 14px;border:1px solid var(--line2);border-radius:var(--r);background:var(--navy);transition:border-color .2s,background .2s}
+.opt b{display:block;font-weight:700;font-size:15px;margin-bottom:2px}
+.opt small{display:block;font-size:13px;color:var(--mute);line-height:1.35}
+.opt input:checked+span{border-color:var(--cu);background:#1b140f}
+.opt input:focus-visible+span{outline:2px solid var(--cu2);outline-offset:2px}
+.rng{margin-bottom:18px}
+.rng label{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.rng output{font:500 15px var(--mono);color:var(--cu2)}
+input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--cu);background:none;cursor:pointer}
+.chk{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font-weight:600}
+.chk input{width:20px;height:20px;margin:0;accent-color:var(--cu);flex:none}
+.res{padding:28px;background:var(--navy);border:1px solid var(--line);border-radius:var(--r)}
+.res-h{display:flex;flex-wrap:wrap;gap:16px 44px;align-items:flex-end;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.res-h b{display:block;font:400 30px/1.05 var(--serif);white-space:nowrap}
+.res-h .big{font-size:clamp(38px,4vw,58px)}
+.res-h small{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
+#iso{display:block;width:100%;height:290px;margin:14px 0 6px}
+#iso .site{fill:rgba(85,104,140,.07);stroke:rgba(238,232,223,.2);stroke-dasharray:4 5}
+#iso .bd.tp{fill:#2c3547;stroke:rgba(238,232,223,.42);stroke-width:.8}
+#iso .bd.fl{fill:#1c2333;stroke:rgba(238,232,223,.2);stroke-width:.8}
+#iso .bd.fr{fill:#141a27;stroke:rgba(238,232,223,.2);stroke-width:.8}
+#iso .flr{fill:none;stroke:rgba(238,232,223,.13);stroke-width:.8}
+#iso .fib{fill:none;stroke:var(--cu2);stroke-width:1.6;stroke-dasharray:7 5;animation:flow 1.4s linear infinite}
+#iso .mag{fill:none;stroke:var(--cu2);stroke-width:2.2;stroke-dasharray:7 5;animation:flow 1.4s linear infinite}
+#iso .nd.tp{fill:#e6a271}#iso .nd.fl{fill:#b5703f}#iso .nd.fr{fill:#8a5530}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.res h3{font:700 15px/1.3 var(--sans);margin:22px 0 12px}
+#gantt{display:grid;gap:9px}
+.g-row{display:grid;grid-template-columns:minmax(120px,190px) 1fr 104px;gap:12px;align-items:center;font-size:14px}
+.g-track{position:relative;height:8px;background:rgba(238,232,223,.06);border-radius:1px}
+.g-bar{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,var(--cu),var(--cu2));border-radius:1px}
+.g-w{font:500 13px var(--mono);color:var(--mute);text-align:right;white-space:nowrap}
+.bom{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:24px}
+.bom th{text-align:left;font-weight:600;font-size:13px;color:var(--mute);padding:8px 12px 8px 0;border-bottom:1px solid var(--line2)}
+.bom td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+.bom td:nth-child(n+2),.bom th:nth-child(n+2){text-align:right;font-family:var(--mono);font-size:13px;white-space:nowrap}
+.bom tr.g td{padding-top:18px;color:var(--cu2);font-weight:700;font-size:13px}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0;list-style:none;border-top:1px solid var(--line2)}
+.steps li{position:relative;padding:30px 28px 0 0}
+.steps li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--cu2)}
+.steps h3{font:400 30px/1.1 var(--serif);margin-bottom:12px}
+.steps p{margin:0;color:var(--mute)}
+
+.reqs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:64px;align-items:start;padding-bottom:120px}
+.reqs h2{font:400 clamp(36px,4.4vw,64px)/1.04 var(--serif);margin-bottom:18px}
+.reqs .lead{margin-bottom:0}
+.f{display:grid;gap:6px;margin-bottom:16px}
+.f label{font-weight:700;font-size:14px}
+.f input,.f select,.f textarea{width:100%;min-height:48px;padding:11px 14px;font-size:16px;line-height:1.4;background:var(--navy);border:1px solid var(--line2);border-radius:var(--r)}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--cu2)}
+.f textarea{min-height:140px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.note{color:var(--cu2);min-height:1.5em;margin:14px 0 0}
+
+.foot{padding:36px max(20px,5vw) 56px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.foot p{max-width:1360px;margin:0 auto}
+
+/* Боковые панели: карточка позиции и проект */
+.side{position:fixed;z-index:40;top:0;right:0;bottom:0;width:min(440px,100%);display:flex;flex-direction:column;background:#0a0f18;border-left:1px solid var(--line2);box-shadow:-30px 0 70px rgba(0,0,0,.5);animation:slide .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{transform:translateX(28px);opacity:0}}
+.side-h{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:10px 10px 10px 24px;border-bottom:1px solid var(--line)}
+.side-h h2{font:400 26px/1.1 var(--serif)}
+.x{width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;border-radius:var(--r);color:var(--mute)}
+.x:hover{color:var(--ink)}
+.side-b{flex:1;overflow:auto;padding:24px}
+#cardBody .cat{margin:0 0 6px;font-size:13px;color:var(--cu2);font-weight:600}
+#cardBody h3{font:400 32px/1.1 var(--serif);margin-bottom:14px}
+#cardBody .desc{margin:0 0 20px;color:#c9ccd2}
+.specs{width:100%;border-collapse:collapse;margin:0 0 24px;font-size:14px}
+.specs th{width:44%;padding:9px 12px 9px 0;text-align:left;vertical-align:top;font-weight:500;color:var(--mute);border-top:1px solid var(--line)}
+.specs td{padding:9px 0;font:500 13px/1.45 var(--mono);border-top:1px solid var(--line)}
+.price{margin:0 0 14px}.price b{font:400 36px/1 var(--serif)}.price span{color:var(--mute);font-size:14px}
+.qrow{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.qlab{font-weight:700;font-size:14px}
+.qrow input{width:130px;min-height:46px;padding:0 12px;font:500 16px var(--mono);background:var(--navy);border:1px solid var(--line2);border-radius:var(--r)}
+.sum{margin:0 0 18px;color:var(--mute)}
+#cardBody .btn{width:100%;margin-bottom:10px}
+#cardBody .note{color:var(--mute);margin:0 0 16px}
+#drawerList{list-style:none;margin:0;padding:0}
+#drawerList .row{display:grid;grid-template-columns:1fr auto;gap:10px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+#drawerList .nm{grid-column:1/-1}
+#drawerList .nm b{display:block;font-size:15px}
+#drawerList .nm span{font-size:13px;color:var(--mute)}
+#drawerList .qty{display:flex;align-items:center;gap:4px}
+#drawerList .qty button{width:44px;height:44px;border:1px solid var(--line2);background:none;border-radius:var(--r);font-size:18px;cursor:pointer}
+#drawerList .qty button:hover{border-color:var(--cu2)}
+#drawerList .qty output{min-width:52px;text-align:center;font:500 15px var(--mono)}
+#drawerList .sm{align-self:center;text-align:right;font:500 14px var(--mono)}
+#drawerList .empty{padding:20px 0;color:var(--mute)}
+.side-f{padding:18px 24px 22px;border-top:1px solid var(--line)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 14px}
+.tot b{font:400 30px/1 var(--serif)}
+.side-f .acts{display:grid;grid-template-columns:1fr 1.5fr}
+#toast{position:fixed;z-index:50;left:50%;bottom:84px;max-width:min(520px,calc(100% - 24px));padding:12px 18px;background:#1d1510;border:1px solid var(--cu);border-radius:var(--r);font-weight:600;font-size:15px;transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* Загрузчик */
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg);transition:opacity .7s}
+#loader.out{opacity:0;pointer-events:none}
+.ld{width:min(340px,82vw);text-align:center}
+.ld .mark{width:44px;height:44px}
+.ld .wm{margin:14px 0 26px;font:400 36px/1 var(--serif)}
+.ld .wm em{color:var(--cu2)}
+.ld-bar{height:2px;background:var(--line2);overflow:hidden}
+#ldFill{display:block;height:100%;background:var(--cu2);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+#ldText{min-height:1.5em;margin:14px 0 0;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+#loader.err #ldText{color:#ffab8a}
+
+/* Без WebGL: главы идут обычным текстом */
+.nogl #journey{height:auto}
+.nogl .stage{position:relative;height:auto;overflow:visible;padding:110px max(20px,5vw) 24px;display:grid;gap:56px;background:radial-gradient(circle at 70% 20%,#13203a,#07090d 60%)}
+.nogl #gl,.nogl #leaders,.nogl #labels,.nogl #veil,.nogl #bar,.nogl .stage::after,.nogl .figs.w,.nogl .figs.w+.fine,.nogl .hint{display:none}
+.nogl .panel{position:static;width:auto;max-width:680px;transform:none;opacity:1;visibility:visible}
+.nogl .nogl-note{display:block;max-width:680px;margin:0;padding:14px 18px;border:1px solid var(--cu);border-radius:var(--r);color:var(--ink)}
+
+@media(max-width:1100px){.bld{grid-template-columns:1fr}.bform{position:static}}
+@media(max-width:980px){.bento{grid-template-columns:1fr 1fr}.cat-card.w3{grid-column:span 2}.steps{grid-template-columns:1fr 1fr;gap:36px 0}.reqs{grid-template-columns:1fr;gap:32px}}
+@media(max-width:760px){
+  #journey{height:760vh}
+  .nav{display:none}
+  .proj{margin-left:auto}
+  .panel,.panel[data-ch=hero],.panel[data-ch=c4]{left:10px;right:10px;width:auto;top:auto;bottom:60px;transform:translate3d(0,var(--ty),0);padding:18px 18px 16px;background:rgba(7,9,13,.82);border:1px solid var(--line);border-radius:var(--r);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .panel h1{font-size:clamp(34px,9.4vw,46px);margin-bottom:12px}
+  .panel h2{font-size:clamp(27px,7.4vw,34px);margin-bottom:10px}
+  .panel p,.panel .lead{font-size:15px;margin-bottom:14px}
+  .figs{flex-wrap:nowrap;gap:12px;margin:14px 0 14px;padding-top:12px}
+  .figs div{flex:1 1 0}
+  .figs b{font-size:24px}
+  .figs span{line-height:1.25}
+  .panel .btn{padding:0 14px;font-size:14px}
+  .wide,.btn .wide{display:none}
+  .stage::after{background:linear-gradient(0deg,rgba(7,9,13,.88),rgba(7,9,13,0) 50%),linear-gradient(180deg,rgba(7,9,13,.62),rgba(7,9,13,0) 14%)}
+  #bar{height:56px;gap:14px;padding:0 12px}
+  #barNow{display:block;flex:none;min-width:84px;font-size:13px;font-weight:700}
+  .seg .nm{display:none}
+  #scale{display:none}
+  .sec{padding-top:96px}
+  .sec .lead{font-size:16px}
+  .res{padding:18px}
+  #iso{height:230px}
+  .g-row{grid-template-columns:104px 1fr 86px;gap:8px;font-size:13px}
+  .stack tr.g{padding-block:14px 4px}
+  .stack tr.g td{padding-inline-start:0}
+  .stack tr.g td::before{content:none}
+  .steps{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+  .side-f .acts{grid-template-columns:1fr}
+  #toast{bottom:70px}
+}
+@media(max-width:640px){.bento{grid-template-columns:1fr}.cat-card.w2,.cat-card.w3{grid-column:auto}.cat-card{min-height:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<a class="skip" href="#catalog">Пропустить пролёт</a>
+
+<header class="top">
+  <a class="logo" href="#journey" aria-label="NLS Market — в начало">
+    <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M14 2.5l10 5.6v11.8l-10 5.6-10-5.6V8.1z"/><path d="M4 8.1l10 5.6 10-5.6M14 13.7v11.8"/><path d="M9 10.9v11.2M19 10.9v11.2" opacity=".45"/></g></svg>
+    <span>NLS<em>Market</em></span>
+  </a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="#catalog">Каталог</a>
+    <a href="#builder">Конструктор</a>
+    <a href="#process">Как работаем</a>
+    <a href="#request">Заявка</a>
+  </nav>
+  <button class="proj" id="projBtn" type="button" aria-controls="drawer">Проект <b id="projCount">0</b></button>
+</header>
+
+<main>
+  <div id="journey">
+    <div class="stage">
+      <canvas id="gl" aria-label="3D-модель: город, здание, узел связи и сервер"></canvas>
+      <svg id="leaders" aria-hidden="true"></svg>
+      <div id="labels"></div>
+      <div id="veil"></div>
+
+      <section class="panel" data-ch="hero" aria-labelledby="h-hero">
+        <h1 id="h-hero">Всё, из чего строится город</h1>
+        <p class="lead">Материалы для застройки, инженерные сети, оптика, оборудование узлов связи и серверы — вместе с проектом, сметой и монтажом от NLS.</p>
+        <div class="acts">
+          <button class="btn" id="tourBtn" type="button">Смотреть пролёт</button>
+          <a class="btn ghost" href="#builder">Собрать проект</a>
+        </div>
+        <div class="figs w">
+          <div><b data-stat="buildings">—</b><span>зданий</span></div>
+          <div><b data-stat="area" data-dec="1">—</b><span>млн м² площадей</span></div>
+          <div><b data-stat="fiberKm">—</b><span>км оптики</span></div>
+          <div><b data-stat="nodes">—</b><span>узлов связи</span></div>
+        </div>
+        <p class="fine">Цифры — по этой модели города.</p>
+      </section>
+
+      <section class="panel" data-ch="c1" aria-labelledby="h-c1">
+        <h2 id="h-c1">Начните с района, а не с кирпича</h2>
+        <p>Выберите участок — NLS соберёт квартал целиком: генплан, сети и очередь строительства. Бетон, кабель и узлы связи считаются по модели, а не по прайсу.</p>
+        <div class="figs w">
+          <div><b data-stat="district">—</b><span>зданий в квартале</span></div>
+          <div><b data-stat="distKm" data-dec="1">—</b><span>км оптики к домам</span></div>
+          <div><b data-v="1">1</b><span>узел агрегации</span></div>
+        </div>
+        <div class="acts"><button class="btn ghost" type="button" data-card="district">Проект квартала</button></div>
+      </section>
+
+      <section class="panel" data-ch="c2" aria-labelledby="h-c2">
+        <h2 id="h-c2">Каждый дом — открытая модель</h2>
+        <p>Снимаем фасад — виден каркас, перекрытия и слаботочный стояк. Под домом — сваи и геологический разрез. Любую деталь можно открыть и добавить в проект.</p>
+        <div class="figs">
+          <div><b data-v="22">22</b><span>этажа</span></div>
+          <div><b data-v="616">616</b><span>фасадных кассет</span></div>
+          <div><b data-v="36">36</b><span>свай по 22 м</span></div>
+        </div>
+        <div class="acts"><a class="btn ghost" href="#catalog">Каталог материалов</a></div>
+      </section>
+
+      <section class="panel" data-ch="c3" aria-labelledby="h-c3">
+        <h2 id="h-c3">Сеть заходит в дом через подвал</h2>
+        <p>Оптика идёт от улицы по канализации связи в узел агрегации: кросс, коммутаторы, ИБП и сервер узла. Поставляем всё это и запускаем под ключ.</p>
+        <div class="figs">
+          <div><b data-v="48">48</b><span>портов в кроссе</span></div>
+          <div><b data-v="2">2</b><span>коммутатора в паре</span></div>
+          <div><b data-v="4">4</b><span>часа на батареях</span></div>
+        </div>
+        <div class="acts"><button class="btn ghost" type="button" data-card="node">Узел агрегации</button></div>
+      </section>
+
+      <section class="panel" data-ch="c4" aria-labelledby="h-c4">
+        <h2 id="h-c4">Сервер, разобранный до винта</h2>
+        <p><span class="wide">Наведите на деталь, чтобы увидеть, что это и сколько стоит. </span>Нажмите на деталь — откроется карточка с ценой и характеристиками.</p>
+        <div class="figs">
+          <div><b data-stat="serverCount">54</b><span>детали</span></div>
+          <div><b data-stat="serverTotal" data-dec="2">15,95</b><span>млн ₸ в сборе</span></div>
+        </div>
+        <div class="acts">
+          <button class="btn" type="button" data-add="server">Добавить <span class="wide">сервер </span>в проект</button>
+          <button class="btn ghost" type="button" data-card="server">Характеристики</button>
+        </div>
+        <p class="hint" id="dragHint">Потяните сервер, чтобы повернуть его</p>
+      </section>
+
+      <p class="nogl-note" id="noglNote">3D-пролёт недоступен в этом браузере: нужен WebGL 2. Каталог, конструктор и заявка работают.</p>
+
+      <nav id="bar" aria-label="Главы пролёта">
+        <span id="barNow">Город</span>
+        <div id="barList"></div>
+        <span id="scale" aria-hidden="true"></span>
+      </nav>
+    </div>
+  </div>
+
+  <section class="sec" id="catalog" aria-labelledby="h-cat">
+    <h2 id="h-cat">Каталог: от бетона до процессора</h2>
+    <p class="lead">Шесть разделов — от материалов для застройки до серверных комплектующих. У каждой позиции есть место на модели: видно, где она стоит и зачем нужна.</p>
+    <div class="bento" id="catGrid"></div>
+    <p class="fine">Количество позиций — пример.</p>
+  </section>
+
+  <section class="sec" id="builder" aria-labelledby="h-builder">
+    <h2 id="h-builder">Соберите проект за пять минут</h2>
+    <p class="lead">Выберите тип объекта и параметры — конструктор посчитает материалы, сеть, оборудование и срок. Смету можно добавить в проект и отправить менеджеру.</p>
+    <div class="bld">
+      <div class="bform">
+        <fieldset class="types">
+          <legend>Объект</legend>
+          <label class="opt"><input type="radio" name="btype" id="b-type-res" value="res" checked><span><b>Жилой квартал</b><small>дома, сеть, видеонаблюдение</small></span></label>
+          <label class="opt"><input type="radio" name="btype" id="b-type-biz" value="biz"><span><b>Бизнес-центр</b><small>плотная сеть, больше портов</small></span></label>
+          <label class="opt"><input type="radio" name="btype" id="b-type-dc" value="dc"><span><b>Дата-центр</b><small>стойки, питание, охлаждение</small></span></label>
+          <label class="opt"><input type="radio" name="btype" id="b-type-net" value="net"><span><b>Подключение домов</b><small>оптика и узлы без стройки</small></span></label>
+        </fieldset>
+        <div class="rng"><label for="b-n">Зданий <output id="o-n" for="b-n">6</output></label><input type="range" id="b-n" min="1" max="12" step="1" value="6"></div>
+        <div class="rng"><label for="b-floors">Этажей <output id="o-floors" for="b-floors">17</output></label><input type="range" id="b-floors" min="2" max="30" step="1" value="17"></div>
+        <div class="rng"><label for="b-area">Площадь этажа, м² <output id="o-area" for="b-area">850</output></label><input type="range" id="b-area" min="200" max="2000" step="50" value="850"></div>
+        <label class="chk"><input type="checkbox" id="b-design" checked>Проектирование NLS</label>
+        <label class="chk"><input type="checkbox" id="b-turnkey" checked>Монтаж сетей и оборудования под ключ</label>
+      </div>
+      <div class="res">
+        <div class="res-h">
+          <div><b class="big" id="bTotal">—</b><small>ориентировочная стоимость</small></div>
+          <div><b id="bWeeks">—</b><small>от проекта до запуска</small></div>
+          <div><b id="bArea">—</b><small>общая площадь</small></div>
+        </div>
+        <svg id="iso" role="img" aria-label="Схема объекта: здания, узел связи и оптика к домам"></svg>
+        <h3>График работ</h3>
+        <div id="gantt"></div>
+        <h3>Спецификация</h3>
+        <table class="stack bom">
+          <thead><tr><th>Позиция</th><th>Количество</th><th>Сумма</th></tr></thead>
+          <tbody id="bom"></tbody>
+        </table>
+        <div class="acts"><button class="btn" id="bAdd" type="button">Добавить смету в проект</button></div>
+        <p class="fine">Расчёт ориентировочный: точную смету менеджер подготовит по проекту.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="process" aria-labelledby="h-proc">
+    <h2 id="h-proc">Как работаем</h2>
+    <p class="lead">Один подрядчик от модели до запуска: материалы и оборудование приходят по графику стройки, а сеть NLS подключается в тот же день, когда дом сдаётся.</p>
+    <ol class="steps">
+      <li><h3>Модель</h3><p>Строим модель квартала или здания по исходным данным: участок, этажность, назначение.</p></li>
+      <li><h3>Смета</h3><p>Из модели получаем спецификацию: материалы, кабель, оборудование и работы с ценами.</p></li>
+      <li><h3>Поставка</h3><p>Возим по графику стройки: бетон — к заливке этажа, оптику — к прокладке, шкафы — к запуску узла.</p></li>
+      <li><h3>Монтаж и запуск</h3><p>Монтируем сети и оборудование, подключаем дома к сети NLS и передаём объект в эксплуатацию.</p></li>
+    </ol>
+  </section>
+
+  <section class="sec reqs" id="request" aria-labelledby="h-req">
+    <div>
+      <h2 id="h-req">Обсудим ваш объект</h2>
+      <p class="lead">Пришлите параметры объекта или состав проекта — менеджер NLS подготовит смету и график поставки.</p>
+    </div>
+    <form id="req">
+      <div class="two">
+        <div class="f"><label for="r-name">Имя</label><input id="r-name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="r-company">Компания</label><input id="r-company" name="company" autocomplete="organization"></div>
+      </div>
+      <div class="two">
+        <div class="f"><label for="r-phone">Телефон</label><input id="r-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 700 000 00 00" required></div>
+        <div class="f"><label for="r-type">Объект</label>
+          <select id="r-type" name="type">
+            <option>Жилой квартал</option>
+            <option>Бизнес-центр</option>
+            <option>Дата-центр</option>
+            <option>Подключение домов</option>
+            <option>Комплект по проекту</option>
+            <option>Другое</option>
+          </select>
+        </div>
+      </div>
+      <div class="f"><label for="r-msg">Сообщение</label><textarea id="r-msg" name="msg" rows="5"></textarea></div>
+      <button class="btn" type="submit">Отправить заявку</button>
+      <p class="note" id="r-note" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="foot"><p>NLS Market — концепт сайта для согласования. Версия 0.1 от 21.12.2026. Цены, количества и характеристики — демонстрационные.</p></footer>
+
+<aside class="side" id="card" role="dialog" aria-label="Карточка позиции" hidden>
+  <div class="side-h"><h2>Позиция</h2><button class="x" type="button" aria-label="Закрыть карточку">×</button></div>
+  <div class="side-b" id="cardBody"></div>
+</aside>
+
+<aside class="side" id="drawer" role="dialog" aria-label="Проект" hidden>
+  <div class="side-h"><h2>Проект</h2><button class="x" type="button" aria-label="Закрыть проект">×</button></div>
+  <div class="side-b"><ul id="drawerList"></ul></div>
+  <div class="side-f">
+    <p class="tot"><span>Итого</span><b id="drawerTotal">0 ₸</b></p>
+    <div class="acts"><button class="btn ghost" id="drawerClear" type="button">Очистить</button><button class="btn" id="drawerSend" type="button">Оформить заявку</button></div>
+    <p class="fine">Цены демонстрационные.</p>
+  </div>
+</aside>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div id="loader" role="status" aria-live="polite">
+  <div class="ld">
+    <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M14 2.5l10 5.6v11.8l-10 5.6-10-5.6V8.1z"/><path d="M4 8.1l10 5.6 10-5.6M14 13.7v11.8"/><path d="M9 10.9v11.2M19 10.9v11.2" opacity=".45"/></g></svg>
+    <p class="wm">NLS <em>Market</em></p>
+    <div class="ld-bar"><i id="ldFill"></i></div>
+    <p id="ldText">Загружаем 3D-движок</p>
+  </div>
+</div>
+<noscript><p style="position:fixed;z-index:101;inset:auto 12px 12px;padding:14px;background:#1d1510;border:1px solid #c9824e">Для 3D-пролёта и конструктора включите JavaScript.</p></noscript>
+
+<script>
+(() => {
+  const ld = document.getElementById('loader'), fill = document.getElementById('ldFill'), txt = document.getElementById('ldText');
+  const B = window.__boot = {
+    step(s, f) {
+      if (f != null && f > 0.6) B.late = true;
+      if (s) txt.textContent = s;
+      if (f != null) fill.style.transform = 'scaleX(' + Math.max(0, Math.min(1, f)) + ')';
+    },
+    done() {
+      if (B.finished) return;
+      B.finished = true;
+      B.step('Готово', 1);
+      ld.classList.add('out');
+      setTimeout(() => { ld.hidden = true; }, 750);
+    },
+    fail(msg) { txt.textContent = msg; ld.classList.add('err'); }
+  };
+  // Прогресс загрузки — по факту пришедших файлов: three.js r170 с CDN, его модули и модули страницы, всего 20.
+  const FILES = 20;
+  let got = 0, kb = 0;
+  try {
+    const po = new PerformanceObserver(list => {
+      for (const e of list.getEntries()) {
+        if (B.late || !/\.js(\?|#|$)/.test(e.name)) continue;
+        got++;
+        kb += (e.encodedBodySize || 0) / 1024;
+        B.step('Загружаем 3D-движок: файл ' + Math.min(got, FILES) + ' из ' + FILES + (kb ? ', ' + Math.round(kb) + ' КБ' : ''), 0.04 + 0.54 * Math.min(1, got / FILES));
+      }
+      if (B.late) po.disconnect();
+    });
+    po.observe({ type: 'resource', buffered: true });
+  } catch (e) { /* без наблюдателя загрузчик покажет этапы сцены */ }
+  import('./js/main.js').catch(e => {
+    console.error(e);
+    B.fail('Не удалось загрузить 3D-сцену. Проверьте интернет и обновите страницу: каталог и заявка работают и без неё.');
+  });
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

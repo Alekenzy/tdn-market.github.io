@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Маркетплейс NLS, концепт B</title>
+<meta name="claude:search" content="Концепт B маркетплейса NLS в стиле панели GridNest. Первый экран: 3D-макет района, который строится по прокрутке колесом мыши, от проекта сети до заселения. Десять этапов: проект, трубы ПНД и колодцы ККС-2 в нулевом цикле, кольцо оптики и узел связи, радиорелейная линия через реку, стояки в каркасе ЖК, бизнес-центр с двумя вводами, оптика по опорам в коттеджах, оптика в каждую квартиру, камеры и Wi-Fi во дворах, сдача района и обслуживание. У каждого этапа указано, когда он идёт, сколько длятся работы NLS, что получает застройщик, какое оборудование ставится и сколько оно стоит; в конце график работ по месяцам стройки. Ниже конструктор района со сметой и сроками, пошаговая разборка сервера по винтам, каталог с реалистичными моделями, услуги и заявка, которая в рабочей версии станет лидом в ERP.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#090B0B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="top">
+  <a class="brand" href="#city">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l14.7 8.5v17L20 37 5.3 28.5v-17z" fill="none" stroke="#07D0B2" stroke-width="2"/><path d="M20 12v8l7 4M20 20l-7 4" fill="none" stroke="#07D0B2" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="12" r="2.6" fill="#D09067"/><circle cx="27" cy="24" r="2.6" fill="#07D0B2"/><circle cx="13" cy="24" r="2.6" fill="#07D0B2"/><circle cx="20" cy="20" r="1.8" fill="#E8EEEC"/></svg>
+    <span><b>NLS</b><small>Маркетплейс</small></span>
+  </a>
+  <nav id="nav" class="nav" aria-label="Разделы">
+    <a href="#city">Макет района</a>
+    <a href="#build">Застройка района</a>
+    <a href="#teardown">Сервер в разборе</a>
+    <a href="#catalog">Каталог</a>
+    <a href="#services">Услуги</a>
+    <a href="#request">Заявка</a>
+  </nav>
+  <button id="projBtn" class="proj" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="drawer">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.9v9.2L12 21.5l-8.5-4.9V7.4z"/><path d="M3.8 7.5L12 12l8.2-4.5M12 12v9.3"/></svg>
+    <span class="pl-word">Проект</span><b id="projCount">0</b><span id="projSum">пусто</span>
+  </button>
+  <button id="burger" class="burger icon-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню разделов"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+
+<main id="main">
+  <section id="city" class="story" aria-labelledby="heroH">
+    <div id="cityStage" class="story-stage">
+      <canvas id="cityCanvas" role="img" aria-label="Макет района в 3D. Пока вы листаете страницу, район строится по этапам: проект сети, трубы и колодцы, кольцо оптики и узел связи, радиорелейная линия через реку, каркас жилого комплекса, бизнес-центр, коттеджи, оптика в квартиры, камеры и Wi-Fi во дворах, сдача района"></canvas>
+      <div id="cityLabels" class="labels" aria-hidden="true"></div>
+      <div id="cityTip" class="tip" hidden aria-hidden="true"></div>
+      <p class="no3d-note">Трёхмерный макет недоступен в этом браузере: включите аппаратное ускорение графики. Этапы стройки, сроки и состав оборудования работают и без него.</p>
+      <nav id="storyRail" class="rail glass" aria-label="Этапы стройки района">
+        <button id="storyPlay" class="icon-btn rail-play" type="button" aria-label="Смотреть стройку" title="Смотреть стройку"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6.5v11M15 6.5v11"/><path class="i-play" d="M8.5 6v12l10-6z"/></svg></button>
+        <p class="rail-now"><b id="railMonth">Район целиком</b><span id="railStage">Листайте, чтобы начать</span></p>
+        <div class="rail-track">
+          <span class="rail-line" aria-hidden="true"><i id="railFill"></i></span>
+          <ol id="railDots" class="rail-dots"></ol>
+        </div>
+      </nav>
+    </div>
+    <div id="storyFlow" class="story-flow">
+      <header class="story-intro">
+        <p class="demo">Концепт B · сроки и цены демонстрационные</p>
+        <h1 id="heroH">Сеть района от проекта до заселения</h1>
+        <p class="lead">Листайте вниз: на макете видно, что NLS делает на каждом этапе стройки, сколько это занимает и что вы получаете.</p>
+        <div class="cta">
+          <button id="storyStart" class="btn btn-mint" type="button">Смотреть стройку</button>
+          <a class="btn btn-ghost" href="#build">Собрать свой район</a>
+        </div>
+        <ul class="legend-l">
+          <li><i style="--c:#07D0B2" aria-hidden="true"></i>Оптика NLS: кольцо, ветки к домам и стояки</li>
+          <li><i style="--c:#9FF3E4" aria-hidden="true"></i>Разводка по этажам до квартир и офисов</li>
+          <li><i style="--c:#D09067" aria-hidden="true"></i>Радиорелейная линия, камеры, трубы под следующую очередь</li>
+        </ul>
+        <p class="story-cue" aria-hidden="true"><span class="cue-mouse"></span><span id="storyCue">Прокрутите колесом мыши</span></p>
+      </header>
+      <div id="storyChapters"></div>
+    </div>
+  </section>
+
+  <section id="build" class="sec build" aria-labelledby="buildH">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="buildH">Застройка района</h2>
+        <p>Выберите тип застройки, число домов и этажей. Сцена строит квартал и прокладывает оптику от узла связи, а смета, этапы и сроки пересчитываются сразу.</p>
+      </div>
+      <div class="build-grid">
+        <div id="buildStage" class="build-stage">
+          <canvas id="buildCanvas" role="img" aria-label="Участок в 3D: дома по выбранным параметрам, оптика от узла связи, камеры и Wi-Fi"></canvas>
+          <div id="buildLabels" class="labels" aria-hidden="true"></div>
+          <p id="bldChip" class="stage-chip">Жилой квартал</p>
+          <p class="no3d-note">Трёхмерная сцена недоступна в этом браузере. Смета и сроки справа пересчитываются и без неё.</p>
+        </div>
+        <div class="ctl panel" role="group" aria-label="Параметры района">
+          <fieldset>
+            <legend>Тип застройки</legend>
+            <div class="seg">
+              <input type="radio" name="btype" id="btRes" value="res" checked><label for="btRes">Жилой квартал</label>
+              <input type="radio" name="btype" id="btCot" value="cot"><label for="btCot">Коттеджи</label>
+              <input type="radio" name="btype" id="btBiz" value="biz"><label for="btBiz">Бизнес-парк</label>
+            </div>
+          </fieldset>
+          <div class="rng"><label for="inB">Домов</label><output id="oB" for="inB">6</output><input type="range" id="inB" min="1" max="12" value="6"></div>
+          <div class="rng"><label for="inF">Этажей</label><output id="oF" for="inF">12</output><input type="range" id="inF" min="3" max="25" value="12"></div>
+          <div class="rng" id="rowA"><label for="inA" id="lblA">Квартир на этаже</label><output id="oA" for="inA">6</output><input type="range" id="inA" min="2" max="12" value="6"></div>
+          <fieldset class="tgs">
+            <legend>Системы в проекте</legend>
+            <label class="sw"><span>Видеонаблюдение</span><input type="checkbox" id="tgVideo" checked><i aria-hidden="true"></i></label>
+            <label class="sw"><span>Домофония</span><input type="checkbox" id="tgIntercom" checked><i aria-hidden="true"></i></label>
+            <label class="sw"><span>Wi-Fi во дворах</span><input type="checkbox" id="tgWifi"><i aria-hidden="true"></i></label>
+            <label class="sw"><span>Серверная в узле связи</span><input type="checkbox" id="tgServer"><i aria-hidden="true"></i></label>
+          </fieldset>
+        </div>
+        <div class="sum panel">
+          <div class="sum-main">
+            <p class="sum-k">Смета проекта</p>
+            <p id="bldTotal" class="sum-v" aria-live="polite">—</p>
+            <p id="bldSplit" class="sum-s"></p>
+            <button id="bldAdd" class="btn btn-mint btn-wide" type="button">Добавить проект района в заявку</button>
+          </div>
+          <dl id="bldFacts" class="facts"></dl>
+          <div class="sum-st">
+            <p class="sum-k">Этапы и сроки</p>
+            <ol id="bldStages" class="stages"></ol>
+          </div>
+        </div>
+      </div>
+      <details class="bom-wrap" open>
+        <summary>Спецификация проекта</summary>
+        <div id="bom" class="bom"></div>
+      </details>
+    </div>
+  </section>
+
+  <section id="teardown" class="sec td" aria-labelledby="tdH">
+    <div class="wrap sec-head td-head">
+      <h2 id="tdH">Сервер в разборе</h2>
+      <p>Сервер NLS R2 разбирается по шагам, от винтов крышки до материнской платы. На каждом шаге видно, что это за деталь, зачем она нужна и сколько стоит отдельно.</p>
+    </div>
+    <div id="tdTrack" class="td-track">
+      <div id="tdStage" class="td-stage">
+        <div class="td-inner wrap">
+          <div id="tdView" class="td-view">
+            <canvas id="tdCanvas" role="img" aria-label="Сервер NLS R2 в 3D: детали снимаются по шагам разборки"></canvas>
+            <svg id="tdLines" class="td-lines" aria-hidden="true"></svg>
+            <div id="tdCallout" class="td-callout" hidden aria-hidden="true"></div>
+            <div id="tdDims" class="labels" aria-hidden="true"></div>
+            <div class="td-modes" role="group" aria-label="Вид модели">
+              <button type="button" data-td-mode="photo" aria-pressed="true">Фото</button>
+              <button type="button" data-td-mode="blue" aria-pressed="false">Чертёж</button>
+            </div>
+            <p class="no3d-note">Трёхмерная модель недоступна в этом браузере. Шаги разборки и цены деталей ниже работают и без неё.</p>
+          </div>
+          <div class="td-ui">
+            <div id="tdCard" class="td-card glass" aria-live="polite"></div>
+            <div class="td-nav">
+              <button id="tdPrev" class="btn btn-ghost" type="button">Назад</button>
+              <div id="tdPills" class="td-pills" role="group" aria-label="Шаги разборки"></div>
+              <button id="tdNext" class="btn btn-mint" type="button">Дальше</button>
+              <div id="tdProg" class="td-prog" aria-hidden="true"><i></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap td-parts">
+      <h3>Из чего собран сервер</h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Детали сервера с ценами"><table id="tdTable"></table></div>
+      <div class="td-foot">
+        <p id="tdSave" class="td-save"></p>
+        <div class="td-btns">
+          <button id="tdAddAll" class="btn btn-ghost" type="button">Все детали в проект</button>
+          <button id="tdBuy" class="btn btn-mint" type="button" data-add="srv2u">Сервер в сборе</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog" class="sec" aria-labelledby="catH">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="catH">Каталог</h2>
+        <p>Кабель и оптика, оборудование узлов связи, серверы и комплектующие, материалы для стройки и слаботочных систем. В рабочей версии цены и наличие приходят из ERP NLS.</p>
+      </div>
+      <div class="cat-bar">
+        <div id="catChips" class="chips" role="group" aria-label="Разделы каталога"></div>
+        <div class="search">
+          <label for="catSearch" class="sr">Поиск по каталогу</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <input type="search" id="catSearch" placeholder="OLT, кабель, сервер" autocomplete="off">
+        </div>
+        <p id="catCount" class="cat-count" aria-live="polite"></p>
+      </div>
+      <div id="catGrid" class="grid"></div>
+      <p id="catEmpty" class="empty" hidden>Ничего не нашлось. Попробуйте другой запрос или раздел.</p>
+    </div>
+  </section>
+
+  <section id="services" class="sec" aria-labelledby="svcH">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="svcH">Услуги NLS</h2>
+        <p>Проектируем, монтируем и обслуживаем: от трассы оптики и камер во дворе до серверной в ЦОД NLS.</p>
+      </div>
+      <div id="svcGrid" class="svcs"></div>
+    </div>
+  </section>
+
+  <section id="request" class="sec" aria-labelledby="reqH">
+    <div class="wrap req-grid">
+      <div class="req-main">
+        <h2 id="reqH">Заявка на проект</h2>
+        <p>Оставьте контакты: менеджер NLS проверит состав проекта, наличие на складе и сроки, затем пришлёт коммерческое предложение.</p>
+        <form id="reqForm" class="form" novalidate>
+          <div class="field">
+            <label for="rqName">Имя <i aria-hidden="true">*</i></label>
+            <input type="text" id="rqName" name="name" autocomplete="name" required aria-describedby="err-rqName">
+            <p id="err-rqName" class="err" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="rqCompany">Компания</label>
+            <input type="text" id="rqCompany" name="company" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="rqPhone">Телефон <i aria-hidden="true">*</i></label>
+            <input type="tel" id="rqPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 7__ ___ __ __" required aria-describedby="err-rqPhone">
+            <p id="err-rqPhone" class="err" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="rqEmail">Почта</label>
+            <input type="email" id="rqEmail" name="email" autocomplete="email" aria-describedby="err-rqEmail">
+            <p id="err-rqEmail" class="err" aria-live="polite"></p>
+          </div>
+          <div class="field full">
+            <label for="rqObject">Объект или адрес</label>
+            <input type="text" id="rqObject" name="object" placeholder="Например, ЖК на 6 домов, Алматы">
+          </div>
+          <div class="field full">
+            <label for="rqComment">Комментарий</label>
+            <textarea id="rqComment" name="comment" rows="4"></textarea>
+          </div>
+          <div class="form-end">
+            <button type="submit" class="btn btn-mint">Отправить заявку</button>
+            <p class="demo-note">Демо: в рабочей версии заявка уйдёт в ERP NLS лидом с составом проекта.</p>
+          </div>
+        </form>
+        <div id="reqDone" class="done panel" hidden>
+          <h3 id="reqDoneTitle" tabindex="-1">Заявка принята</h3>
+          <p id="reqNo"></p>
+          <p>Так её увидит менеджер NLS в карточке нового лида в ERP:</p>
+          <dl id="reqLead" class="lead-dl"></dl>
+          <button id="reqAgain" class="btn btn-ghost" type="button">Отправить ещё одну</button>
+        </div>
+      </div>
+      <aside id="reqSummary" class="req-sum panel" aria-label="Состав заявки" aria-live="polite"></aside>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="#city">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l14.7 8.5v17L20 37 5.3 28.5v-17z" fill="none" stroke="#07D0B2" stroke-width="2"/><path d="M20 12v8l7 4M20 20l-7 4" fill="none" stroke="#07D0B2" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="12" r="2.6" fill="#D09067"/><circle cx="27" cy="24" r="2.6" fill="#07D0B2"/><circle cx="13" cy="24" r="2.6" fill="#07D0B2"/><circle cx="20" cy="20" r="1.8" fill="#E8EEEC"/></svg>
+      <span><b>NLS</b><small>Маркетплейс</small></span>
+    </a>
+    <p>Маркетплейс NLS, концепт B. В рабочей версии каталог, цены и наличие приходят из ERP NLS.</p>
+  </div>
+</footer>
+
+<div id="scrim" class="scrim" hidden></div>
+<div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="dr-h">
+    <h2 id="drawerTitle">Проект</h2>
+    <button id="drawerClose" class="icon-btn" type="button" aria-label="Закрыть проект"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="dr-body">
+    <p id="drawerEmpty" class="empty">Проект пуст. Добавьте оборудование из шагов макета района, проект из конструктора или товары из каталога.</p>
+    <ul id="drawerList"></ul>
+    <ul id="drawerNotes" class="notes" aria-label="Пояснения к проекту"></ul>
+  </div>
+  <div class="dr-f">
+    <p class="dr-total">Итого <b id="drawerTotal">0 ₸</b></p>
+    <div class="dr-btns">
+      <button id="drawerGo" class="btn btn-mint" type="button">Перейти к заявке</button>
+      <button id="drawerClear" class="btn btn-ghost" type="button">Очистить</button>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" defer></script>
+<script src="js/data.js" defer></script>
+<script src="js/kit.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/models.js" defer></script>
+<script src="js/city.js" defer></script>
+<script src="js/district.js" defer></script>
+<script src="js/server.js" defer></script>
+<script src="js/thumbs.js" defer></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

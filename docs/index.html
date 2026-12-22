@@ -87,7 +87,7 @@
 <script>
 // Экраны из «досок» Amir и Anwar распакованы tools/split_boards.py в boards.js: [название, путь, раздел, ширина].
 const fromBoards = a => BOARDS[a].flatMap(([g, items]) => items.map(([name, path, w]) => [name, path, g, w]));
-// Все 7 вариантов. files: [название, путь, раздел?, ширина?] — экраны внутри варианта.
+// Все варианты. files: [название, путь, раздел?, ширина?] — экраны внутри варианта.
 const V = [
   {id:'amir',  n:'A', name:'Amir',   group:'Команда', files: fromBoards('amir')},
   {id:'amir2', n:'B', name:'Amir 2', group:'Команда', files:[['Оглавление всех экранов','samples/amir2/index.html']]},
@@ -96,6 +96,8 @@ const V = [
     ['Интерактивный мокап','samples/gulnur/TDN_Interactive_Mockup.html'],
     ['Интерактивный мокап v2','samples/gulnur/TDN_Interactive_Mockup1.html'],
     ['Прототип 01 · Главная (тот же файл, что у Anwar)','samples/anwar/screens/01.html']]},
+  {id:'kanat', n:'E', name:'Kanat',  group:'Команда', files:[['Главная','samples/kanat/index.html']]},
+  {id:'kanat2',n:'F', name:'Kanat 2',group:'Команда', files:[['Главная','samples/kanat2/index.html']]},
   {id:'svet',  n:'01', name:'Свет',  group:'Смелые', ours:1, files:[['Главная','ours/01-svet/index.html']]},
   {id:'beton', n:'02', name:'Бетон', group:'Смелые', ours:1, files:[['Главная','ours/02-beton/index.html']]},
   {id:'cup',   n:'03', name:'ЦУП',   group:'Смелые', ours:1, files:[['Главная','ours/03-cup/index.html']]},
@@ -117,7 +119,7 @@ V.forEach((v, i) => {
   const b = document.createElement('button');
   b.className = 'tab' + (v.ours ? ' ours' : '');
   b.setAttribute('role', 'tab');
-  b.title = `${v.name} (клавиша ${(i + 1) % 10})`;
+  b.title = v.name + (i < 10 ? ` (клавиша ${(i + 1) % 10})` : '');
   b.innerHTML = `<b>${v.n}</b>${v.name}`;
   b.onclick = () => go(i, 0);
   tabs.append(b);
