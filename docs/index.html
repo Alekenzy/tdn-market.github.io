@@ -18,22 +18,22 @@
 
   .bar{position:fixed;inset:0 0 auto;height:var(--bar);display:flex;align-items:center;gap:14px;padding:0 12px;
        background:rgba(11,11,12,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:10;
-       transition:transform .45s cubic-bezier(.7,0,.2,1)}
-  body.full .bar{transform:translateY(-100%)}
+       transform:translateY(-100%);visibility:hidden;transition:transform .25s ease-out,visibility 0s .25s}
   .logo{font:500 13px/1 "JetBrains Mono",monospace;letter-spacing:.14em;white-space:nowrap;display:flex;align-items:center;gap:8px;width:calc(var(--side) - 14px)}
   .logo i{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
-  .pick{display:none;align-items:center;gap:9px;height:36px;padding:0 12px;border-radius:8px;background:var(--fg);color:#0b0b0c;font-weight:500;white-space:nowrap;flex:none}
-  .pick b,.row b{font:500 11px/1 "JetBrains Mono",monospace;opacity:.7}
-
   .list{position:fixed;inset:var(--bar) auto 0 0;width:var(--side);padding:4px 8px 12px;overflow:auto;z-index:9;color-scheme:dark;scrollbar-width:thin;
-        background:#0f0f11;border-right:1px solid var(--line);transition:transform .45s cubic-bezier(.7,0,.2,1),visibility .45s}
-  body.full .list{transform:translateX(-100%);visibility:hidden}
+        background:#0f0f11;border-right:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.45);
+        transform:translateX(-102%);visibility:hidden;transition:transform .25s ease-out,visibility 0s .25s}
+  body.open .bar,body.open .list{transform:none;visibility:visible;transition:transform .25s ease-out}
+  /* прозрачный слой над контентом: iframe не отдаёт события мыши, а уход с панели надо поймать */
+  .shade{position:fixed;inset:0;z-index:8;visibility:hidden}
+  body.open .shade{visibility:visible;transition:visibility 0s .25s}  /* после выезда панели, иначе курсор у края попадёт на слой и закроет её */
   .grp{padding:12px 8px 6px;font:500 10px/1 "JetBrains Mono",monospace;color:var(--mute);letter-spacing:.12em;text-transform:uppercase}
   .row{display:flex;align-items:center;gap:9px;width:100%;height:36px;padding:0 8px 0 4px;border-radius:8px;text-align:left;text-decoration:none;font-weight:500;white-space:nowrap}
   .row:hover{background:#1b1b1f}
   .row[aria-current=true]{background:var(--fg);color:#0b0b0c}
   .row img{width:45px;height:28px;border-radius:5px;object-fit:cover;object-position:top;background:#232326;flex:none}
-  .row b{width:15px}
+  .row b{width:15px;font:500 11px/1 "JetBrains Mono",monospace;opacity:.7}
   .row small{margin-left:auto;font-size:12px;font-weight:400;opacity:.6}
   .tools{display:flex;align-items:center;gap:6px;flex:none;margin-left:auto}
   select{height:36px;flex:0 1 340px;min-width:0;padding:0 30px 0 12px;border-radius:8px;border:1px solid var(--line);background:#141416;
@@ -44,8 +44,7 @@
   .ic:hover{color:var(--fg);border-color:#444}
   .ic svg{width:16px;height:16px}
 
-  .stage{position:fixed;inset:var(--bar) 0 0 var(--side);transition:inset .45s cubic-bezier(.7,0,.2,1)}
-  body.full .stage{inset:0}
+  .stage{position:fixed;inset:0}
   iframe{width:100%;height:100%;border:0;background:#fff;display:block}
   /* мобильные экраны (390 px) — по центру, в рамке телефона */
   .stage.phone{display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#1c1c20,#0b0b0c 70%)}
@@ -57,37 +56,35 @@
   .load span:after{content:"";position:absolute;inset:0;width:40%;background:var(--acc);animation:ld 1s infinite cubic-bezier(.6,0,.4,1)}
   @keyframes ld{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
 
-  .show{position:fixed;top:10px;right:10px;z-index:11;height:32px;padding:0 12px;border-radius:16px;background:rgba(11,11,12,.85);
-        border:1px solid var(--line);font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;color:var(--fg);
-        opacity:0;pointer-events:none;transition:opacity .3s}
-  body.full .show{opacity:1;pointer-events:auto}
-  /* узкий экран: списку рядом нет места, он открывается кнопкой с названием варианта */
-  @media (max-width:900px){
-    .logo{width:auto}.logo span{display:none}
-    .pick{display:flex}
-    .list{display:none;width:auto;right:0;border:0}
-    body.menu .list{display:block}
-    .row{height:46px}
-    .stage{left:0}
-  }
-  @media (max-width:600px){#prev,#next{display:none}.bar{gap:8px}}
+  /* язычок в углу; ::before — невидимая полоска вдоль всего левого края */
+  .show{position:fixed;top:4px;left:0;z-index:7;width:16px;height:44px;display:grid;place-items:center;border-radius:0 8px 8px 0;
+        background:#0b0b0c;border:1px solid #4a4a50;border-left:0;color:var(--fg)}
+  .show::before{content:"";position:fixed;inset:0 auto 0 0;width:6px}
+  .show svg{width:10px;height:10px}
+  .show:hover{background:var(--acc);color:#0b0b0c}
+  body.open .show{visibility:hidden}
+  @media (pointer:coarse){.show::after{content:"";position:absolute;inset:-4px -14px -10px 0}}
+  @media (max-width:900px){.logo{width:auto}.logo span{display:none}}
+  @media (max-width:600px){#prev,#next{display:none}.bar{gap:8px}.row{height:46px}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+<div id="panel">
 <header class="bar">
   <div class="logo"><i></i><span>TDN · КОНЦЕПЦИИ</span></div>
-  <button class="pick" id="pick" aria-controls="list" aria-expanded="false" title="Все варианты"></button>
   <button class="ic" id="prev" title="Предыдущий экран (←)" aria-label="Предыдущий экран"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3 5 8l5 5"/></svg></button>
   <select id="file" aria-label="Экран варианта" hidden></select>
   <button class="ic" id="next" title="Следующий экран (→)" aria-label="Следующий экран"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 3 5 5-5 5"/></svg></button>
   <div class="tools">
     <a class="ic" id="open" target="_blank" rel="noopener" title="Открыть в новой вкладке" aria-label="Открыть в новой вкладке"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 2h5v5M14 2 7 9M12 10v4H2V4h4"/></svg></a>
-    <button class="ic" id="full" title="Во весь экран (F)" aria-label="Во весь экран"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>
+    <button class="ic" id="hide" title="Скрыть панель (F)" aria-label="Скрыть панель"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
   </div>
 </header>
 <nav class="list" id="list" aria-label="Все варианты"></nav>
-<button class="show" id="show">ПАНЕЛЬ ▾</button>
+</div>
+<div class="shade" id="shade"></div>
+<button class="show" id="show" title="Все варианты (F)" aria-label="Все варианты" aria-controls="panel"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 2 6 6-6 6"/></svg></button>
 <main class="stage">
   <iframe id="view" title="Просмотр варианта" allow="fullscreen; clipboard-write"></iframe>
   <div class="load" id="load"><div id="loadTxt">ЗАГРУЗКА</div></div>
@@ -119,7 +116,7 @@ const V = [
   {id:'pitch',    n:'06', name:'Питч',      group:'Деловые', ours:1, files:[['Главная','ours/06-pitch/index.html']]},
 ];
 const $ = s => document.querySelector(s);
-const list = $('#list'), pick = $('#pick'), sel = $('#file'), frame = $('#view'), load = $('#load');
+const list = $('#list'), shade = $('#shade'), handle = $('#show'), sel = $('#file'), frame = $('#view'), load = $('#load');
 let cur = 0, curFile = 0;
 
 let lastGroup;
@@ -152,7 +149,6 @@ function go(i, f) {
   curFile = Math.min(Math.max(f || 0, 0), v.files.length - 1);
   V.forEach(x => x.el.setAttribute('aria-current', x === v));
   v.el.scrollIntoView({block:'nearest'});
-  pick.innerHTML = `<b>${v.n}</b>${v.name} ▾`;
   sel.hidden = v.files.length < 2;
   let og = '';
   sel.innerHTML = v.files.map((x, k) => {
@@ -170,10 +166,20 @@ function go(i, f) {
   document.title = `TDN — ${v.n} · ${v.name}`;
 }
 frame.addEventListener('load', () => load.classList.remove('on'));
-const showList = on => { document.body.classList.toggle('menu', on); pick.setAttribute('aria-expanded', on); };  // только узкий экран
-pick.onclick = () => showList(!document.body.classList.contains('menu'));
-list.onclick = e => { if (e.target.closest('.row')) showList(false); };
-sel.onchange = () => go(cur, +sel.value);
+// Панель лежит поверх контента. Мышь: открывается у левого края, прячется, когда курсор ушёл с неё на контент.
+// Касание: открывает язычок, прячет выбор или касание мимо.
+let hold, wait;  // hold: панель открыта не наведением (старт, клавиша, клик) — не прятать, пока мышь на ней не побывала
+const isOpen = () => document.body.classList.contains('open');
+const show = (on, byHover) => { clearTimeout(wait); hold = !byHover; document.body.classList.toggle('open', on); };
+const picked = () => { if (!matchMedia('(hover:hover)').matches) show(false); };
+handle.onpointerenter = e => { if (e.pointerType === 'mouse') wait = setTimeout(show, 120, true, true); };  // пауза — чтобы не открывать, когда мышь пролетает через край
+handle.onpointerleave = () => clearTimeout(wait);
+handle.onclick = () => { show(true); V[cur].el.focus(); };
+$('#panel').onpointerenter = () => { clearTimeout(wait); hold = false; };
+shade.onpointerenter = e => { if (e.pointerType === 'mouse' && !hold) wait = setTimeout(show, 300, false); };  // пауза — чтобы от списка к шапке можно было вести мышь наискосок
+shade.onclick = shade.onwheel = $('#hide').onclick = () => show(false);
+list.onclick = e => { if (e.target.closest('.row')) picked(); };
+sel.onchange = () => { go(cur, +sel.value); picked(); };
 // ‹ › и ←/→ листают экраны, после последнего — соседний вариант. Внешние сайты пропускаются: они не показываются в хабе.
 const step = d => {
   if (V[cur].files[curFile + d]) return go(cur, curFile + d);
@@ -183,23 +189,20 @@ const step = d => {
 };
 $('#prev').onclick = () => step(-1);
 $('#next').onclick = () => step(1);
-const toggleFull = () => document.body.classList.toggle('full');
-$('#full').onclick = toggleFull;
-$('#show').onclick = toggleFull;
 addEventListener('keydown', e => {
   if (e.target.closest('select') || e.altKey || e.ctrlKey || e.metaKey) return;
-  if (e.key === 'Escape') showList(false);
+  if (e.key === 'Escape') show(false);
   else if (e.key === 'ArrowRight') step(1);
   else if (e.key === 'ArrowLeft') step(-1);
-  else if (e.key === 'f' || e.key === 'F' || e.key === 'а' || e.key === 'А') toggleFull();
+  else if (e.key === 'f' || e.key === 'F' || e.key === 'а' || e.key === 'А') show(!isOpen());
   else if (/^[0-9]$/.test(e.key) && V[(+e.key + 9) % 10]) V[(+e.key + 9) % 10].el.click();
 });
 
-// Старт: из ссылки вида #anwar/3, иначе первый вариант (на узком экране — с открытым списком).
+// Старт: из ссылки вида #anwar/3, иначе первый вариант с открытой панелью.
 const [hid, hf] = location.hash.slice(1).split('/');
 const start = V.findIndex(v => v.id === hid && v.files);
 go(start < 0 ? 0 : start, (+hf || 1) - 1);
-if (start < 0) showList(true);
+if (start < 0) show(true);
 </script>
 </body>
 </html>
