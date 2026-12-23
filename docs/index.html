@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0b0b0c;--line:#232326;--mute:#8a8a90;--fg:#f4f4f4;--acc:#e8ff3a;--bar:52px}
+  :root{--bg:#0b0b0c;--line:#232326;--mute:#8a8a90;--fg:#f4f4f4;--acc:#e8ff3a;--bar:52px;--side:236px}
   *{box-sizing:border-box;margin:0}
   html,body{height:100%;background:var(--bg);color:var(--fg);font:14px/1.3 Inter,system-ui,sans-serif;overflow:hidden}
   button,select,a{font:inherit;color:inherit}
@@ -20,26 +20,21 @@
        background:rgba(11,11,12,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:10;
        transition:transform .45s cubic-bezier(.7,0,.2,1)}
   body.full .bar{transform:translateY(-100%)}
-  .logo{font:500 13px/1 "JetBrains Mono",monospace;letter-spacing:.14em;white-space:nowrap;display:flex;align-items:center;gap:8px}
+  .logo{font:500 13px/1 "JetBrains Mono",monospace;letter-spacing:.14em;white-space:nowrap;display:flex;align-items:center;gap:8px;width:calc(var(--side) - 14px)}
   .logo i{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
-  .pick{display:flex;align-items:center;gap:9px;height:36px;padding:0 12px;border-radius:8px;background:var(--fg);color:#0b0b0c;font-weight:500;white-space:nowrap;flex:none}
-  .pick:hover{background:#fff}
-  .pick b,.card b{font:500 11px/1 "JetBrains Mono",monospace;opacity:.7}
-  .pick small{font-size:12px;opacity:.6}
+  .pick{display:none;align-items:center;gap:9px;height:36px;padding:0 12px;border-radius:8px;background:var(--fg);color:#0b0b0c;font-weight:500;white-space:nowrap;flex:none}
+  .pick b,.row b{font:500 11px/1 "JetBrains Mono",monospace;opacity:.7}
 
-  .menu{width:min(1180px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - var(--bar) - 24px);margin:calc(var(--bar) + 10px) auto auto;padding:0;overflow:auto;
-        color-scheme:dark;color:var(--fg);background:#111113;border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-  .menu::backdrop{background:rgba(5,5,6,.6)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:16px}
-  .grp{grid-column:1/-1;margin-top:6px;font:500 11px/1 "JetBrains Mono",monospace;color:var(--mute);letter-spacing:.12em;text-transform:uppercase}
-  .grp:first-child{margin-top:0}
-  .card{display:block;padding:0;text-align:left;text-decoration:none;border-radius:10px;overflow:hidden;background:#19191c;border:1px solid var(--line);transition:border-color .2s}
-  .card:hover{border-color:#66666c}
-  .card[aria-current=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
-  .card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:#232326}
-  .card span{display:flex;align-items:baseline;gap:7px;padding:9px 10px;font-weight:500;white-space:nowrap}
-  .card small{margin-left:auto;font-size:12px;font-weight:400;color:var(--mute)}
-  .card.ours b{color:var(--acc);opacity:1}
+  .list{position:fixed;inset:var(--bar) auto 0 0;width:var(--side);padding:4px 8px 12px;overflow:auto;z-index:9;color-scheme:dark;scrollbar-width:thin;
+        background:#0f0f11;border-right:1px solid var(--line);transition:transform .45s cubic-bezier(.7,0,.2,1),visibility .45s}
+  body.full .list{transform:translateX(-100%);visibility:hidden}
+  .grp{padding:12px 8px 6px;font:500 10px/1 "JetBrains Mono",monospace;color:var(--mute);letter-spacing:.12em;text-transform:uppercase}
+  .row{display:flex;align-items:center;gap:9px;width:100%;height:36px;padding:0 8px 0 4px;border-radius:8px;text-align:left;text-decoration:none;font-weight:500;white-space:nowrap}
+  .row:hover{background:#1b1b1f}
+  .row[aria-current=true]{background:var(--fg);color:#0b0b0c}
+  .row img{width:45px;height:28px;border-radius:5px;object-fit:cover;object-position:top;background:#232326;flex:none}
+  .row b{width:15px}
+  .row small{margin-left:auto;font-size:12px;font-weight:400;opacity:.6}
   .tools{display:flex;align-items:center;gap:6px;flex:none;margin-left:auto}
   select{height:36px;flex:0 1 340px;min-width:0;padding:0 30px 0 12px;border-radius:8px;border:1px solid var(--line);background:#141416;
          appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);
@@ -49,7 +44,7 @@
   .ic:hover{color:var(--fg);border-color:#444}
   .ic svg{width:16px;height:16px}
 
-  .stage{position:fixed;inset:var(--bar) 0 0;transition:inset .45s cubic-bezier(.7,0,.2,1)}
+  .stage{position:fixed;inset:var(--bar) 0 0 var(--side);transition:inset .45s cubic-bezier(.7,0,.2,1)}
   body.full .stage{inset:0}
   iframe{width:100%;height:100%;border:0;background:#fff;display:block}
   /* мобильные экраны (390 px) — по центру, в рамке телефона */
@@ -66,24 +61,32 @@
         border:1px solid var(--line);font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;color:var(--fg);
         opacity:0;pointer-events:none;transition:opacity .3s}
   body.full .show{opacity:1;pointer-events:auto}
-  @media (max-width:900px){.logo span{display:none}}
-  @media (max-width:600px){.pick small,#prev,#next{display:none}.bar{gap:8px}}
+  /* узкий экран: списку рядом нет места, он открывается кнопкой с названием варианта */
+  @media (max-width:900px){
+    .logo{width:auto}.logo span{display:none}
+    .pick{display:flex}
+    .list{display:none;width:auto;right:0;border:0}
+    body.menu .list{display:block}
+    .row{height:46px}
+    .stage{left:0}
+  }
+  @media (max-width:600px){#prev,#next{display:none}.bar{gap:8px}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header class="bar">
   <div class="logo"><i></i><span>TDN · КОНЦЕПЦИИ</span></div>
-  <button class="pick" id="pick" aria-haspopup="dialog" title="Все варианты"></button>
+  <button class="pick" id="pick" aria-controls="list" aria-expanded="false" title="Все варианты"></button>
+  <button class="ic" id="prev" title="Предыдущий экран (←)" aria-label="Предыдущий экран"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3 5 8l5 5"/></svg></button>
   <select id="file" aria-label="Экран варианта" hidden></select>
+  <button class="ic" id="next" title="Следующий экран (→)" aria-label="Следующий экран"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 3 5 5-5 5"/></svg></button>
   <div class="tools">
-    <button class="ic" id="prev" title="Предыдущий вариант (←)" aria-label="Предыдущий вариант"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3 5 8l5 5"/></svg></button>
-    <button class="ic" id="next" title="Следующий вариант (→)" aria-label="Следующий вариант"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 3 5 5-5 5"/></svg></button>
     <a class="ic" id="open" target="_blank" rel="noopener" title="Открыть в новой вкладке" aria-label="Открыть в новой вкладке"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 2h5v5M14 2 7 9M12 10v4H2V4h4"/></svg></a>
     <button class="ic" id="full" title="Во весь экран (F)" aria-label="Во весь экран"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>
   </div>
 </header>
-<dialog class="menu" id="menu" aria-label="Все варианты"><div class="grid" id="grid"></div></dialog>
+<nav class="list" id="list" aria-label="Все варианты"></nav>
 <button class="show" id="show">ПАНЕЛЬ ▾</button>
 <main class="stage">
   <iframe id="view" title="Просмотр варианта" allow="fullscreen; clipboard-write"></iframe>
@@ -94,7 +97,7 @@
 // Экраны из «досок» Amir, Amir 3, Amir 4 и Anwar распакованы tools/split_boards.py в boards.js: [название, путь, раздел, ширина].
 const fromBoards = a => BOARDS[a].flatMap(([g, items]) => items.map(([name, path, w]) => [name, path, g, w]));
 // Все варианты. files: [название, путь, раздел?, ширина?] — экраны внутри варианта. href вместо files — внешний сайт, открывается в новой вкладке.
-// Превью в меню вариантов: thumbs/<id>.jpg, 480×300.
+// Превью в списке вариантов: thumbs/<id>.jpg, 480×300.
 const V = [
   {id:'amir',  n:'A', name:'Amir',   group:'Команда', files: fromBoards('amir')},
   {id:'amir2', n:'B', name:'Amir 2', group:'Команда', files:[['Оглавление всех экранов','samples/amir2/index.html']]},
@@ -116,29 +119,30 @@ const V = [
   {id:'pitch',    n:'06', name:'Питч',      group:'Деловые', ours:1, files:[['Главная','ours/06-pitch/index.html']]},
 ];
 const $ = s => document.querySelector(s);
-const menu = $('#menu'), grid = $('#grid'), pick = $('#pick'), sel = $('#file'), frame = $('#view'), load = $('#load');
+const list = $('#list'), pick = $('#pick'), sel = $('#file'), frame = $('#view'), load = $('#load');
 let cur = 0, curFile = 0;
 
 let lastGroup;
 V.forEach((v, i) => {
   if (v.group !== lastGroup) {
-    grid.insertAdjacentHTML('beforeend', `<h2 class="grp">${v.group}</h2>`);
+    list.insertAdjacentHTML('beforeend', `<h2 class="grp">${v.group}</h2>`);
     lastGroup = v.group;
   }
   const b = document.createElement(v.href ? 'a' : 'button');
-  b.className = 'card' + (v.ours ? ' ours' : '');
+  b.className = 'row';
   b.title = v.name + (i < 10 ? ` (клавиша ${(i + 1) % 10})` : '');
-  const n = v.href ? 'сайт ↗' : v.files.length > 1 ? `экранов: ${v.files.length}` : '';
-  b.innerHTML = `<img src="thumbs/${v.id}.jpg" alt="" loading="lazy"><span><b>${v.n}</b>${v.name}<small>${n}</small></span>`;
+  const n = v.href ? '↗' : v.files.length > 1 ? v.files.length : '';
+  b.innerHTML = `<img src="thumbs/${v.id}.jpg" alt=""><b>${v.n}</b>${v.name}<small>${n}</small>`;
   if (v.href) {
     b.href = v.href;
     b.target = '_blank';
     b.rel = 'noopener';
     b.title += ' — откроется в новой вкладке';
   } else {
+    if (n) b.title += `, экранов: ${n}`;
     b.onclick = () => go(i, 0);
   }
-  grid.append(b);
+  list.append(b);
   v.el = b;
 });
 
@@ -147,7 +151,8 @@ function go(i, f) {
   const v = V[cur];
   curFile = Math.min(Math.max(f || 0, 0), v.files.length - 1);
   V.forEach(x => x.el.setAttribute('aria-current', x === v));
-  pick.innerHTML = `<b>${v.n}</b>${v.name}<small>все ${V.length}</small>▾`;
+  v.el.scrollIntoView({block:'nearest'});
+  pick.innerHTML = `<b>${v.n}</b>${v.name} ▾`;
   sel.hidden = v.files.length < 2;
   let og = '';
   sel.innerHTML = v.files.map((x, k) => {
@@ -165,30 +170,36 @@ function go(i, f) {
   document.title = `TDN — ${v.n} · ${v.name}`;
 }
 frame.addEventListener('load', () => load.classList.remove('on'));
-const openMenu = () => { menu.showModal(); V[cur].el.focus(); };
-pick.onclick = openMenu;
-menu.onclick = e => { if (e.target === menu || e.target.closest('.card')) menu.close(); };  // клик мимо или по карточке
+const showList = on => { document.body.classList.toggle('menu', on); pick.setAttribute('aria-expanded', on); };  // только узкий экран
+pick.onclick = () => showList(!document.body.classList.contains('menu'));
+list.onclick = e => { if (e.target.closest('.row')) showList(false); };
 sel.onchange = () => go(cur, +sel.value);
-// Листание ←/→ пропускает внешние сайты: они не показываются в хабе.
-const step = d => { let i = cur; do i = (i + d + V.length) % V.length; while (V[i].href); go(i); };
+// ‹ › и ←/→ листают экраны, после последнего — соседний вариант. Внешние сайты пропускаются: они не показываются в хабе.
+const step = d => {
+  if (V[cur].files[curFile + d]) return go(cur, curFile + d);
+  let i = cur;
+  do i = (i + d + V.length) % V.length; while (V[i].href);
+  go(i, d < 0 ? Infinity : 0);
+};
 $('#prev').onclick = () => step(-1);
 $('#next').onclick = () => step(1);
 const toggleFull = () => document.body.classList.toggle('full');
 $('#full').onclick = toggleFull;
 $('#show').onclick = toggleFull;
 addEventListener('keydown', e => {
-  if (menu.open || e.target.closest('select') || e.altKey || e.ctrlKey || e.metaKey) return;
-  if (e.key === 'ArrowRight') step(1);
+  if (e.target.closest('select') || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'Escape') showList(false);
+  else if (e.key === 'ArrowRight') step(1);
   else if (e.key === 'ArrowLeft') step(-1);
   else if (e.key === 'f' || e.key === 'F' || e.key === 'а' || e.key === 'А') toggleFull();
   else if (/^[0-9]$/.test(e.key) && V[(+e.key + 9) % 10]) V[(+e.key + 9) % 10].el.click();
 });
 
-// Старт: из ссылки вида #anwar/3, иначе первый вариант и открытое меню со всеми.
+// Старт: из ссылки вида #anwar/3, иначе первый вариант (на узком экране — с открытым списком).
 const [hid, hf] = location.hash.slice(1).split('/');
 const start = V.findIndex(v => v.id === hid && v.files);
 go(start < 0 ? 0 : start, (+hf || 1) - 1);
-if (start < 0) openMenu();
+if (start < 0) showList(true);
 </script>
 </body>
 </html>
