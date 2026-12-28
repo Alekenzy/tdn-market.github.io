@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TDN — Оформление заказа, Premium</title>
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+/* темы: тёмная по умолчанию, белая — data-theme="light" */
+:root,[data-theme=dark]{color-scheme:dark;--bg:#0A0C0F;--card:#14181D;--raised:#1B2026;--field:#20262D;--control:#262D35;--control-hover:#343D47;--knob:#3A434E;--text:#F3F5F7;--muted:#A7AEB8;--action:#FFFFFF;--on-action:#0B0D10;--action-hover:#D5D9DF;--action-note:#4A525D;--gold-text:#E2C07E;--gold:#D4AF6A;--glass-12:rgba(255,255,255,.12);--glass-22:rgba(255,255,255,.22);--shadow-70:rgba(0,0,0,.7)}
+[data-theme=light]{color-scheme:light;--bg:#FFFFFF;--card:#F4F5F7;--raised:#ECEEF2;--field:#FFFFFF;--control:#E6E9EE;--control-hover:#D8DCE3;--knob:#FFFFFF;--text:#0B0D10;--muted:#59616C;--action:#0B0D10;--on-action:#FFFFFF;--action-hover:#2A2F37;--action-note:#B9C0CA;--gold-text:#7A5718;--gold:#C4963A;--glass-12:rgba(11,13,16,0.072);--glass-22:rgba(11,13,16,0.132);--shadow-70:rgba(11,13,16,0.182)}
+[data-theme=light] img[src="img/ph_16989e9f.webp"]{content:url(img/product-08.webp)}
+[data-theme=light] img[src="img/ont.jpg"]{content:url(img/product-07.webp)}
+[data-theme=light] img[src="img/closure.jpg"]{content:url(img/product-18.webp)}
+[data-theme=light] img[src="img/cable.jpg"]{content:url(img/product-22.webp)}
+[data-theme=light] img[src="img/sfp.jpg"]{content:url(img/product-21.webp)}
+[data-theme=light] img[src="img/ont2.jpg"]{content:url(img/product-01.webp)}
+[data-theme=light] img[src="img/closure2.jpg"]{content:url(img/product-23.webp)}
+[data-theme=light] img[src="img/sfp2.jpg"]{content:url(img/product-15.webp)}
+[data-theme=light] img[src="img/ph_73c9b2d5.webp"]{content:url(img/product-20.webp)}
+[data-theme=light] img[src="img/scene_router.jpg"]{content:url(img/product-05.webp)}
+[data-theme=light] img[src="img/scene_sfp.jpg"]{content:url(img/product-10.webp)}
+[data-theme=light] img[src="img/scene_closure.jpg"]{content:url(img/product-17.webp)}
+[data-theme=light] img[src="img/ph_03be0b11.webp"]{content:url(img/product-04.webp)}
+[data-theme=light] img[src="img/ph_35724c42.webp"]{content:url(img/product-06.webp)}
+[data-theme=light] img[src="img/ph_dcfcddc6.webp"]{content:url(img/product-11.webp)}
+[data-theme=light] img[src="img/ph_eb2623dd.webp"]{content:url(img/product-03.webp)}
+[data-theme=light] img[src="img/ph_75245e0a.webp"]{content:url(img/product-12.webp)}
+[data-theme=light] img[src="img/ph_ae896926.webp"]{content:url(img/product-14.webp)}
+[data-theme=light] img[src="img/product-02.jpg"]{content:url(img/product-19.webp)}
+[data-theme=light] img[src="img/ph_88c14748.webp"]{content:url(img/product-16.webp)}
+[data-theme=light] img[src="img/product-09.jpg"]{content:url(img/product-13.webp)}
+
+body{margin:0;background:var(--bg)}
+.r{font-family:Onest,'Segoe UI',system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--text);-webkit-font-smoothing:antialiased}
+.tn{font-variant-numeric:tabular-nums}
+.r,.r *{box-sizing:border-box}
+:where(.r) a{color:inherit;text-decoration:none}
+:where(.r) :is(button,input,select,textarea){font:inherit;color:inherit}
+:where(.r) button{cursor:pointer}
+:where(.r) :is(h1,h2,h3){margin:0;font-family:Geologica,'Segoe UI',system-ui,sans-serif;font-weight:300;text-wrap:balance}
+:where(.r) p{margin:0;text-wrap:pretty}
+.d{font-family:Geologica,'Segoe UI',system-ui,sans-serif;font-weight:300;letter-spacing:-.03em}
+.h2{font-size:40px;line-height:1.08;letter-spacing:-.04em}
+.h3{font-size:26px;line-height:1.18;letter-spacing:-.025em}
+.wrap{max-width:1328px;margin:0 auto;padding:0 32px}
+.panel{background:var(--card);border-radius:32px}
+.night{background:var(--raised);color:var(--action);border-radius:32px}
+.mu{color:var(--muted)}.night .mu{color:var(--muted)}
+.s{font-size:14px;line-height:1.45}.xs{font-size:13px;line-height:1.4}
+.row{display:flex;align-items:center}.col{display:flex;flex-direction:column}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;border:0;font-size:15px;font-weight:500;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
+.b:active{transform:scale(.98)}
+.r .bk{background:var(--text);color:var(--on-action)}.r .bk:hover{background:var(--action-hover)}
+.r .bw{background:var(--action);color:var(--on-action)}.r .bw:hover{background:var(--action-hover)}
+.bg{background:var(--control)}.bg:hover{background:var(--control-hover)}
+.r .bn{background:var(--glass-12);color:var(--action)}.r .bn:hover{background:var(--glass-22)}
+.sm{height:44px;padding:0 18px;font-size:14px}
+.ic{width:44px;height:44px;flex:none;border-radius:999px;border:0;display:grid;place-items:center;background:var(--control);transition:background .2s,color .2s}
+.lk{font-size:15px;font-weight:500;display:inline-flex;gap:8px;align-items:center;transition:gap .2s}.lk:hover{gap:13px}
+svg{flex:none}.r .fld{font-size:16px}.fld{width:100%;height:52px;border-radius:14px;border:1px solid transparent;background:var(--field);padding:0 16px;transition:border-color .2s,background .2s}
+.fld:hover{border-color:var(--action-note)}.r .fld:focus{outline:0;border-color:var(--muted);background:var(--field)}
+.dot{width:8px;height:8px;border-radius:99px;flex:none;display:block}
+.tag{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 11px;border-radius:99px;font-size:13px;font-weight:500;white-space:nowrap}
+.gold{color:var(--gold-text)}
+.r :is(a,button,input,select,textarea):focus-visible{outline:2px solid #2F6FEB;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.stp{display:flex;align-items:center;background:var(--field);border-radius:99px;height:44px;padding:0 4px}
+.stp button{width:36px;height:36px;border-radius:99px;border:0;background:none;font-size:18px}.stp button:hover{background:var(--knob)}
+.stp span{min-width:40px;text-align:center;font-size:15px;font-weight:500}
+
+.web{container:web/inline-size}
+.h1{font-size:44px;line-height:1.06;letter-spacing:-.045em}.sec{padding-top:80px}.lg{display:flex;align-items:center;height:44px;flex:none}
+.lk{min-height:44px}.bur{display:none}
+.mn2{position:absolute;left:16px;right:16px;top:100%;z-index:9;padding:12px;border-radius:26px;background:var(--control);box-shadow:0 30px 60px var(--shadow-70);display:flex;flex-direction:column}.mn2 a{padding:12px 16px;border-radius:14px;font-size:17px;color:var(--text)}.mn2 a:hover,.mn2 .tm:hover{background:var(--control-hover)}.mn2 .tm{display:flex;align-items:center;gap:10px;padding:12px 16px;border:0;border-radius:14px;background:none;font-size:17px;color:var(--text);text-align:left}
+.web .col,.web main,.web section,.web aside{min-width:0}
+@container web (max-width:1120px){.nh,.nv,.hx{display:none!important}.bur{display:grid}.sp{flex:1}
+.itm{flex-wrap:wrap}.itm .nmc{flex:1 1 calc(100% - 100px)!important}.itm .qtyc{width:auto!important;text-align:left!important;margin-left:94px;flex:1}.itm .sumc{width:auto!important}
+.kp{grid-template-columns:1fr 1fr!important;gap:18px 0}.shp{grid-template-columns:1fr!important}
+.scx{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:232px;overflow-x:auto;scrollbar-width:none;margin:0 -32px;padding:0 32px}}
+@container web (max-width:900px){.sidenav{flex:1 1 100%!important;flex-direction:row!important;overflow-x:auto;scrollbar-width:none}.sidenav>div{display:none!important}.sidenav a{flex:none;gap:10px;white-space:nowrap}}
+@container web (max-width:720px){
+.wrap{padding-left:16px;padding-right:16px}.sec{padding-top:56px}.h1{font-size:32px}.h2{font-size:30px}.pdd{padding:22px 18px!important}.hm{display:none!important}
+.hdr{height:auto!important;flex-wrap:wrap;gap:8px!important;padding-top:14px;padding-bottom:10px}.hdr .lg{margin-right:auto}.hdr .srch{order:9;flex:1 1 100%!important}
+.or{flex-wrap:wrap;gap:8px!important}.or>:first-child{flex:1 1 100%!important}.or>:last-child{margin-left:auto}
+.web aside{flex:1 1 100%!important;position:static!important}.kp .d{font-size:30px!important}.buy{flex-wrap:wrap}.fld{text-overflow:ellipsis}
+.flt{display:none!important}.flt.open{display:flex!important}.fbtn{display:inline-flex!important}
+.scx{margin:0 -16px;padding:0 16px}
+.tabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.tabs a{flex:none}
+.gal{min-height:320px!important}
+}
+@media (prefers-reduced-motion:reduce){.r *,.r *::before,.r *::after{animation:none!important;transition:none!important}}
+@container web (max-width:1120px){.chip{padding-right:5px!important}}.nh a{padding:10px 13px;border-radius:99px;transition:background .2s}.nh a:hover{background:var(--raised)}
+</style>
+<style>
+/* темы: тёмная по умолчанию, белая — data-theme="light" */
+:root,[data-theme=dark]{color-scheme:dark;--bg:#0A0C0F;--card:#14181D;--raised:#1B2026;--field:#20262D;--control:#262D35;--control-hover:#343D47;--knob:#3A434E;--text:#F3F5F7;--muted:#A7AEB8;--action:#FFFFFF;--on-action:#0B0D10;--action-hover:#D5D9DF;--action-note:#4A525D;--gold-text:#E2C07E;--gold-bg:#332A16;--gold-on-bg:#F0DCA6;--ok-mark:#5FD08B;--faint:#6F7986;--off:#2F3740;--glass-12:rgba(255,255,255,.12);--glass-22:rgba(255,255,255,.22);--shadow-70:rgba(0,0,0,.7);--shadow-90:rgba(0,0,0,.9)}
+[data-theme=light]{color-scheme:light;--bg:#FFFFFF;--card:#F4F5F7;--raised:#ECEEF2;--field:#FFFFFF;--control:#E6E9EE;--control-hover:#D8DCE3;--knob:#FFFFFF;--text:#0B0D10;--muted:#59616C;--action:#0B0D10;--on-action:#FFFFFF;--action-hover:#2A2F37;--action-note:#B9C0CA;--gold-text:#7A5718;--gold-bg:#F7EDD6;--gold-on-bg:#6B4A12;--ok-mark:#1E7A4A;--faint:#8A929D;--off:#DFE3E8;--glass-12:rgba(11,13,16,0.072);--glass-22:rgba(11,13,16,0.132);--shadow-70:rgba(11,13,16,0.182);--shadow-90:rgba(11,13,16,0.234)}
+[data-theme=light] img[src="img/ph_16989e9f.webp"]{content:url(img/product-08.webp)}
+[data-theme=light] img[src="img/ont.jpg"]{content:url(img/product-07.webp)}
+[data-theme=light] img[src="img/closure.jpg"]{content:url(img/product-18.webp)}
+[data-theme=light] img[src="img/cable.jpg"]{content:url(img/product-22.webp)}
+[data-theme=light] img[src="img/sfp.jpg"]{content:url(img/product-21.webp)}
+[data-theme=light] img[src="img/ont2.jpg"]{content:url(img/product-01.webp)}
+[data-theme=light] img[src="img/closure2.jpg"]{content:url(img/product-23.webp)}
+[data-theme=light] img[src="img/sfp2.jpg"]{content:url(img/product-15.webp)}
+[data-theme=light] img[src="img/ph_73c9b2d5.webp"]{content:url(img/product-20.webp)}
+[data-theme=light] img[src="img/scene_router.jpg"]{content:url(img/product-05.webp)}
+[data-theme=light] img[src="img/scene_sfp.jpg"]{content:url(img/product-10.webp)}
+[data-theme=light] img[src="img/scene_closure.jpg"]{content:url(img/product-17.webp)}
+[data-theme=light] img[src="img/ph_03be0b11.webp"]{content:url(img/product-04.webp)}
+[data-theme=light] img[src="img/ph_35724c42.webp"]{content:url(img/product-06.webp)}
+[data-theme=light] img[src="img/ph_dcfcddc6.webp"]{content:url(img/product-11.webp)}
+[data-theme=light] img[src="img/ph_eb2623dd.webp"]{content:url(img/product-03.webp)}
+[data-theme=light] img[src="img/ph_75245e0a.webp"]{content:url(img/product-12.webp)}
+[data-theme=light] img[src="img/ph_ae896926.webp"]{content:url(img/product-14.webp)}
+[data-theme=light] img[src="img/product-02.jpg"]{content:url(img/product-19.webp)}
+[data-theme=light] img[src="img/ph_88c14748.webp"]{content:url(img/product-16.webp)}
+[data-theme=light] img[src="img/product-09.jpg"]{content:url(img/product-13.webp)}
+
+body{margin:0;background:var(--bg)}
+.r{font-family:Onest,'Segoe UI',system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--text);-webkit-font-smoothing:antialiased}
+.tn{font-variant-numeric:tabular-nums}
+.r,.r *{box-sizing:border-box}
+:where(.r) a{color:inherit;text-decoration:none}
+:where(.r) :is(button,input,select,textarea){font:inherit;color:inherit}
+:where(.r) button{cursor:pointer}
+:where(.r) :is(h1,h2,h3){margin:0;font-family:Geologica,'Segoe UI',system-ui,sans-serif;font-weight:300;text-wrap:balance}
+:where(.r) p{margin:0;text-wrap:pretty}
+.d{font-family:Geologica,'Segoe UI',system-ui,sans-serif;font-weight:300;letter-spacing:-.03em}
+.h2{font-size:40px;line-height:1.08;letter-spacing:-.04em}
+.h3{font-size:26px;line-height:1.18;letter-spacing:-.025em}
+.wrap{max-width:1328px;margin:0 auto;padding:0 32px}
+.panel{background:var(--card);border-radius:32px}
+.night{background:var(--raised);color:var(--action);border-radius:32px}
+.mu{color:var(--muted)}.night .mu{color:var(--muted)}
+.s{font-size:14px;line-height:1.45}.xs{font-size:13px;line-height:1.4}
+.row{display:flex;align-items:center}.col{display:flex;flex-direction:column}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;border:0;font-size:15px;font-weight:500;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
+.b:active{transform:scale(.98)}
+.r .bk{background:var(--text);color:var(--on-action)}.r .bk:hover{background:var(--action-hover)}
+.r .bw{background:var(--action);color:var(--on-action)}.r .bw:hover{background:var(--action-hover)}
+.bg{background:var(--control)}.bg:hover{background:var(--control-hover)}
+.r .bn{background:var(--glass-12);color:var(--action)}.r .bn:hover{background:var(--glass-22)}
+.sm{height:44px;padding:0 18px;font-size:14px}
+.ic{width:44px;height:44px;flex:none;border-radius:999px;border:0;display:grid;place-items:center;background:var(--control);transition:background .2s,color .2s}
+.lk{font-size:15px;font-weight:500;display:inline-flex;gap:8px;align-items:center;transition:gap .2s}.lk:hover{gap:13px}
+svg{flex:none}.r .fld{font-size:16px}.fld{width:100%;height:52px;border-radius:14px;border:1px solid transparent;background:var(--field);padding:0 16px;transition:border-color .2s,background .2s}
+.fld:hover{border-color:var(--action-note)}.r .fld:focus{outline:0;border-color:var(--muted);background:var(--field)}
+.dot{width:8px;height:8px;border-radius:99px;flex:none;display:block}
+.tag{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 11px;border-radius:99px;font-size:13px;font-weight:500;white-space:nowrap}
+.gold{color:var(--gold-text)}
+.r :is(a,button,input,select,textarea):focus-visible{outline:2px solid #2F6FEB;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.stp{display:flex;align-items:center;background:var(--field);border-radius:99px;height:44px;padding:0 4px}
+.stp button{width:36px;height:36px;border-radius:99px;border:0;background:none;font-size:18px}.stp button:hover{background:var(--knob)}
+.stp span{min-width:40px;text-align:center;font-size:15px;font-weight:500}
+
+.web{container:web/inline-size}
+.h1{font-size:44px;line-height:1.06;letter-spacing:-.045em}.sec{padding-top:80px}.lg{display:flex;align-items:center;height:44px;flex:none}
+.lk{min-height:44px}.bur{display:none}
+.mn2{position:absolute;left:16px;right:16px;top:100%;z-index:9;padding:12px;border-radius:26px;background:var(--control);box-shadow:0 30px 60px var(--shadow-70);display:flex;flex-direction:column}.mn2 a{padding:12px 16px;border-radius:14px;font-size:17px;color:var(--text)}.mn2 a:hover,.mn2 .tm:hover{background:var(--control-hover)}.mn2 .tm{display:flex;align-items:center;gap:10px;padding:12px 16px;border:0;border-radius:14px;background:none;font-size:17px;color:var(--text);text-align:left}
+.web .col,.web main,.web section,.web aside{min-width:0}
+@container web (max-width:1120px){.nh,.nv,.hx{display:none!important}.bur{display:grid}.sp{flex:1}
+.itm{flex-wrap:wrap}.itm .nmc{flex:1 1 calc(100% - 100px)!important}.itm .qtyc{width:auto!important;text-align:left!important;margin-left:94px;flex:1}.itm .sumc{width:auto!important}
+.kp{grid-template-columns:1fr 1fr!important;gap:18px 0}.shp{grid-template-columns:1fr!important}
+.scx{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:232px;overflow-x:auto;scrollbar-width:none;margin:0 -32px;padding:0 32px}}
+@container web (max-width:900px){.sidenav{flex:1 1 100%!important;flex-direction:row!important;overflow-x:auto;scrollbar-width:none}.sidenav>div{display:none!important}.sidenav a{flex:none;gap:10px;white-space:nowrap}}
+@container web (max-width:720px){
+.wrap{padding-left:16px;padding-right:16px}.sec{padding-top:56px}.h1{font-size:32px}.h2{font-size:30px}.pdd{padding:22px 18px!important}.hm{display:none!important}
+.hdr{height:auto!important;flex-wrap:wrap;gap:8px!important;padding-top:14px;padding-bottom:10px}.hdr .lg{margin-right:auto}.hdr .srch{order:9;flex:1 1 100%!important}
+.or{flex-wrap:wrap;gap:8px!important}.or>:first-child{flex:1 1 100%!important}.or>:last-child{margin-left:auto}
+.web aside{flex:1 1 100%!important;position:static!important}.kp .d{font-size:30px!important}.buy{flex-wrap:wrap}.fld{text-overflow:ellipsis}
+.flt{display:none!important}.flt.open{display:flex!important}.fbtn{display:inline-flex!important}
+.scx{margin:0 -16px;padding:0 16px}
+.tabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.tabs a{flex:none}
+.gal{min-height:320px!important}
+}
+@media (prefers-reduced-motion:reduce){.r *,.r *::before,.r *::after{animation:none!important;transition:none!important}}
+
+.ck{display:flex;align-items:center;gap:12px;min-height:36px;font-size:15px;cursor:pointer}.ck input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;border-radius:7px;background:var(--control);display:grid;place-items:center;flex:none;transition:background .2s}.ck input:checked{background:var(--text)}.ck input:checked::after{content:"";width:10px;height:5px;border-left:2px solid var(--on-action);border-bottom:2px solid var(--on-action);transform:translateY(-1px) rotate(-45deg)}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}legend{padding:0 0 10px;font-size:14px;color:var(--muted)}
+.cp2{height:40px;padding:0 16px;border-radius:99px;border:0;font-size:14px!important;background:var(--control)}.cp2.on{background:var(--text);color:var(--on-action)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{height:44px;padding:0 20px;border:0;border-radius:99px;background:var(--card);font-size:15px;transition:background .2s;flex:none}.tabs button:hover{background:var(--raised)}.tabs button.on{background:var(--text);color:var(--on-action)}
+.seg{display:flex;padding:4px;border-radius:99px;background:var(--card)}.seg button{height:36px;padding:0 14px;border:0;border-radius:99px;background:none;font-size:14px;font-weight:500;display:flex;gap:8px;align-items:center;transition:background .2s}.seg .on{background:var(--knob)}
+.tr{display:grid;grid-template-columns:minmax(210px,1.5fr) minmax(104px,.8fr) minmax(112px,.9fr) 104px 116px 176px;gap:16px;align-items:center;padding:0 8px}.trb{min-height:76px;border-top:1px solid var(--control);border-radius:0;transition:background .2s}.trb:hover{background:var(--field)}
+.pc{background:var(--card);border-radius:28px;padding:8px;display:flex;flex-direction:column;transition:box-shadow .3s}.pc:hover{box-shadow:0 24px 50px -24px var(--shadow-90)}
+.pw{display:block;border-radius:21px;overflow:hidden;background:var(--bg)}.pw img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.16,1,.3,1)}.pc:hover .pw img{transform:scale(1.05)}
+.og>*{flex:1 1 180px}.og>:first-child{flex:2 1 min(370px,100%)}
+</style>
+</head>
+<body>
+<div id="screen"></div>
+
+<!-- компонент PHeader -->
+<template id="tpl-PHeader">
+<div data-theme="{{theme}}" onClick="{{carry}}" class="r"><header class="wrap row hdr" style="position:relative;height:92px;gap:20px"><a class="lg" href="index.html" aria-label="TDN, на стартовую"><svg width="88" height="26" viewBox="-2 -4 164 48" fill="none" stroke="currentColor" stroke-width="4.4" role="img" aria-label="TDN"><path d="M0 0H44M22 0V41.6"></path><path d="M58 0H82A20 20 0 0 1 82 40H58Z"></path><circle cx="78" cy="20" r="4.4" fill="var(--gold)" stroke="none"></circle><path d="M118 -1.6V41.6M158 -1.6V41.6M118 0L158 40"></path></svg></a>
+<nav aria-label="Основная навигация" class="row nh" style="gap:2px;font-size:15px;margin-left:8px"><a href="catalog.html">Каталог</a><a href="#">Решения</a><a href="app-calc.html">Калькулятор</a><a href="support.html">Инженерам</a></nav>
+<label class="row mu srch" style="flex:1;height:48px;background:var(--card);border-radius:99px;padding:0 18px;gap:10px;min-width:180px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg><span class="sr">Поиск по каталогу</span><input type="search" value="{{q}}" onChange="{{setQ}}" placeholder="Артикул или модель" style="flex:1;min-width:0;border:0;background:none;outline:0;font-size:15px;color:var(--text)"></label>
+<button class="ic hm" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" title="{{themeLabel}}" style="margin-left:auto;width:48px;height:48px"><sc-if value="{{isDark}}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"></path></svg></sc-if><sc-if value="{{isLight}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.500 14.200A8 8 0 0 1 9.800 4.500a8 8 0 1 0 9.700 9.700z"></path></svg></sc-if></button>
+<a href="support.html" class="ic" aria-label="Инженер на связи" style="position:relative;width:48px;height:48px"><img src="img/manager-photo.jpg" alt="" style="width:48px;height:48px;border-radius:99px;object-fit:cover"><span class="dot" style="position:absolute;right:0;bottom:0;width:13px;height:13px;background:#2E9E5B;border:2px solid var(--bg)"></span></a>
+<a href="cabinet.html" aria-label="Кабинет ТОО «Ваша компания»" class="row chip" style="height:48px;padding:0 18px 0 5px;gap:10px;background:var(--card);border-radius:99px"><span class="ic" style="width:38px;height:38px;background:#EBD9AF;color:#0B0D11;font-size:13px;font-weight:500">ВК</span><span class="col hx" style="line-height:1.25"><span class="xs" style="font-weight:500">ТОО «Ваша компания»</span><span class="xs mu">Закупщик, сменить</span></span></a>
+<a href="checkout.html" class="b bk" style="height:48px;padding:0 18px" aria-label="Корзина"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"></path><path d="M9 8V7a3 3 0 0 1 6 0v1"></path></svg>{{n}}</a><button class="ic bur" onClick="{{tog}}" aria-label="Меню" aria-expanded="{{open}}" style="width:48px;height:48px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg></button><sc-if value="{{open}}" hint-placeholder-val="{{ false }}"><nav class="mn2" aria-label="Меню"><a href="catalog.html">Каталог</a><a href="#">Решения</a><a href="app-calc.html">Калькулятор</a><a href="support.html">Инженерам</a><a href="cabinet.html">Кабинет организации</a><button class="tm" onClick="{{toggleTheme}}"><sc-if value="{{isDark}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"></path></svg></sc-if><sc-if value="{{isLight}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.500 14.200A8 8 0 0 1 9.800 4.500a8 8 0 1 0 9.700 9.700z"></path></svg></sc-if>{{themeLabel}}</button></nav></sc-if></header></div>
+</template>
+
+<!-- экран PCheckout -->
+<template id="tpl-PCheckout">
+<div data-theme="{{theme}}" onClick="{{carry}}" class="r web" style="background:var(--bg)"><dc-import name="PHeader" count="3" query="" theme="{{theme}}" on-theme="{{toggleTheme}}" hint-size="100%,92px"></dc-import><div class="wrap" style="padding-bottom:64px"><h1 class="h1" style="margin:20px 0 26px">Оформление заказа</h1>
+<ol class="row" style="list-style:none;margin:0 0 32px;padding:0;gap:32px;font-size:15px;flex-wrap:wrap"><li class="row" style="gap:10px;color:var(--text)"><span class="ic" style="width:32px;height:32px;font-size:14px;background:var(--card);color:inherit">✓</span>Состав</li><li class="row" style="gap:10px;color:var(--text)"><span class="ic" style="width:32px;height:32px;font-size:14px;background:var(--text);color:var(--on-action)">2</span>Доставка</li><li class="row" style="gap:10px;color:var(--muted)"><span class="ic" style="width:32px;height:32px;font-size:14px;background:var(--card);color:inherit">3</span>Согласование</li><li class="row" style="gap:10px;color:var(--muted)"><span class="ic" style="width:32px;height:32px;font-size:14px;background:var(--card);color:inherit">4</span>Счёт и отгрузка</li></ol>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start"><main class="col" style="flex:1 1 560px;gap:16px">
+<section class="panel pdd" style="padding:32px 36px 36px;border-radius:28px"><div class="row" style="justify-content:space-between;margin-bottom:22px;gap:12px"><h2 style="font-size:24px;letter-spacing:-.03em">Состав</h2><span class="s mu">Из проекта FTTH, 320 домов. 3 позиции</span></div><sc-if value="{{ask}}" hint-placeholder-val="{{ true }}"><div class="row" style="background:var(--gold-bg);color:var(--gold-on-bg);border-radius:20px;padding:12px 12px 12px 20px;gap:16px;margin-bottom:12px"><span class="s" style="flex:1">Цена модуля SFP изменилась с 39 000 на 40 200 ₸. Подтвердите, чтобы продолжить.</span><button class="b sm bk" onClick="{{accept}}">Принять</button></div></sc-if><sc-for list="{{items}}" as="it" hint-placeholder-count="3"><div class="row itm" style="padding:12px 0;gap:18px;border-bottom:1px solid var(--control)"><img src="{{it.img}}" alt="" style="width:76px;height:76px;border-radius:18px;object-fit:cover"><span class="col nmc" style="flex:1;gap:2px"><span style="font-size:17px;font-weight:500">{{it.name}}</span><span class="s mu">{{it.sku}}, <span style="color:{{it.stC}}">{{it.st}}</span></span></span><span class="col s mu qtyc" style="width:130px;text-align:right"><span>{{it.qty}}</span><span>по {{it.price}}</span></span><span class="d sumc" style="width:150px;text-align:right;font-size:21px;white-space:nowrap">{{it.sum}}</span></div></sc-for></section>
+<section class="panel pdd" style="padding:32px 36px 36px;border-radius:28px"><div class="row" style="justify-content:space-between;margin-bottom:22px;gap:12px"><h2 style="font-size:24px;letter-spacing:-.03em">Организация и получатель</h2></div><div class="og" style="display:flex;flex-wrap:wrap;gap:14px"><label class="col s" style="gap:8px"><span class="mu">Организация</span><select class="fld"><option>ТОО «Ваша компания», БИН 180540012345</option></select></label><label class="col s" style="gap:8px"><span class="mu">Контактное лицо</span><input class="fld" value="Ваше имя"></label><label class="col s" style="gap:8px"><span class="mu">Телефон</span><input class="fld" value="+7 701 000 00 00"></label></div></section>
+<section class="panel pdd" style="padding:32px 36px 36px;border-radius:28px"><div class="row" style="justify-content:space-between;margin-bottom:22px;gap:12px"><h2 style="font-size:24px;letter-spacing:-.03em">Доставка</h2></div><div role="radiogroup" aria-label="Доставка" class="shp" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;margin-bottom:18px"><sc-for list="{{ship}}" as="s" hint-placeholder-count="3"><button role="radio" aria-checked="{{s.on}}" onClick="{{s.pick}}" class="row" style="width:100%;text-align:left;align-items:flex-start;gap:14px;padding:18px;border-radius:20px;border:1.5px solid {{s.bd}};background:{{s.bg}};transition:border-color .2s"><span aria-hidden="true" style="flex:none;width:22px;height:22px;margin-top:1px;border-radius:99px;border:1.5px solid {{s.dot}};display:grid;place-items:center"><span style="width:12px;height:12px;border-radius:99px;background:{{s.fill}}"></span></span><span class="col" style="gap:3px"><span style="font-weight:500">{{s.title}}</span><span class="s mu">{{s.text}}</span><span class="s" style="margin-top:10px">{{s.eta}}</span></span></button></sc-for></div><label class="col s" style="gap:8px"><span class="mu">Адрес объекта</span><input class="fld" value="Алматинская обл., [населённый пункт], ул. [улица], участок [№]"></label><label class="ck" style="margin-top:14px"><input type="checkbox" checked="">Разрешить частичную отгрузку: что есть на складе, отправим сразу</label><p class="s mu" style="margin-top:4px;padding-left:34px">Плановая дата — ориентир, точную подтвердит склад.</p></section>
+<div style="display:flex;flex-wrap:wrap;gap:16px"><div style="flex:1 1 300px" class="col"><section class="panel pdd" style="flex:1;padding:32px 36px 36px;border-radius:28px"><div class="row" style="justify-content:space-between;margin-bottom:22px;gap:12px"><h2 style="font-size:24px;letter-spacing:-.03em">Оплата</h2></div><div role="radiogroup" aria-label="Оплата" class="col" style="gap:10px"><sc-for list="{{pay}}" as="p" hint-placeholder-count="3"><button role="radio" aria-checked="{{p.on}}" onClick="{{p.pick}}" class="row" style="width:100%;text-align:left;align-items:flex-start;gap:14px;padding:18px;border-radius:20px;border:1.5px solid {{p.bd}};background:{{p.bg}};transition:border-color .2s"><span aria-hidden="true" style="flex:none;width:22px;height:22px;margin-top:1px;border-radius:99px;border:1.5px solid {{p.dot}};display:grid;place-items:center"><span style="width:12px;height:12px;border-radius:99px;background:{{p.fill}}"></span></span><span class="col" style="gap:3px"><span style="font-weight:500">{{p.title}}</span><span class="s mu">{{p.text}}</span></span></button></sc-for></div></section></div>
+<div style="flex:1 1 300px" class="col"><section class="panel pdd" style="flex:1;padding:32px 36px 36px;border-radius:28px"><div class="row" style="justify-content:space-between;margin-bottom:22px;gap:12px"><h2 style="font-size:24px;letter-spacing:-.03em">Согласование</h2></div><ol class="col" style="list-style:none;margin:0 0 20px;padding:0;gap:16px"><sc-for list="{{route}}" as="r" hint-placeholder-count="3"><li class="row" style="gap:14px"><span class="ic" style="background:{{r.av}};color:{{r.avFg}};font-size:14px;font-weight:500">{{r.ini}}</span><span class="col" style="flex:1;line-height:1.35"><span style="font-weight:500">{{r.name}}</span><span class="s mu">{{r.role}}</span></span><span class="s" style="color:{{r.stC}};font-weight:500">{{r.st}}</span></li></sc-for></ol><label class="col s" style="gap:8px"><span class="mu">Комментарий согласующему</span><textarea class="fld" rows="3" style="height:92px;padding:14px 16px;resize:none;font-size:16px">Закупка под объект, сроки — до конца месяца</textarea></label></section></div></div></main>
+<aside class="col" style="flex:0 1 376px;gap:12px;position:sticky;top:16px"><div class="night col" style="padding:32px;gap:16px;border-radius:28px"><span class="mu">Итого без НДС</span><span class="d" style="font-size:clamp(34px,10cqw,46px);line-height:1.05;letter-spacing:-.045em;white-space:nowrap">2 634 600 ₸</span><div class="col s" style="gap:10px;padding:10px 0"><span class="row" style="justify-content:space-between"><span class="mu">Позиции, 431 шт.</span><span>2 634 600 ₸</span></span><span class="row" style="justify-content:space-between"><span class="mu">Доставка</span><span>по тарифу</span></span><span class="row" style="justify-content:space-between"><span class="mu">НДС</span><span>рассчитает ERP</span></span></div><button class="b" onClick="{{send}}" disabled="{{dis}}" style="height:56px;background:{{sBg}};color:{{sFg}}">{{sendLabel}}</button><button class="b bn">Сформировать КП в PDF</button><a href="#" class="s" style="align-self:center;padding:8px">Сохранить черновик</a><p class="xs mu">{{hint}}</p></div>
+<a href="support.html" class="row" style="gap:14px;background:var(--card);border-radius:28px;padding:16px 20px 16px 16px"><img src="img/manager-photo.jpg" alt="" style="width:52px;height:52px;border-radius:99px;object-fit:cover"><span class="col s" style="flex:1"><span style="font-weight:500">Ваш менеджер</span><span class="mu">Поможет с условиями и сроками</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></aside></div></div></div>
+</template>
+
+<script src="js/tdn-runtime.js"></script>
+<script>
+TDN.define('PHeader', (function () {
+var DCLogic = TDN.Component;
+class Component extends DCLogic {
+  // тема: 'dark' или 'light'; при переходе по ссылке передаётся следующему экрану
+  theme() {
+    if (this._th === undefined) {
+      this._th = null;
+      try { var w = JSON.parse(localStorage.getItem('tdn-theme') || 'null'); if (w && Date.now() - w.at < 8000) this._th = w.theme; } catch (e) {}
+    }
+    var own = (this.state || {}).theme, t = this.props.onTheme ? (this.props.theme ?? 'dark') : (own ?? this._th ?? this.props.theme ?? 'dark');
+    return {
+      theme: t, isDark: t !== 'light', isLight: t === 'light', themeLabel: t === 'light' ? 'Тёмная тема' : 'Белая тема',
+      toggleTheme: () => { if (this.props.onTheme) this.props.onTheme(); else this.setState({ theme: t === 'light' ? 'dark' : 'light' }); },
+      carry: (e) => { var a = e.target.closest && e.target.closest('a[href*=".html"]'); if (a) { try { localStorage.setItem('tdn-theme', JSON.stringify({ theme: t, at: Date.now() })); } catch (x) {} } }
+    };
+  }
+  renderVals() { return Object.assign(this.vals(), this.theme()); }
+  vals() { var s = this.state || {}; return { open: !!s.open, tog: () => this.setState({ open: !s.open }), n: this.props.count ?? 3, q: s.q ?? (this.props.query ?? ''), setQ: (e) => this.setState({ q: e.target.value }) }; }
+}
+return Component;
+})());
+</script>
+<script>
+TDN.define('PCheckout', (function () {
+var DCLogic = TDN.Component;
+class Component extends DCLogic {
+  // тема: 'dark' или 'light'; при переходе по ссылке передаётся следующему экрану
+  theme() {
+    if (this._th === undefined) {
+      this._th = null;
+      try { var w = JSON.parse(localStorage.getItem('tdn-theme') || 'null'); if (w && Date.now() - w.at < 8000) this._th = w.theme; } catch (e) {}
+    }
+    var own = (this.state || {}).theme, t = this.props.onTheme ? (this.props.theme ?? 'dark') : (own ?? this._th ?? this.props.theme ?? 'dark');
+    return {
+      theme: t, isDark: t !== 'light', isLight: t === 'light', themeLabel: t === 'light' ? 'Тёмная тема' : 'Белая тема',
+      toggleTheme: () => { if (this.props.onTheme) this.props.onTheme(); else this.setState({ theme: t === 'light' ? 'dark' : 'light' }); },
+      carry: (e) => { var a = e.target.closest && e.target.closest('a[href*=".html"]'); if (a) { try { localStorage.setItem('tdn-theme', JSON.stringify({ theme: t, at: Date.now() })); } catch (x) {} } }
+    };
+  }
+  renderVals() { return Object.assign(this.vals(), this.theme()); }
+  vals() {
+    var s = this.state || {};
+    var paySel = s.pay ?? 0, acc = !!s.acc, sent = !!s.sent;
+    var shipSel = s.ship ?? 0;
+    var on = (b) => b ? { bd: 'var(--text)', bg: 'var(--field)', dot: 'var(--text)', fill: 'var(--text)' } : { bd: 'transparent', bg: 'var(--raised)', dot: 'var(--faint)', fill: 'transparent' };
+    var ship = [
+      { title: 'Доставка TDN', text: 'До объекта по Алматинской области', eta: 'План: 2–3 дня' },
+      { title: 'Самовывоз', text: 'Склад TDN, Алматы', eta: 'Готово через 1 день' },
+      { title: 'Транспортная компания', text: 'По Казахстану, расчёт менеджером', eta: 'Срок по запросу' }
+    ].map((x, i) => Object.assign({}, x, on(i === shipSel), { on: i === shipSel, pick: () => this.setState({ ship: i }) }));
+    var pay = [
+      Object.assign({ title: 'Счёт на оплату', text: 'Безналичный расчёт, счёт придёт после согласования' }, { k: 0 }),
+      { title: 'Картой компании онлайн', text: 'Через платёжного провайдера, подтверждение по факту оплаты' },
+      { title: 'Отсрочка по договору', text: 'Доступно, если предусмотрено договором' }
+    ];
+    pay = pay.map((x, k) => Object.assign(x, on(k === paySel), { on: k === paySel, pick: () => this.setState({ pay: k }) }));
+    return {
+      ship: ship, pay: pay, ask: !acc, accept: () => this.setState({ acc: true }), send: () => this.setState({ sent: true }), dis: !acc, sendLabel: sent ? 'Отправлено финансисту' : 'Отправить на согласование', hint: acc ? 'Перед созданием заказа перепроверим цены и наличие. Повторное нажатие не создаст второй заказ.' : 'Сначала подтвердите новую цену модуля SFP.', sBg: acc ? 'var(--action)' : 'var(--off)', sFg: acc ? 'var(--on-action)' : 'var(--muted)',
+      items: [
+        { img: 'img/ont.jpg', name: 'ONT GPON 1GE', sku: 'TDN-ONT-1GE', st: 'В наличии', stC: 'var(--ok-mark)', qty: '212 шт.', price: '9 500 ₸', sum: '2 014 000 ₸' },
+        { img: 'img/sfp.jpg', name: 'Модуль SFP GPON B+', sku: 'TDN-SFP-B+', st: 'В наличии', stC: 'var(--ok-mark)', qty: '7 шт.', price: '40 200 ₸', sum: '281 400 ₸' },
+        { img: 'img/cable.jpg', name: 'Патч-корд SC/UPC, 3 м', sku: 'TDN-PC-SC3', st: 'Частично, 150 из 212', stC: 'var(--gold-text)', qty: '212 шт.', price: '1 600 ₸', sum: '339 200 ₸' }
+      ],
+      route: [
+        { ini: 'ВК', name: 'Вы', role: 'Закупщик, создаёт заказ', st: 'Готово', stC: 'var(--ok-mark)', av: 'var(--text)', avFg: 'var(--on-action)' },
+        { ini: 'Ф', name: '[Имя Фамилия]', role: 'Финансист, согласует сумму', st: 'Следующий', stC: 'var(--gold-text)', av: '#EBD9AF', avFg: '#0B0D11' },
+        { ini: 'С', name: '[Имя Фамилия]', role: 'Собственник, свыше лимита', st: 'По правилу', stC: 'var(--muted)', av: 'var(--control)', avFg: 'var(--muted)' }
+      ]
+    };
+  }
+}
+return Component;
+})());
+</script>
+<script>TDN.mount('#screen', 'PCheckout', {});</script>
+</body>
+</html>

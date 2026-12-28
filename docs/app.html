@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Экосистема, TDN App — Главная, Premium</title>
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+/* темы: тёмная по умолчанию, белая — data-theme="light" */
+:root,[data-theme=dark]{color-scheme:dark;--bg:#0A0C0F;--card:#14181D;--raised:#1B2026;--field:#20262D;--control:#262D35;--control-hover:#343D47;--knob:#3A434E;--text:#F3F5F7;--muted:#A7AEB8;--action:#FFFFFF;--on-action:#0B0D10;--action-hover:#D5D9DF;--action-note:#4A525D;--gold-text:#E2C07E;--gold:#D4AF6A;--tab:#C3C9D1;--glass-12:rgba(255,255,255,.12);--glass-22:rgba(255,255,255,.22);--shadow-70:rgba(0,0,0,.7);--shade-50:rgba(11,13,16,.5)}
+[data-theme=light]{color-scheme:light;--bg:#FFFFFF;--card:#F4F5F7;--raised:#ECEEF2;--field:#FFFFFF;--control:#E6E9EE;--control-hover:#D8DCE3;--knob:#FFFFFF;--text:#0B0D10;--muted:#59616C;--action:#0B0D10;--on-action:#FFFFFF;--action-hover:#2A2F37;--action-note:#B9C0CA;--gold-text:#7A5718;--gold:#C4963A;--tab:#59616C;--glass-12:rgba(11,13,16,0.072);--glass-22:rgba(11,13,16,0.132);--shadow-70:rgba(11,13,16,0.182);--shade-50:rgba(11,13,16,0.25)}
+[data-theme=light] img[src="img/ph_16989e9f.webp"]{content:url(img/product-08.webp)}
+[data-theme=light] img[src="img/ont.jpg"]{content:url(img/product-07.webp)}
+[data-theme=light] img[src="img/closure.jpg"]{content:url(img/product-18.webp)}
+[data-theme=light] img[src="img/cable.jpg"]{content:url(img/product-22.webp)}
+[data-theme=light] img[src="img/sfp.jpg"]{content:url(img/product-21.webp)}
+[data-theme=light] img[src="img/ont2.jpg"]{content:url(img/product-01.webp)}
+[data-theme=light] img[src="img/closure2.jpg"]{content:url(img/product-23.webp)}
+[data-theme=light] img[src="img/sfp2.jpg"]{content:url(img/product-15.webp)}
+[data-theme=light] img[src="img/ph_73c9b2d5.webp"]{content:url(img/product-20.webp)}
+[data-theme=light] img[src="img/scene_router.jpg"]{content:url(img/product-05.webp)}
+[data-theme=light] img[src="img/scene_sfp.jpg"]{content:url(img/product-10.webp)}
+[data-theme=light] img[src="img/scene_closure.jpg"]{content:url(img/product-17.webp)}
+[data-theme=light] img[src="img/ph_03be0b11.webp"]{content:url(img/product-04.webp)}
+[data-theme=light] img[src="img/ph_35724c42.webp"]{content:url(img/product-06.webp)}
+[data-theme=light] img[src="img/ph_dcfcddc6.webp"]{content:url(img/product-11.webp)}
+[data-theme=light] img[src="img/ph_eb2623dd.webp"]{content:url(img/product-03.webp)}
+[data-theme=light] img[src="img/ph_75245e0a.webp"]{content:url(img/product-12.webp)}
+[data-theme=light] img[src="img/ph_ae896926.webp"]{content:url(img/product-14.webp)}
+[data-theme=light] img[src="img/product-02.jpg"]{content:url(img/product-19.webp)}
+[data-theme=light] img[src="img/ph_88c14748.webp"]{content:url(img/product-16.webp)}
+[data-theme=light] img[src="img/product-09.jpg"]{content:url(img/product-13.webp)}
+
+body{margin:0;background:var(--bg)}
+.r{font-family:Onest,'Segoe UI',system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--text);-webkit-font-smoothing:antialiased}
+.tn{font-variant-numeric:tabular-nums}
+.r,.r *{box-sizing:border-box}
+:where(.r) a{color:inherit;text-decoration:none}
+:where(.r) :is(button,input,select,textarea){font:inherit;color:inherit}
+:where(.r) button{cursor:pointer}
+:where(.r) :is(h1,h2,h3){margin:0;font-family:Geologica,'Segoe UI',system-ui,sans-serif;font-weight:300;text-wrap:balance}
+:where(.r) p{margin:0;text-wrap:pretty}
+.d{font-family:Geologica,'Segoe UI',system-ui,sans-serif;font-weight:300;letter-spacing:-.03em}
+.h2{font-size:40px;line-height:1.08;letter-spacing:-.04em}
+.h3{font-size:26px;line-height:1.18;letter-spacing:-.025em}
+.wrap{max-width:1328px;margin:0 auto;padding:0 32px}
+.panel{background:var(--card);border-radius:32px}
+.night{background:var(--raised);color:var(--action);border-radius:32px}
+.mu{color:var(--muted)}.night .mu{color:var(--muted)}
+.s{font-size:14px;line-height:1.45}.xs{font-size:13px;line-height:1.4}
+.row{display:flex;align-items:center}.col{display:flex;flex-direction:column}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;border:0;font-size:15px;font-weight:500;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
+.b:active{transform:scale(.98)}
+.r .bk{background:var(--text);color:var(--on-action)}.r .bk:hover{background:var(--action-hover)}
+.r .bw{background:var(--action);color:var(--on-action)}.r .bw:hover{background:var(--action-hover)}
+.bg{background:var(--control)}.bg:hover{background:var(--control-hover)}
+.r .bn{background:var(--glass-12);color:var(--action)}.r .bn:hover{background:var(--glass-22)}
+.sm{height:44px;padding:0 18px;font-size:14px}
+.ic{width:44px;height:44px;flex:none;border-radius:999px;border:0;display:grid;place-items:center;background:var(--control);transition:background .2s,color .2s}
+.lk{font-size:15px;font-weight:500;display:inline-flex;gap:8px;align-items:center;transition:gap .2s}.lk:hover{gap:13px}
+svg{flex:none}.r .fld{font-size:16px}.fld{width:100%;height:52px;border-radius:14px;border:1px solid transparent;background:var(--field);padding:0 16px;transition:border-color .2s,background .2s}
+.fld:hover{border-color:var(--action-note)}.r .fld:focus{outline:0;border-color:var(--muted);background:var(--field)}
+.dot{width:8px;height:8px;border-radius:99px;flex:none;display:block}
+.tag{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 11px;border-radius:99px;font-size:13px;font-weight:500;white-space:nowrap}
+.gold{color:var(--gold-text)}
+.r :is(a,button,input,select,textarea):focus-visible{outline:2px solid #2F6FEB;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.stp{display:flex;align-items:center;background:var(--field);border-radius:99px;height:44px;padding:0 4px}
+.stp button{width:36px;height:36px;border-radius:99px;border:0;background:none;font-size:18px}.stp button:hover{background:var(--knob)}
+.stp span{min-width:40px;text-align:center;font-size:15px;font-weight:500}
+
+.web{container:web/inline-size}
+.h1{font-size:44px;line-height:1.06;letter-spacing:-.045em}.sec{padding-top:80px}.lg{display:flex;align-items:center;height:44px;flex:none}
+.lk{min-height:44px}.bur{display:none}
+.mn2{position:absolute;left:16px;right:16px;top:100%;z-index:9;padding:12px;border-radius:26px;background:var(--control);box-shadow:0 30px 60px var(--shadow-70);display:flex;flex-direction:column}.mn2 a{padding:12px 16px;border-radius:14px;font-size:17px;color:var(--text)}.mn2 a:hover,.mn2 .tm:hover{background:var(--control-hover)}.mn2 .tm{display:flex;align-items:center;gap:10px;padding:12px 16px;border:0;border-radius:14px;background:none;font-size:17px;color:var(--text);text-align:left}
+.web .col,.web main,.web section,.web aside{min-width:0}
+@container web (max-width:1120px){.nh,.nv,.hx{display:none!important}.bur{display:grid}.sp{flex:1}
+.itm{flex-wrap:wrap}.itm .nmc{flex:1 1 calc(100% - 100px)!important}.itm .qtyc{width:auto!important;text-align:left!important;margin-left:94px;flex:1}.itm .sumc{width:auto!important}
+.kp{grid-template-columns:1fr 1fr!important;gap:18px 0}.shp{grid-template-columns:1fr!important}
+.scx{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:232px;overflow-x:auto;scrollbar-width:none;margin:0 -32px;padding:0 32px}}
+@container web (max-width:900px){.sidenav{flex:1 1 100%!important;flex-direction:row!important;overflow-x:auto;scrollbar-width:none}.sidenav>div{display:none!important}.sidenav a{flex:none;gap:10px;white-space:nowrap}}
+@container web (max-width:720px){
+.wrap{padding-left:16px;padding-right:16px}.sec{padding-top:56px}.h1{font-size:32px}.h2{font-size:30px}.pdd{padding:22px 18px!important}.hm{display:none!important}
+.hdr{height:auto!important;flex-wrap:wrap;gap:8px!important;padding-top:14px;padding-bottom:10px}.hdr .lg{margin-right:auto}.hdr .srch{order:9;flex:1 1 100%!important}
+.or{flex-wrap:wrap;gap:8px!important}.or>:first-child{flex:1 1 100%!important}.or>:last-child{margin-left:auto}
+.web aside{flex:1 1 100%!important;position:static!important}.kp .d{font-size:30px!important}.buy{flex-wrap:wrap}.fld{text-overflow:ellipsis}
+.flt{display:none!important}.flt.open{display:flex!important}.fbtn{display:inline-flex!important}
+.scx{margin:0 -16px;padding:0 16px}
+.tabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.tabs a{flex:none}
+.gal{min-height:320px!important}
+}
+@media (prefers-reduced-motion:reduce){.r *,.r *::before,.r *::after{animation:none!important;transition:none!important}}
+.r a:hover{opacity:.85}
+</style>
+<style>
+/* темы: тёмная по умолчанию, белая — data-theme="light" */
+:root,[data-theme=dark]{color-scheme:dark;--bg:#0A0C0F;--card:#14181D;--raised:#1B2026;--field:#20262D;--control:#262D35;--control-hover:#343D47;--knob:#3A434E;--text:#F3F5F7;--muted:#A7AEB8;--action:#FFFFFF;--on-action:#0B0D10;--action-hover:#D5D9DF;--action-note:#4A525D;--gold-text:#E2C07E;--gold-bg:#332A16;--hero:#0A0C0E;--glass-12:rgba(255,255,255,.12);--glass-22:rgba(255,255,255,.22);--shadow-70:rgba(0,0,0,.7);--fade-0:rgba(6,8,10,0)}
+[data-theme=light]{color-scheme:light;--bg:#FFFFFF;--card:#F4F5F7;--raised:#ECEEF2;--field:#FFFFFF;--control:#E6E9EE;--control-hover:#D8DCE3;--knob:#FFFFFF;--text:#0B0D10;--muted:#59616C;--action:#0B0D10;--on-action:#FFFFFF;--action-hover:#2A2F37;--action-note:#B9C0CA;--gold-text:#7A5718;--gold-bg:#F7EDD6;--hero:#EEF0F3;--glass-12:rgba(11,13,16,0.072);--glass-22:rgba(11,13,16,0.132);--shadow-70:rgba(11,13,16,0.182);--fade-0:rgba(238,240,243,0)}
+[data-theme=light] img[src="img/ph_16989e9f.webp"]{content:url(img/product-08.webp)}
+[data-theme=light] img[src="img/ont.jpg"]{content:url(img/product-07.webp)}
+[data-theme=light] img[src="img/closure.jpg"]{content:url(img/product-18.webp)}
+[data-theme=light] img[src="img/cable.jpg"]{content:url(img/product-22.webp)}
+[data-theme=light] img[src="img/sfp.jpg"]{content:url(img/product-21.webp)}
+[data-theme=light] img[src="img/ont2.jpg"]{content:url(img/product-01.webp)}
+[data-theme=light] img[src="img/closure2.jpg"]{content:url(img/product-23.webp)}
+[data-theme=light] img[src="img/sfp2.jpg"]{content:url(img/product-15.webp)}
+[data-theme=light] img[src="img/ph_73c9b2d5.webp"]{content:url(img/product-20.webp)}
+[data-theme=light] img[src="img/scene_router.jpg"]{content:url(img/product-05.webp)}
+[data-theme=light] img[src="img/scene_sfp.jpg"]{content:url(img/product-10.webp)}
+[data-theme=light] img[src="img/scene_closure.jpg"]{content:url(img/product-17.webp)}
+[data-theme=light] img[src="img/ph_03be0b11.webp"]{content:url(img/product-04.webp)}
+[data-theme=light] img[src="img/ph_35724c42.webp"]{content:url(img/product-06.webp)}
+[data-theme=light] img[src="img/ph_dcfcddc6.webp"]{content:url(img/product-11.webp)}
+[data-theme=light] img[src="img/ph_eb2623dd.webp"]{content:url(img/product-03.webp)}
+[data-theme=light] img[src="img/ph_75245e0a.webp"]{content:url(img/product-12.webp)}
+[data-theme=light] img[src="img/ph_ae896926.webp"]{content:url(img/product-14.webp)}
+[data-theme=light] img[src="img/product-02.jpg"]{content:url(img/product-19.webp)}
+[data-theme=light] img[src="img/ph_88c14748.webp"]{content:url(img/product-16.webp)}
+[data-theme=light] img[src="img/product-09.jpg"]{content:url(img/product-13.webp)}
+
+body{margin:0;background:var(--bg)}
+.r{font-family:Onest,'Segoe UI',system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--text);-webkit-font-smoothing:antialiased}
+.tn{font-variant-numeric:tabular-nums}
+.r,.r *{box-sizing:border-box}
+:where(.r) a{color:inherit;text-decoration:none}
+:where(.r) :is(button,input,select,textarea){font:inherit;color:inherit}
+:where(.r) button{cursor:pointer}
+:where(.r) :is(h1,h2,h3){margin:0;font-family:Geologica,'Segoe UI',system-ui,sans-serif;font-weight:300;text-wrap:balance}
+:where(.r) p{margin:0;text-wrap:pretty}
+.d{font-family:Geologica,'Segoe UI',system-ui,sans-serif;font-weight:300;letter-spacing:-.03em}
+.h2{font-size:40px;line-height:1.08;letter-spacing:-.04em}
+.h3{font-size:26px;line-height:1.18;letter-spacing:-.025em}
+.wrap{max-width:1328px;margin:0 auto;padding:0 32px}
+.panel{background:var(--card);border-radius:32px}
+.night{background:var(--raised);color:var(--action);border-radius:32px}
+.mu{color:var(--muted)}.night .mu{color:var(--muted)}
+.s{font-size:14px;line-height:1.45}.xs{font-size:13px;line-height:1.4}
+.row{display:flex;align-items:center}.col{display:flex;flex-direction:column}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;border:0;font-size:15px;font-weight:500;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
+.b:active{transform:scale(.98)}
+.r .bk{background:var(--text);color:var(--on-action)}.r .bk:hover{background:var(--action-hover)}
+.r .bw{background:var(--action);color:var(--on-action)}.r .bw:hover{background:var(--action-hover)}
+.bg{background:var(--control)}.bg:hover{background:var(--control-hover)}
+.r .bn{background:var(--glass-12);color:var(--action)}.r .bn:hover{background:var(--glass-22)}
+.sm{height:44px;padding:0 18px;font-size:14px}
+.ic{width:44px;height:44px;flex:none;border-radius:999px;border:0;display:grid;place-items:center;background:var(--control);transition:background .2s,color .2s}
+.lk{font-size:15px;font-weight:500;display:inline-flex;gap:8px;align-items:center;transition:gap .2s}.lk:hover{gap:13px}
+svg{flex:none}.r .fld{font-size:16px}.fld{width:100%;height:52px;border-radius:14px;border:1px solid transparent;background:var(--field);padding:0 16px;transition:border-color .2s,background .2s}
+.fld:hover{border-color:var(--action-note)}.r .fld:focus{outline:0;border-color:var(--muted);background:var(--field)}
+.dot{width:8px;height:8px;border-radius:99px;flex:none;display:block}
+.tag{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 11px;border-radius:99px;font-size:13px;font-weight:500;white-space:nowrap}
+.gold{color:var(--gold-text)}
+.r :is(a,button,input,select,textarea):focus-visible{outline:2px solid #2F6FEB;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.stp{display:flex;align-items:center;background:var(--field);border-radius:99px;height:44px;padding:0 4px}
+.stp button{width:36px;height:36px;border-radius:99px;border:0;background:none;font-size:18px}.stp button:hover{background:var(--knob)}
+.stp span{min-width:40px;text-align:center;font-size:15px;font-weight:500}
+
+.web{container:web/inline-size}
+.h1{font-size:44px;line-height:1.06;letter-spacing:-.045em}.sec{padding-top:80px}.lg{display:flex;align-items:center;height:44px;flex:none}
+.lk{min-height:44px}.bur{display:none}
+.mn2{position:absolute;left:16px;right:16px;top:100%;z-index:9;padding:12px;border-radius:26px;background:var(--control);box-shadow:0 30px 60px var(--shadow-70);display:flex;flex-direction:column}.mn2 a{padding:12px 16px;border-radius:14px;font-size:17px;color:var(--text)}.mn2 a:hover,.mn2 .tm:hover{background:var(--control-hover)}.mn2 .tm{display:flex;align-items:center;gap:10px;padding:12px 16px;border:0;border-radius:14px;background:none;font-size:17px;color:var(--text);text-align:left}
+.web .col,.web main,.web section,.web aside{min-width:0}
+@container web (max-width:1120px){.nh,.nv,.hx{display:none!important}.bur{display:grid}.sp{flex:1}
+.itm{flex-wrap:wrap}.itm .nmc{flex:1 1 calc(100% - 100px)!important}.itm .qtyc{width:auto!important;text-align:left!important;margin-left:94px;flex:1}.itm .sumc{width:auto!important}
+.kp{grid-template-columns:1fr 1fr!important;gap:18px 0}.shp{grid-template-columns:1fr!important}
+.scx{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:232px;overflow-x:auto;scrollbar-width:none;margin:0 -32px;padding:0 32px}}
+@container web (max-width:900px){.sidenav{flex:1 1 100%!important;flex-direction:row!important;overflow-x:auto;scrollbar-width:none}.sidenav>div{display:none!important}.sidenav a{flex:none;gap:10px;white-space:nowrap}}
+@container web (max-width:720px){
+.wrap{padding-left:16px;padding-right:16px}.sec{padding-top:56px}.h1{font-size:32px}.h2{font-size:30px}.pdd{padding:22px 18px!important}.hm{display:none!important}
+.hdr{height:auto!important;flex-wrap:wrap;gap:8px!important;padding-top:14px;padding-bottom:10px}.hdr .lg{margin-right:auto}.hdr .srch{order:9;flex:1 1 100%!important}
+.or{flex-wrap:wrap;gap:8px!important}.or>:first-child{flex:1 1 100%!important}.or>:last-child{margin-left:auto}
+.web aside{flex:1 1 100%!important;position:static!important}.kp .d{font-size:30px!important}.buy{flex-wrap:wrap}.fld{text-overflow:ellipsis}
+.flt{display:none!important}.flt.open{display:flex!important}.fbtn{display:inline-flex!important}
+.scx{margin:0 -16px;padding:0 16px}
+.tabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.tabs a{flex:none}
+.gal{min-height:320px!important}
+}
+@media (prefers-reduced-motion:reduce){.r *,.r *::before,.r *::after{animation:none!important;transition:none!important}}
+
+.ap{position:relative;width:390px;height:844px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;padding:52px 16px 0}
+.tbw{position:absolute;left:16px;right:16px;bottom:18px;z-index:4}
+.wc{background:var(--card);border-radius:24px}
+.im{display:block;background:var(--hero);position:relative;height:124px;border-radius:22px;overflow:hidden;color:var(--action)!important;isolation:isolate}.im img{position:absolute;inset:0;width:100%;height:calc(100% - 26px);object-fit:cover;z-index:-2}.r .d{font-weight:300}.im::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--hero) 26px,var(--fade-0) 60px)}
+.scr{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:16px;padding:52px 16px 110px}.scr>*{flex:none}.scr .sw{overflow-x:auto}
+</style>
+</head>
+<body>
+<div id="screen"></div>
+
+<!-- компонент ETabBar -->
+<template id="tpl-ETabBar">
+<div data-theme="{{theme}}" onClick="{{carry}}" class="r"><nav aria-label="Нижняя навигация" class="row" style="height:68px;padding:6px;border-radius:99px;background:var(--control);color:var(--action);gap:2px;justify-content:space-between;box-shadow:0 18px 40px -12px var(--shade-50)"><sc-for list="{{t}}" as="x" hint-placeholder-count="5"><a href="{{x.href}}" aria-label="{{x.l}}" class="row" style="position:relative;height:56px;min-width:56px;padding:0 {{x.pad}};justify-content:center;gap:9px;border-radius:99px;background:{{x.bg}};color:{{x.fg}};font-size:14px;font-weight:500">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{x.d}}"></path></svg><sc-if value="{{x.on}}" hint-placeholder-val="{{ false }}"><span>{{x.l}}</span></sc-if><sc-if value="{{x.badge}}" hint-placeholder-val="{{ false }}"><span style="position:absolute;right:9px;top:9px;width:18px;height:18px;border-radius:99px;background:var(--gold);color:#0B0D11;font-size:12px;line-height:18px;text-align:center">3</span></sc-if></a></sc-for></nav></div>
+</template>
+
+<!-- экран EAppHome -->
+<template id="tpl-EAppHome">
+<div data-theme="{{theme}}" onClick="{{carry}}" class="r ap" style="gap:16px">
+<div class="scr"><div class="row" style="justify-content:space-between"><a href="app-profile.html" class="col" style="line-height:1.3"><span class="xs mu">Закупщик</span><span class="row" style="font-size:17px;font-weight:500;gap:4px">ТОО «Ваша компания» <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></a><span class="row" style="gap:8px"><button class="ic " onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" title="{{themeLabel}}" style="background:var(--card)"><sc-if value="{{isDark}}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"></path></svg></sc-if><sc-if value="{{isLight}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.500 14.200A8 8 0 0 1 9.800 4.500a8 8 0 1 0 9.700 9.700z"></path></svg></sc-if></button><span style="position:relative"><button class="ic" aria-label="Уведомления, есть новые" style="background:var(--card)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15L6 16z"></path><path d="M10 21h4"></path></svg></button><span class="dot" style="position:absolute;right:11px;top:10px;background:#E5322D;box-shadow:0 0 0 2px var(--card)"></span></span></span></div>
+<a href="app-catalog.html" class="row wc mu" style="height:52px;border-radius:99px;padding:0 18px;gap:12px;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>Название, артикул, параметр</a>
+<div class="col" style="gap:12px"><div class="row" style="justify-content:space-between"><h2 style="font-size:20px;letter-spacing:-.03em">Услуги TDN</h2><a class="s mu" href="app-services.html" style="padding:12px 0;margin:-12px 0">Все</a></div><div class="sw" style="display:flex;gap:6px;margin:0 -16px;padding:0 10px;overflow-x:auto;scrollbar-width:none"><a href="app-services.html" class="col" style="width:78px;flex:none;align-items:center;gap:8px;text-align:center"><span class="ic" style="width:60px;height:60px;border-radius:20px;background:var(--card)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12M4 20h16M9 20v-6h6v6M9 10h.01M15 10h.01"></path></svg></span><span style="font-size:12px;line-height:1.25">Проект сети</span></a><a href="app-services.html" class="col" style="width:78px;flex:none;align-items:center;gap:8px;text-align:center"><span class="ic" style="width:60px;height:60px;border-radius:20px;background:var(--card)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6M8 8a4 4 0 1 0 0 8M16 8a4 4 0 1 1 0 8"></path></svg></span><span style="font-size:12px;line-height:1.25">Партнёр</span></a><a href="app-services.html" class="col" style="width:78px;flex:none;align-items:center;gap:8px;text-align:center"><span class="ic" style="width:60px;height:60px;border-radius:20px;background:var(--card)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 9.500L12 5l9.500 4.500L12 14zM6.500 11.500V16c1.500 1.700 3.300 2.500 5.500 2.500s4-.8 5.500-2.500v-4.500"></path></svg></span><span style="font-size:12px;line-height:1.25">Академия</span></a><a href="app-services.html" class="col" style="width:78px;flex:none;align-items:center;gap:8px;text-align:center"><span class="ic" style="width:60px;height:60px;border-radius:20px;background:var(--card)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l8 4.500v-13L8 10zM19 9.500a4 4 0 0 1 0 5M8 14l1 5"></path></svg></span><span style="font-size:12px;line-height:1.25">Маркетинг</span></a><a href="app-services.html" class="col" style="width:78px;flex:none;align-items:center;gap:8px;text-align:center"><span class="ic" style="width:60px;height:60px;border-radius:20px;background:var(--card)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 4.500-9 4.500-9-4.500zM3 12.500l9 4.500 9-4.500M3 16.500L12 21l9-4.500"></path></svg></span><span style="font-size:12px;line-height:1.25">CRM</span></a><a href="app-services.html" class="col" style="width:78px;flex:none;align-items:center;gap:8px;text-align:center"><span class="ic" style="width:60px;height:60px;border-radius:20px;background:var(--card)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.500 3v5.500c0 4.500-3 8-7.500 9.500-4.500-1.500-7.500-5-7.500-9.500V6zM8.500 12l2.500 2.500 4.500-5"></path></svg></span><span style="font-size:12px;line-height:1.25">Аудит</span></a><a href="app-services.html" class="col" style="width:78px;flex:none;align-items:center;gap:8px;text-align:center"><span class="ic" style="width:60px;height:60px;border-radius:20px;background:var(--card)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M9 21h6"></path></svg></span><span style="font-size:12px;line-height:1.25">Комьюнити</span></a></div></div>
+<a href="app-cart.html" class="wc col" style="border-radius:28px;padding:22px 20px 20px;gap:4px"><span class="row s" style="justify-content:space-between"><span class="mu">Заказ № 0412</span><span class="tag gold" style="background:var(--gold-bg)">У финансиста</span></span><span class="d" style="font-size:36px;line-height:1.2;letter-spacing:-.045em;margin-top:8px">2 634 600 ₸</span><span class="s mu">3 позиции, ждёт согласования</span><span class="b bk" style="margin-top:18px">Открыть заказ</span></a>
+<a href="app-calc.html" class="row" style="gap:14px;padding:4px 4px"><span class="ic" style="background:var(--card)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2"></circle><circle cx="19" cy="5" r="2"></circle><circle cx="19" cy="12" r="2"></circle><circle cx="19" cy="19" r="2"></circle><path d="M7 12h10M6.500 10.700L17.300 6M6.500 13.300L17.300 18"></path></svg></span><span class="col" style="flex:1;line-height:1.35"><span style="font-size:15px;font-weight:500">FTTH, 320 домов</span><span class="xs mu">Черновик проекта</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
+<div class="row" style="justify-content:space-between;margin-top:8px"><h2 style="font-size:20px;letter-spacing:-.03em">Каталог</h2><a class="s mu" href="app-catalog.html" style="padding:6px 0">Все</a></div>
+<div class="sw" style="display:flex;gap:10px;margin:-4px -16px 0;padding:0 16px;overflow-x:auto;scrollbar-width:none;flex:none"><sc-for list="{{cols}}" as="c" hint-placeholder-count="4"><a class="im" href="app-catalog.html" style="height:172px;width:158px;flex:none"><img src="{{c.img}}" alt=""><span class="s" style="position:absolute;left:16px;right:8px;bottom:14px;font-weight:500;white-space:nowrap">{{c.title}}</span></a></sc-for></div>
+</div>
+<div class="tbw"><dc-import name="ETabBar" theme="{{theme}}" on-theme="{{toggleTheme}}" active="home" hint-size="358px,68px"></dc-import></div></div>
+</template>
+
+<script src="js/tdn-runtime.js"></script>
+<script>
+TDN.define('ETabBar', (function () {
+var DCLogic = TDN.Component;
+class Component extends DCLogic {
+  // тема: 'dark' или 'light'; при переходе по ссылке передаётся следующему экрану
+  theme() {
+    if (this._th === undefined) {
+      this._th = null;
+      try { var w = JSON.parse(localStorage.getItem('tdn-theme') || 'null'); if (w && Date.now() - w.at < 8000) this._th = w.theme; } catch (e) {}
+    }
+    var own = (this.state || {}).theme, t = this.props.onTheme ? (this.props.theme ?? 'dark') : (own ?? this._th ?? this.props.theme ?? 'dark');
+    return {
+      theme: t, isDark: t !== 'light', isLight: t === 'light', themeLabel: t === 'light' ? 'Тёмная тема' : 'Белая тема',
+      toggleTheme: () => { if (this.props.onTheme) this.props.onTheme(); else this.setState({ theme: t === 'light' ? 'dark' : 'light' }); },
+      carry: (e) => { var a = e.target.closest && e.target.closest('a[href*=".html"]'); if (a) { try { localStorage.setItem('tdn-theme', JSON.stringify({ theme: t, at: Date.now() })); } catch (x) {} } }
+    };
+  }
+  renderVals() { return Object.assign(this.vals(), this.theme()); }
+  vals() {
+    var a = this.props.active ?? 'home';
+    var T = [['home', 'Главная', 'app.html', 'M4 11l8-7 8 7v9h-5v-6H9v6H4z'], ['catalog', 'Каталог', 'app-catalog.html', 'M4 4h6.500v6.500H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z'], ['projects', 'Проекты', 'app-calc.html', 'M3 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0M17 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0M17 19a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 12h13M6.600 10.800L17.200 6M6.600 13.200L17.200 18'], ['cart', 'Корзина', 'app-cart.html', 'M6 8h12l1 12H5zM9 8V7a3 3 0 0 1 6 0v1'], ['profile', 'Профиль', 'app-profile.html', 'M8 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4.500 20c1.400-3.700 4.200-5.500 7.500-5.500s6.100 1.800 7.500 5.500']];
+    return { t: T.map((x) => { var on = x[0] === a; return { l: x[1], href: x[2], d: x[3], on: on, badge: x[0] === 'cart' && !on, bg: on ? 'var(--action)' : 'transparent', fg: on ? 'var(--on-action)' : 'var(--tab)', pad: on ? '18px' : '0' }; }) };
+  }
+}
+return Component;
+})());
+</script>
+<script>
+TDN.define('EAppHome', (function () {
+var DCLogic = TDN.Component;
+class Component extends DCLogic {
+  // тема: 'dark' или 'light'; при переходе по ссылке передаётся следующему экрану
+  theme() {
+    if (this._th === undefined) {
+      this._th = null;
+      try { var w = JSON.parse(localStorage.getItem('tdn-theme') || 'null'); if (w && Date.now() - w.at < 8000) this._th = w.theme; } catch (e) {}
+    }
+    var own = (this.state || {}).theme, t = this.props.onTheme ? (this.props.theme ?? 'dark') : (own ?? this._th ?? this.props.theme ?? 'dark');
+    return {
+      theme: t, isDark: t !== 'light', isLight: t === 'light', themeLabel: t === 'light' ? 'Тёмная тема' : 'Белая тема',
+      toggleTheme: () => { if (this.props.onTheme) this.props.onTheme(); else this.setState({ theme: t === 'light' ? 'dark' : 'light' }); },
+      carry: (e) => { var a = e.target.closest && e.target.closest('a[href*=".html"]'); if (a) { try { localStorage.setItem('tdn-theme', JSON.stringify({ theme: t, at: Date.now() })); } catch (x) {} } }
+    };
+  }
+  renderVals() { return Object.assign(this.vals(), this.theme()); }
+  vals() {
+    return {
+      cols: [
+        { img: 'img/ont2.jpg', dot: 'var(--action)', title: 'Абонентские ONT' },
+        { img: 'img/closure2.jpg', dot: '#E5322D', title: 'Оптические муфты' },
+        { img: 'img/cable.jpg', dot: '#F2C230', title: 'Кабель и патч-корды' },
+        { img: 'img/sfp2.jpg', dot: '#4FA3E0', title: 'Оптические модули' }
+      ]
+    };
+  }
+}
+return Component;
+})());
+</script>
+<script>TDN.mount('#screen', 'EAppHome', {});</script>
+</body>
+</html>
